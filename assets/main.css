@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply font-sans text-dental-text bg-dental-neutral antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-dental-blue text-white font-semibold px-6 py-3 rounded-xl
+           shadow-btn hover:bg-dental-blue-dark active:scale-95 transition-all duration-200;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-dental-blue text-dental-blue font-semibold px-6 py-3 rounded-xl
+           hover:bg-dental-blue hover:text-white active:scale-95 transition-all duration-200;
+  }
+  .btn-white {
+    @apply inline-flex items-center gap-2 bg-white text-dental-blue font-semibold px-6 py-3 rounded-xl
+           shadow-btn hover:bg-dental-gray-light active:scale-95 transition-all duration-200;
+  }
+  .card {
+    @apply bg-white rounded-2xl shadow-card border border-primary-100 hover:shadow-card-hover transition-all duration-300;
+  }
+  .section-title {
+    @apply font-heading text-3xl md:text-4xl font-bold text-dental-blue-dark leading-tight;
+  }
+  .section-sub {
+    @apply text-dental-secondary text-lg leading-relaxed;
+  }
+  .badge {
+    @apply inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full;
+  }
+  .badge-blue {
+    @apply badge bg-primary-100 text-dental-blue;
+  }
+  .badge-sky {
+    @apply badge bg-sky-100 text-sky-700;
+  }
+  .input-field {
+    @apply w-full border border-primary-200 rounded-xl px-4 py-3 text-dental-text
+           focus:outline-none focus:ring-2 focus:ring-dental-blue-light focus:border-transparent
+           placeholder-dental-secondary/60 transition-all duration-200;
+  }
+  .nav-link {
+    @apply text-dental-secondary hover:text-dental-blue font-medium transition-colors duration-200 relative
+           after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-dental-blue
+           after:transition-all after:duration-200 hover:after:w-full;
+  }
+  .nav-link-active {
+    @apply text-dental-blue after:w-full;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-dental-blue to-dental-sky;
+  }
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}
