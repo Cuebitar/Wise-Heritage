@@ -2,7 +2,7 @@
 export const products = [
     {
         id: 1,
-        name: 'ProComfort Dental Chair',
+        name: 'AIRFLOW® Prophylaxis Master',
         category: 'Dental Chairs',
         brand: 'Sirona',
         price: 'From RM 18,000',

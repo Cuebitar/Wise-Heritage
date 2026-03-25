@@ -1,133 +1,123 @@
 <template>
   <header
-    :class="[
-      'fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-dental-blue shadow-lg',
-    ]"
+    class="fixed left-0 right-0 top-0 z-40 transition-all duration-300"
+    :class="'border-b border-[#dce5ed]/80 bg-white/95 backdrop-blur'"
   >
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20">
-        <!-- Logo -->
-        <NuxtLink to="/" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-200">
-            <span class="text-dental-blue text-xl font-bold">D</span>
-          </div>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="flex h-20 items-center justify-between gap-6">
+        <NuxtLink to="/" class="flex items-center gap-3">
           <div>
-            <span class="text-white font-heading font-bold text-xl leading-none">DentaPro</span>
-            <span class="block text-primary-200 text-xs font-medium">Malaysia</span>
+            <span class="block font-heading text-2xl italic leading-none transition-colors duration-300" :class="'text-dental-blue-dark'">Wise Heritage</span>
+            <span class="mt-1 block text-[11px] font-medium uppercase tracking-[0.28em] transition-colors duration-300" :class="'text-[#7c8ea1]'">Clinical Systems</span>
           </div>
         </NuxtLink>
 
-        <!-- Desktop Nav -->
-        <nav class="hidden md:flex items-center gap-8">
+        <nav class="hidden items-center gap-8 md:flex">
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
-            class="text-primary-100 hover:text-white font-medium transition-colors duration-200 relative
-                   after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white
-                   after:transition-all after:duration-200 hover:after:w-full"
-            :class="{ '!text-white after:!w-full': $route.path === link.to || ($route.path.startsWith(link.to) && link.to !== '/') }"
+            class="relative pb-1 text-sm font-medium transition hover:text-dental-blue-dark"
+            :class="[
+              route.path === link.to || (link.to !== '/' && route.path.startsWith(link.to))
+                ? 'text-dental-blue-dark after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-dental-blue-dark'
+                : 'text-[#536579]'
+            ]"
           >
             {{ link.label }}
           </NuxtLink>
+
         </nav>
 
-        <!-- CTA + Mobile Toggle -->
         <div class="flex items-center gap-3">
+          <!-- <button
+            type="button"
+            class="hidden h-10 w-10 items-center justify-center rounded-full border border-[#dde6ee] text-[#536579] transition hover:border-[#c2d3e0] hover:text-dental-blue-dark md:inline-flex"
+            aria-label="Search"
+          >
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="7" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m20 20-3.5-3.5" />
+            </svg>
+          </button> -->
+
           <NuxtLink
             to="/contact"
-            class="hidden md:inline-flex items-center gap-2 bg-white text-dental-blue font-semibold px-5 py-2.5 rounded-xl hover:bg-primary-50 active:scale-95 transition-all duration-200 shadow-md text-sm"
+            class="hidden rounded-xl bg-dental-blue-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(0,83,138,0.16)] transition hover:bg-[#00446f] md:inline-flex"
           >
             Get a Quote
           </NuxtLink>
-          <!-- Mobile hamburger -->
+
           <button
+            type="button"
             @click="menuOpen = !menuOpen"
-            class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors duration-200"
+            class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#dde6ee] text-dental-blue-dark transition hover:bg-[#f6f9fc] md:hidden"
             :aria-label="menuOpen ? 'Close menu' : 'Open menu'"
           >
-            <svg v-if="!menuOpen" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+            <svg v-if="!menuOpen" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
             </svg>
-            <svg v-else class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+            <svg v-else class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Menu -->
     <Transition name="menu">
-      <div v-if="menuOpen" class="md:hidden bg-dental-blue-dark border-t border-primary-700">
-        <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      <div v-if="menuOpen" class="border-t border-[#e4ebf1] bg-white md:hidden">
+        <div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4">
           <NuxtLink
             v-for="link in navLinks"
             :key="link.to"
             :to="link.to"
             @click="menuOpen = false"
-            class="flex items-center gap-3 px-4 py-3 rounded-xl text-primary-100 hover:text-white hover:bg-white/10 font-medium transition-all duration-200"
-            :class="{ '!text-white bg-white/10': $route.path === link.to }"
+            class="rounded-xl px-4 py-3 text-sm font-medium text-[#536579] transition hover:bg-[#f6f9fc] hover:text-dental-blue-dark"
+            :class="{ 'bg-[#f1f6fb] text-dental-blue-dark': route.path === link.to || (link.to !== '/' && route.path.startsWith(link.to)) }"
           >
-            <span class="text-lg">{{ link.icon }}</span>
             {{ link.label }}
           </NuxtLink>
-          <div class="border-t border-primary-700 mt-2 pt-3">
-            <NuxtLink
-              to="/contact"
-              @click="menuOpen = false"
-              class="flex items-center justify-center gap-2 bg-white text-dental-blue font-semibold px-5 py-3 rounded-xl hover:bg-primary-50 transition-all duration-200 text-sm"
-            >
-              Get a Free Quote
-            </NuxtLink>
-          </div>
+          <NuxtLink
+            to="/contact"
+            @click="menuOpen = false"
+            class="mt-2 inline-flex justify-center rounded-xl bg-dental-blue-dark px-5 py-3 text-sm font-semibold text-white"
+          >
+            Get a Quote
+          </NuxtLink>
         </div>
       </div>
     </Transition>
   </header>
-  <!-- Spacer so content doesn't go under fixed nav -->
-  <div class="h-20"></div>
+  <!-- Spacer to push page content below the fixed navbar on all pages except the homepage (which uses -mt-20 on its hero section) -->
+  <div v-if="route.path !== '/'" class="h-20"></div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, computed } from 'vue'
 import { useRoute } from 'vue-router'
 
 const route = useRoute()
-const scrolled = ref(false)
 const menuOpen = ref(false)
 
 const navLinks = [
-  { to: '/',         label: 'Home',     icon: '🏠' },
-  { to: '/about',    label: 'About',    icon: 'ℹ️' },
-  { to: '/products', label: 'Products', icon: '🦷' },
-  { to: '/services', label: 'Services', icon: '🔧' },
-  { to: '/contact',  label: 'Contact',  icon: '📞' },
+  { to: '/', label: 'Home' },
+  { to: '/products', label: 'Products' },
+  { to: '/services', label: 'Services' },
+  { to: '/about', label: 'About' },
+  { to: '/contact', label: 'Contact' },
 ]
-
-const handleScroll = () => {
-  scrolled.value = window.scrollY > 40
-}
-
-onMounted(() => {
-  scrolled.value = window.scrollY > 40
-  window.addEventListener('scroll', handleScroll, { passive: true })
-})
-onUnmounted(() => {
-  window.removeEventListener('scroll', handleScroll)
-})
 </script>
 
 <style scoped>
 .menu-enter-active,
 .menu-leave-active {
-  transition: opacity 0.2s ease, max-height 0.3s ease;
-  max-height: 400px;
-  overflow: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
 }
+
 .menu-enter-from,
 .menu-leave-to {
   opacity: 0;
-  max-height: 0;
+  transform: translateY(-6px);
 }
 </style>

@@ -7,7 +7,7 @@
     @apply scroll-smooth;
   }
   body {
-    @apply font-sans text-dental-text bg-dental-neutral antialiased;
+    @apply bg-white font-sans text-dental-text antialiased;
   }
   h1, h2, h3, h4 {
     @apply font-heading;
@@ -35,6 +35,21 @@
   }
   .section-sub {
     @apply text-dental-secondary text-lg leading-relaxed;
+  }
+  .page-intro {
+    @apply relative overflow-hidden border-b border-[#e3eaf1] bg-[linear-gradient(180deg,#ffffff_0%,#f5f8fb_100%)];
+  }
+  .page-intro-panel {
+    @apply relative mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16;
+  }
+  .page-intro-eyebrow {
+    @apply inline-flex rounded-full border border-[#d7e3ee] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.22em] text-dental-blue-dark;
+  }
+  .page-intro-title {
+    @apply mt-5 max-w-3xl font-sans text-4xl font-semibold tracking-[-0.04em] text-[#0f172a] sm:text-5xl;
+  }
+  .page-intro-copy {
+    @apply mt-4 max-w-2xl text-base leading-7 text-dental-secondary sm:text-lg;
   }
   .badge {
     @apply inline-flex items-center text-xs font-semibold px-3 py-1 rounded-full;

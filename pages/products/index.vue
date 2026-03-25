@@ -1,17 +1,41 @@
 <template>
   <div>
-    <!-- Hero -->
-    <section class="bg-hero-gradient py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-2 bg-white/15 text-white text-sm font-medium px-4 py-2 rounded-full mb-6 border border-white/20">Product Catalog</span>
-        <h1 class="font-heading text-5xl font-bold text-white mb-4">Our Products</h1>
-        <p class="text-primary-100 text-xl max-w-xl mx-auto">Browse our complete range of professional dental equipment and supplies.</p>
+    <section class="page-intro">
+      <div class="page-intro-panel">
+        <span class="page-intro-eyebrow">Product Catalog</span>
+        <h1 class="page-intro-title">Curated dental systems for modern clinical practice.</h1>
+        <p class="page-intro-copy">Browse our range of professional equipment, compare categories, and find the right setup for your operatory.</p>
       </div>
     </section>
 
     <!-- Filters & Products -->
     <section class="py-12 bg-dental-gray-light min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Breadcrumb -->
+        <nav class="flex text-sm text-dental-secondary mb-8" aria-label="Breadcrumb">
+          <ol class="inline-flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap">
+            <li class="inline-flex items-center">
+              <NuxtLink to="/" class="inline-flex items-center hover:text-dental-blue transition-colors">
+                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
+                Home
+              </NuxtLink>
+            </li>
+            <li :aria-current="selectedCategory === 'All' ? 'page' : undefined">
+              <div class="flex items-center">
+                <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+                <NuxtLink v-if="selectedCategory !== 'All'" to="/products" @click.prevent="selectedCategory = 'All'" class="ml-1 md:ml-2 hover:text-dental-blue transition-colors">Products</NuxtLink>
+                <span v-else class="ml-1 md:ml-2 text-gray-500 font-medium">Products</span>
+              </div>
+            </li>
+            <li v-if="selectedCategory !== 'All'" aria-current="page">
+              <div class="flex items-center">
+                <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
+                <span class="ml-1 md:ml-2 text-gray-500 font-medium">{{ selectedCategory }}</span>
+              </div>
+            </li>
+          </ol>
+        </nav>
+
         <!-- Search + Filter Bar -->
         <div class="flex flex-col md:flex-row gap-4 mb-8">
           <div class="relative flex-1">
@@ -31,7 +55,7 @@
         </div>
 
         <!-- Category Chips -->
-        <div class="flex flex-wrap gap-2 mb-8">
+        <div class="md:flex flex-wrap gap-2 mb-8 hidden">
           <button
             v-for="cat in categories"
             :key="cat"
@@ -102,11 +126,29 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue'
+import { ref, computed, watch, onMounted } from 'vue'
+import { useRoute, useRouter } from 'nuxt/app'
 import { products, categories } from '~/data/products.js'
 
+const route = useRoute()
+const router = useRouter()
 const searchQuery = ref('')
 const selectedCategory = ref('All')
+
+onMounted(() => {
+  if (route.query.category && categories.includes(route.query.category)) {
+    selectedCategory.value = route.query.category
+  }
+})
+
+watch(selectedCategory, (newCat) => {
+  if (newCat === 'All') {
+    const { category, ...query } = route.query
+    router.replace({ query })
+  } else {
+    router.replace({ query: { ...route.query, category: newCat } })
+  }
+})
 
 const filteredProducts = computed(() => {
   let list = products

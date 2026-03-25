@@ -1,8 +1,8 @@
-import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};globalThis.__timing__.logStart('Load chunks/build/server');import { hasInjectionContext, inject, defineComponent, shallowRef, h, resolveComponent, getCurrentInstance, computed, ref, Suspense, Fragment, createApp, withCtx, createVNode, createTextVNode, toDisplayString, provide, shallowReactive, onErrorCaptured, onServerPrefetch, unref, resolveDynamicComponent, reactive, effectScope, defineAsyncComponent, mergeProps, getCurrentScope, toRef, isReadonly, useSSRContext, isRef, isShallow, isReactive, toRaw } from 'vue';
+import process from 'node:process';globalThis._importMeta_=globalThis._importMeta_||{url:"file:///_entry.js",env:process.env};globalThis.__timing__.logStart('Load chunks/build/server');import { hasInjectionContext, inject, defineComponent, shallowRef, h, resolveComponent, getCurrentInstance, computed, ref, Suspense, Fragment, createApp, provide, shallowReactive, onErrorCaptured, onServerPrefetch, unref, createVNode, resolveDynamicComponent, reactive, effectScope, defineAsyncComponent, mergeProps, getCurrentScope, toRef, withCtx, createTextVNode, toDisplayString, isReadonly, useSSRContext, isRef, isShallow, isReactive, toRaw } from 'vue';
 import { p as parseQuery, k as hasProtocol, h as joinURL, l as parseURL, m as encodePath, n as decodePath, o as getContext, w as withQuery, q as isScriptProtocol, r as withTrailingSlash, s as withoutTrailingSlash, t as sanitizeStatusCode, $ as $fetch, v as createHooks, c as createError$1, x as executeAsync, y as createDebugger, z as defu } from '../nitro/nitro.mjs';
 import { b as baseURL } from '../routes/renderer.mjs';
 import { RouterView, useRoute as useRoute$1, createMemoryHistory, createRouter, START_LOCATION } from 'vue-router';
-import { ssrRenderClass, ssrRenderComponent, ssrRenderList, ssrInterpolate, ssrRenderAttr, ssrRenderSuspense, ssrRenderVNode, ssrRenderAttrs } from 'vue/server-renderer';
+import { ssrRenderSuspense, ssrRenderComponent, ssrRenderVNode, ssrRenderAttrs, ssrRenderList, ssrInterpolate, ssrRenderAttr } from 'vue/server-renderer';
 import 'node:http';
 import 'node:https';
 import 'node:events';
@@ -406,32 +406,32 @@ const _routes = [
   {
     name: "about",
     path: "/about",
-    component: () => import('./about-DxicaQbp.mjs')
+    component: () => import('./about-jxJeLZPF.mjs')
   },
   {
     name: "index",
     path: "/",
-    component: () => import('./index-DNsuCLqf.mjs')
+    component: () => import('./index-DGbRGDaT.mjs')
   },
   {
     name: "contact",
     path: "/contact",
-    component: () => import('./contact-C78OpXDr.mjs')
+    component: () => import('./contact-DQP_K_Dc.mjs')
   },
   {
     name: "services",
     path: "/services",
-    component: () => import('./services-D2AWWUCs.mjs')
+    component: () => import('./services-rKfMvtT_.mjs')
   },
   {
     name: "products-id",
     path: "/products/:id()",
-    component: () => import('./_id_-DvBzsIMZ.mjs')
+    component: () => import('./_id_-CYZyeah1.mjs')
   },
   {
     name: "products",
     path: "/products",
-    component: () => import('./index-v4Dn9HEe.mjs')
+    component: () => import('./index-CWUDLjPl.mjs')
   }
 ];
 const ROUTE_KEY_PARENTHESES_RE = /(:\w+)\([^)]+\)/g;
@@ -1078,48 +1078,41 @@ const _sfc_main$4 = {
   __name: "AppNavbar",
   __ssrInlineRender: true,
   setup(__props) {
-    useRoute$1();
-    ref(false);
+    const route = useRoute$1();
     const menuOpen = ref(false);
     const navLinks = [
-      { to: "/", label: "Home", icon: "🏠" },
-      { to: "/about", label: "About", icon: "ℹ️" },
-      { to: "/products", label: "Products", icon: "🦷" },
-      { to: "/services", label: "Services", icon: "🔧" },
-      { to: "/contact", label: "Contact", icon: "📞" }
+      { to: "/products", label: "Products" },
+      { to: "/services", label: "Services" },
+      { to: "/about", label: "About" },
+      { to: "/contact", label: "Support" }
     ];
     return (_ctx, _push, _parent, _attrs) => {
       const _component_NuxtLink = __nuxt_component_0$1;
-      _push(`<!--[--><header class="${ssrRenderClass([
-        "fixed top-0 left-0 right-0 z-40 transition-all duration-300 bg-dental-blue shadow-lg"
-      ])}" data-v-fe6a8334><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" data-v-fe6a8334><div class="flex items-center justify-between h-20" data-v-fe6a8334>`);
+      _push(`<!--[--><header class="fixed left-0 right-0 top-0 z-40 border-b border-[#dce5ed]/80 bg-white/95 backdrop-blur" data-v-f684f9e7><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-v-f684f9e7><div class="flex h-20 items-center justify-between gap-6" data-v-f684f9e7>`);
       _push(ssrRenderComponent(_component_NuxtLink, {
         to: "/",
-        class: "flex items-center gap-3 group"
+        class: "flex items-center gap-3"
       }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`<div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-200" data-v-fe6a8334${_scopeId}><span class="text-dental-blue text-xl font-bold" data-v-fe6a8334${_scopeId}>D</span></div><div data-v-fe6a8334${_scopeId}><span class="text-white font-heading font-bold text-xl leading-none" data-v-fe6a8334${_scopeId}>DentaPro</span><span class="block text-primary-200 text-xs font-medium" data-v-fe6a8334${_scopeId}>Malaysia</span></div>`);
+            _push2(`<div data-v-f684f9e7${_scopeId}><span class="block font-heading text-2xl italic leading-none text-dental-blue-dark" data-v-f684f9e7${_scopeId}>DentaPro</span><span class="mt-1 block text-[11px] font-medium uppercase tracking-[0.28em] text-[#7c8ea1]" data-v-f684f9e7${_scopeId}>Clinical Systems</span></div>`);
           } else {
             return [
-              createVNode("div", { class: "w-10 h-10 bg-white rounded-xl flex items-center justify-center shadow-md group-hover:scale-110 transition-transform duration-200" }, [
-                createVNode("span", { class: "text-dental-blue text-xl font-bold" }, "D")
-              ]),
               createVNode("div", null, [
-                createVNode("span", { class: "text-white font-heading font-bold text-xl leading-none" }, "DentaPro"),
-                createVNode("span", { class: "block text-primary-200 text-xs font-medium" }, "Malaysia")
+                createVNode("span", { class: "block font-heading text-2xl italic leading-none text-dental-blue-dark" }, "DentaPro"),
+                createVNode("span", { class: "mt-1 block text-[11px] font-medium uppercase tracking-[0.28em] text-[#7c8ea1]" }, "Clinical Systems")
               ])
             ];
           }
         }),
         _: 1
       }, _parent));
-      _push(`<nav class="hidden md:flex items-center gap-8" data-v-fe6a8334><!--[-->`);
+      _push(`<nav class="hidden items-center gap-8 md:flex" data-v-f684f9e7><!--[-->`);
       ssrRenderList(navLinks, (link) => {
         _push(ssrRenderComponent(_component_NuxtLink, {
           key: link.to,
           to: link.to,
-          class: ["text-primary-100 hover:text-white font-medium transition-colors duration-200 relative after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-white after:transition-all after:duration-200 hover:after:w-full", { "!text-white after:!w-full": _ctx.$route.path === link.to || _ctx.$route.path.startsWith(link.to) && link.to !== "/" }]
+          class: ["relative pb-1 text-sm font-medium text-[#536579] transition hover:text-dental-blue-dark", { "text-dental-blue-dark after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-full after:bg-dental-blue-dark": unref(route).path === link.to || link.to !== "/" && unref(route).path.startsWith(link.to) }]
         }, {
           default: withCtx((_, _push2, _parent2, _scopeId) => {
             if (_push2) {
@@ -1133,10 +1126,10 @@ const _sfc_main$4 = {
           _: 2
         }, _parent));
       });
-      _push(`<!--]--></nav><div class="flex items-center gap-3" data-v-fe6a8334>`);
+      _push(`<!--]--></nav><div class="flex items-center gap-3" data-v-f684f9e7>`);
       _push(ssrRenderComponent(_component_NuxtLink, {
         to: "/contact",
-        class: "hidden md:inline-flex items-center gap-2 bg-white text-dental-blue font-semibold px-5 py-2.5 rounded-xl hover:bg-primary-50 active:scale-95 transition-all duration-200 shadow-md text-sm"
+        class: "hidden rounded-xl bg-dental-blue-dark px-5 py-2.5 text-sm font-semibold text-white shadow-[0_14px_28px_rgba(0,83,138,0.16)] transition hover:bg-[#00446f] md:inline-flex"
       }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
@@ -1149,57 +1142,56 @@ const _sfc_main$4 = {
         }),
         _: 1
       }, _parent));
-      _push(`<button class="md:hidden p-2 rounded-lg text-white hover:bg-white/10 transition-colors duration-200"${ssrRenderAttr("aria-label", menuOpen.value ? "Close menu" : "Open menu")} data-v-fe6a8334>`);
+      _push(`<button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#dde6ee] text-dental-blue-dark transition hover:bg-[#f6f9fc] md:hidden"${ssrRenderAttr("aria-label", menuOpen.value ? "Close menu" : "Open menu")} data-v-f684f9e7>`);
       if (!menuOpen.value) {
-        _push(`<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-v-fe6a8334><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" data-v-fe6a8334></path></svg>`);
+        _push(`<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-v-f684f9e7><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" data-v-f684f9e7></path></svg>`);
       } else {
-        _push(`<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-v-fe6a8334><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" data-v-fe6a8334></path></svg>`);
+        _push(`<svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" data-v-f684f9e7><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" data-v-f684f9e7></path></svg>`);
       }
       _push(`</button></div></div></div>`);
       if (menuOpen.value) {
-        _push(`<div class="md:hidden bg-dental-blue-dark border-t border-primary-700" data-v-fe6a8334><div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1" data-v-fe6a8334><!--[-->`);
+        _push(`<div class="border-t border-[#e4ebf1] bg-white md:hidden" data-v-f684f9e7><div class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-4" data-v-f684f9e7><!--[-->`);
         ssrRenderList(navLinks, (link) => {
           _push(ssrRenderComponent(_component_NuxtLink, {
             key: link.to,
             to: link.to,
             onClick: ($event) => menuOpen.value = false,
-            class: ["flex items-center gap-3 px-4 py-3 rounded-xl text-primary-100 hover:text-white hover:bg-white/10 font-medium transition-all duration-200", { "!text-white bg-white/10": _ctx.$route.path === link.to }]
+            class: ["rounded-xl px-4 py-3 text-sm font-medium text-[#536579] transition hover:bg-[#f6f9fc] hover:text-dental-blue-dark", { "bg-[#f1f6fb] text-dental-blue-dark": unref(route).path === link.to || link.to !== "/" && unref(route).path.startsWith(link.to) }]
           }, {
             default: withCtx((_, _push2, _parent2, _scopeId) => {
               if (_push2) {
-                _push2(`<span class="text-lg" data-v-fe6a8334${_scopeId}>${ssrInterpolate(link.icon)}</span> ${ssrInterpolate(link.label)}`);
+                _push2(`${ssrInterpolate(link.label)}`);
               } else {
                 return [
-                  createVNode("span", { class: "text-lg" }, toDisplayString(link.icon), 1),
-                  createTextVNode(" " + toDisplayString(link.label), 1)
+                  createTextVNode(toDisplayString(link.label), 1)
                 ];
               }
             }),
             _: 2
           }, _parent));
         });
-        _push(`<!--]--><div class="border-t border-primary-700 mt-2 pt-3" data-v-fe6a8334>`);
+        _push(`<!--]-->`);
         _push(ssrRenderComponent(_component_NuxtLink, {
           to: "/contact",
           onClick: ($event) => menuOpen.value = false,
-          class: "flex items-center justify-center gap-2 bg-white text-dental-blue font-semibold px-5 py-3 rounded-xl hover:bg-primary-50 transition-all duration-200 text-sm"
+          class: "mt-2 inline-flex justify-center rounded-xl bg-dental-blue-dark px-5 py-3 text-sm font-semibold text-white"
         }, {
           default: withCtx((_, _push2, _parent2, _scopeId) => {
             if (_push2) {
-              _push2(` Get a Free Quote `);
+              _push2(` Get a Quote `);
             } else {
               return [
-                createTextVNode(" Get a Free Quote ")
+                createTextVNode(" Get a Quote ")
               ];
             }
           }),
           _: 1
         }, _parent));
-        _push(`</div></div></div>`);
+        _push(`</div></div>`);
       } else {
         _push(`<!---->`);
       }
-      _push(`</header><div class="h-20" data-v-fe6a8334></div><!--]-->`);
+      _push(`</header><div class="h-20" data-v-f684f9e7></div><!--]-->`);
     };
   }
 };
@@ -1209,7 +1201,7 @@ _sfc_main$4.setup = (props, ctx) => {
   (ssrContext.modules || (ssrContext.modules = /* @__PURE__ */ new Set())).add("components/AppNavbar.vue");
   return _sfc_setup$4 ? _sfc_setup$4(props, ctx) : void 0;
 };
-const __nuxt_component_0 = /* @__PURE__ */ Object.assign(_export_sfc(_sfc_main$4, [["__scopeId", "data-v-fe6a8334"]]), { __name: "AppNavbar" });
+const __nuxt_component_0 = /* @__PURE__ */ _export_sfc(_sfc_main$4, [["__scopeId", "data-v-f684f9e7"]]);
 const defineRouteProvider = (name = "RouteProvider") => defineComponent({
   name,
   props: {
@@ -1298,96 +1290,54 @@ const _sfc_main$3 = {
   __ssrInlineRender: true,
   setup(__props) {
     const quickLinks = [
-      { to: "/", label: "Home" },
-      { to: "/about", label: "About Us" },
       { to: "/products", label: "Products" },
       { to: "/services", label: "Services" },
-      { to: "/contact", label: "Contact Us" }
+      { to: "/about", label: "About Us" },
+      { to: "/contact", label: "Contact" }
     ];
-    const productCategories = [
-      "Dental Chairs",
-      "Dental Units",
-      "X-Ray & Imaging",
-      "Sterilization",
-      "Handpieces",
-      "Compressors"
-    ];
+    const certifications = ["ISO 9001", "ADA Member", "MDA Verified"];
     return (_ctx, _push, _parent, _attrs) => {
       const _component_NuxtLink = __nuxt_component_0$1;
-      _push(`<footer${ssrRenderAttrs(mergeProps({ class: "bg-dental-blue-dark text-white" }, _attrs))}><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16"><div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10"><div class="lg:col-span-1"><div class="flex items-center gap-3 mb-4"><div class="w-10 h-10 bg-white rounded-xl flex items-center justify-center"><span class="text-dental-blue text-xl font-bold">D</span></div><div><span class="font-heading font-bold text-xl leading-none">DentaPro</span><span class="block text-primary-300 text-xs font-medium">Malaysia</span></div></div><p class="text-primary-200 text-sm leading-relaxed mb-6"> Malaysia&#39;s most trusted supplier of professional dental equipment since 2003. MDA registered, ISO 9001:2015 certified. </p><div class="flex flex-wrap gap-2"><span class="badge bg-white/10 text-primary-200 text-xs px-3 py-1 rounded-full">MDA Registered</span><span class="badge bg-white/10 text-primary-200 text-xs px-3 py-1 rounded-full">ISO 9001:2015</span><span class="badge bg-white/10 text-primary-200 text-xs px-3 py-1 rounded-full">MOH Compliant</span></div></div><div><h3 class="font-heading font-semibold text-lg mb-5">Quick Links</h3><ul class="space-y-3"><!--[-->`);
+      _push(`<footer${ssrRenderAttrs(mergeProps({ class: "border-t border-[#dde5ed] bg-[#edf3f8] text-[#334155]" }, _attrs))}><div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"><div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4"><div><span class="block font-heading text-2xl italic leading-none text-dental-blue-dark">DentaPro</span><p class="mt-5 max-w-xs text-sm leading-6 text-[#607286]"> Precision engineered excellence in dental distribution. Curating the tools for tomorrow’s smile. </p></div><div><h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Quick Links</h3><div class="mt-5 space-y-3 text-sm"><!--[-->`);
       ssrRenderList(quickLinks, (link) => {
-        _push(`<li>`);
         _push(ssrRenderComponent(_component_NuxtLink, {
+          key: link.to,
           to: link.to,
-          class: "text-primary-200 hover:text-white text-sm transition-colors duration-200 flex items-center gap-2"
+          class: "block transition hover:text-dental-blue-dark"
         }, {
           default: withCtx((_, _push2, _parent2, _scopeId) => {
             if (_push2) {
-              _push2(`<span class="w-1.5 h-1.5 bg-dental-sky rounded-full flex-shrink-0"${_scopeId}></span> ${ssrInterpolate(link.label)}`);
+              _push2(`${ssrInterpolate(link.label)}`);
             } else {
               return [
-                createVNode("span", { class: "w-1.5 h-1.5 bg-dental-sky rounded-full flex-shrink-0" }),
-                createTextVNode(" " + toDisplayString(link.label), 1)
+                createTextVNode(toDisplayString(link.label), 1)
               ];
             }
           }),
           _: 2
         }, _parent));
-        _push(`</li>`);
       });
-      _push(`<!--]--></ul></div><div><h3 class="font-heading font-semibold text-lg mb-5">Categories</h3><ul class="space-y-3"><!--[-->`);
-      ssrRenderList(productCategories, (cat) => {
-        _push(`<li>`);
-        _push(ssrRenderComponent(_component_NuxtLink, {
-          to: "/products",
-          class: "text-primary-200 hover:text-white text-sm transition-colors duration-200 flex items-center gap-2"
-        }, {
-          default: withCtx((_, _push2, _parent2, _scopeId) => {
-            if (_push2) {
-              _push2(`<span class="w-1.5 h-1.5 bg-dental-sky rounded-full flex-shrink-0"${_scopeId}></span> ${ssrInterpolate(cat)}`);
-            } else {
-              return [
-                createVNode("span", { class: "w-1.5 h-1.5 bg-dental-sky rounded-full flex-shrink-0" }),
-                createTextVNode(" " + toDisplayString(cat), 1)
-              ];
-            }
-          }),
-          _: 2
-        }, _parent));
-        _push(`</li>`);
-      });
-      _push(`<!--]--></ul></div><div><h3 class="font-heading font-semibold text-lg mb-5">Contact Us</h3><ul class="space-y-4"><li class="flex items-start gap-3"><span class="text-dental-sky mt-0.5">📍</span><span class="text-primary-200 text-sm leading-relaxed"> No. 12, Jalan Teknologi 3/4,<br> Taman Sains Selangor,<br> 40150 Shah Alam, Selangor </span></li><li class="flex items-center gap-3"><span class="text-dental-sky">📞</span><a href="tel:+60312345678" class="text-primary-200 hover:text-white text-sm transition-colors">+603 1234 5678</a></li><li class="flex items-center gap-3"><span class="text-dental-sky">📱</span><a href="tel:+60123456789" class="text-primary-200 hover:text-white text-sm transition-colors">+6012 345 6789</a></li><li class="flex items-center gap-3"><span class="text-dental-sky">📧</span><a href="mailto:info@dentapro.com.my" class="text-primary-200 hover:text-white text-sm transition-colors">info@dentapro.com.my</a></li><li class="flex items-start gap-3"><span class="text-dental-sky mt-0.5">🕒</span><span class="text-primary-200 text-sm leading-relaxed"> Mon–Fri: 9:00am – 6:00pm<br> Sat: 9:00am – 1:00pm </span></li></ul></div></div></div><div class="border-t border-primary-800"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row justify-between items-center gap-4"><p class="text-primary-300 text-sm text-center sm:text-left"> © ${ssrInterpolate((/* @__PURE__ */ new Date()).getFullYear())} DentaPro Malaysia Sdn. Bhd. (1234567-X). All rights reserved. </p><div class="flex items-center gap-4">`);
+      _push(`<!--]--></div></div><div><h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Connect</h3><div class="mt-5 space-y-3 text-sm"><a href="mailto:info@dentapro.com.my" class="block transition hover:text-dental-blue-dark">Contact Us</a>`);
       _push(ssrRenderComponent(_component_NuxtLink, {
-        to: "/",
-        class: "text-primary-300 hover:text-white text-sm transition-colors"
+        to: "/contact",
+        class: "block transition hover:text-dental-blue-dark"
       }, {
         default: withCtx((_, _push2, _parent2, _scopeId) => {
           if (_push2) {
-            _push2(`Privacy Policy`);
+            _push2(`Newsletter Signup`);
           } else {
             return [
-              createTextVNode("Privacy Policy")
+              createTextVNode("Newsletter Signup")
             ];
           }
         }),
         _: 1
       }, _parent));
-      _push(ssrRenderComponent(_component_NuxtLink, {
-        to: "/",
-        class: "text-primary-300 hover:text-white text-sm transition-colors"
-      }, {
-        default: withCtx((_, _push2, _parent2, _scopeId) => {
-          if (_push2) {
-            _push2(`Terms of Service`);
-          } else {
-            return [
-              createTextVNode("Terms of Service")
-            ];
-          }
-        }),
-        _: 1
-      }, _parent));
-      _push(`</div></div></div></footer>`);
+      _push(`<a href="https://www.linkedin.com" target="_blank" rel="noopener" class="block transition hover:text-dental-blue-dark">LinkedIn</a><a href="https://twitter.com" target="_blank" rel="noopener" class="block transition hover:text-dental-blue-dark">Twitter</a></div></div><div><h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Certifications</h3><div class="mt-5 flex flex-wrap gap-2"><!--[-->`);
+      ssrRenderList(certifications, (badge) => {
+        _push(`<span class="rounded-full border border-[#cfd9e2] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#607286]">${ssrInterpolate(badge)}</span>`);
+      });
+      _push(`<!--]--></div></div></div></div><div class="border-t border-[#d8e1e9]"><div class="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-[#708195] sm:px-6 lg:px-8"> © ${ssrInterpolate((/* @__PURE__ */ new Date()).getFullYear())} DentaPro Malaysia. Precision Engineered Excellence. </div></div></footer>`);
     };
   }
 };

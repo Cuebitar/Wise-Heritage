@@ -1,14 +1,13 @@
 <template>
   <div>
-    <!-- Page Hero -->
-    <section class="bg-hero-gradient py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-2 bg-white/15 text-white text-sm font-medium px-4 py-2 rounded-full mb-6 border border-white/20">About Us</span>
-        <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-6">
-          20 Years of Dental<br><span class="text-dental-sky">Excellence</span>
+    <section class="page-intro">
+      <div class="page-intro-panel">
+        <span class="page-intro-eyebrow">About Us</span>
+        <h1 class="page-intro-title">
+          Built on trust, refined through two decades of dental support.
         </h1>
-        <p class="text-primary-100 text-xl max-w-2xl mx-auto">
-          From a small dental supply shop in Shah Alam to Malaysia's most trusted dental equipment company — here's our story.
+        <p class="page-intro-copy">
+          From a small supply operation in Shah Alam to a trusted EMS Dental distributor and nationwide service partner, this is how DentaPro has grown with Malaysian clinics.
         </p>
       </div>
     </section>
@@ -27,7 +26,7 @@
               Starting with just 3 staff and a 500 sq ft warehouse in Shah Alam, we have grown into a 150-person company serving over 500 dental practices across all 13 states and 3 federal territories of Malaysia.
             </p>
             <p class="text-dental-secondary leading-relaxed">
-              Today, DentaPro is an authorized distributor for more than 20 global dental equipment brands, and operates a state-of-the-art service center equipped to handle all brands of dental equipment.
+              Today, DentaPro is an official distributor for leading global dental equipment brands, including EMS Dental in Malaysia, and operates a state-of-the-art service center equipped to support installation, training, and after-sales care across a wide range of dental systems.
             </p>
           </div>
           <div class="grid grid-cols-2 gap-6">

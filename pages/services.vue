@@ -1,14 +1,13 @@
 <template>
   <div>
-    <!-- Hero -->
-    <section class="bg-hero-gradient py-20">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <span class="inline-flex items-center gap-2 bg-white/15 text-white text-sm font-medium px-4 py-2 rounded-full mb-6 border border-white/20">What We Offer</span>
-        <h1 class="font-heading text-5xl md:text-6xl font-bold text-white mb-4">
-          Comprehensive<br><span class="text-dental-sky">Dental Services</span>
+    <section class="page-intro">
+      <div class="page-intro-panel">
+        <span class="page-intro-eyebrow">Services</span>
+        <h1 class="page-intro-title">
+          End-to-end support for clinics that need more than just equipment supply.
         </h1>
-        <p class="text-primary-100 text-xl max-w-2xl mx-auto">
-          Beyond supplying equipment — we support your entire clinic journey from setup to long-term maintenance.
+        <p class="page-intro-copy">
+          From planning and installation to training, maintenance, and fast-response service, we help practices stay operational with confidence.
         </p>
       </div>
     </section>

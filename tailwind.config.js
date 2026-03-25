@@ -24,7 +24,7 @@ export default {
           blue: '#368AB8',
           'blue-light': '#9ED2F0',
           'blue-dark': '#00538A',
-          sky: '#E4FBFF',
+          sky: '#69B7D3',
           white: '#FFFFFF',
           'gray-light': '#F0F6FF',
           text: '#0D1B2A',
