@@ -6,20 +6,26 @@
       @mouseenter="isHovered = true"
       @mouseleave="isHovered = false"
     >
+
       <div class="absolute inset-0 z-0 overflow-hidden">
-        <img
+        <video
           ref="heroBg"
-          src="~/assets/main.webp"
-          alt="Hero Background"
+          src="~/assets/main_video.mp4"
           class="h-full w-full object-cover object-center will-change-transform blur-sm sm:blur-none"
           :style="bgStyle"
+          muted
+          playsinline
+          autoplay
+          loop
+          preload="metadata"
+          aria-hidden="true"
         />
       </div>
       <div class="absolute inset-0 z-0 bg-white/70 sm:bg-white/30"></div>
       <div class="absolute inset-0 z-0 hidden sm:block bg-[radial-gradient(circle_at_top_left,_rgba(255,255,255,0.9),_rgba(255,255,255,0.4)_70%,_transparent_75%,_rgba(212,225,236,0.3)_100%)]"></div>
       <div class="absolute inset-y-0 right-0 z-0 hidden w-full bg-[linear-gradient(180deg,rgba(241,245,249,0.4),rgba(220,230,238,0.6))] lg:block"></div>
 
-      <div class="relative z-10 mx-auto grid min-h-[calc(100vh)] max-w-7xl gap-14 px-4 pb-28 pt-14 sm:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pt-20">
+      <div class="relative z-10 mx-auto grid min-h-[calc(100svh)] max-w-7xl gap-14 px-4 pb-20 pt-14 sm:min-h-[calc(100vh)] sm:px-6 sm:pb-28 lg:grid-cols-[1.05fr_0.95fr] lg:px-8 lg:pt-20">
         <div class="flex max-w-2xl flex-col justify-center">
           <span class="mt-4 mb-7 inline-flex w-fit items-center rounded-full border border-[#bfd7ea] bg-[#edf6fd] px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.24em] text-dental-blue-dark shadow-[0_4px_14px_rgba(0,0,0,0.05)]">
             Official EMS Dental Distributor
@@ -46,7 +52,7 @@
       </div>
 
       <div class="absolute bottom-0 left-0 right-0 z-10 w-full overflow-hidden leading-[0]">
-        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="h-16 w-full">
+        <svg viewBox="0 0 1440 80" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" class="h-12 w-full sm:h-16 [transform:translateZ(1px)]">
           <path d="M0 80H1440V40C1200 0 960 80 720 40C480 0 240 80 0 40V80Z" fill="white"/>
         </svg>
       </div>
@@ -163,74 +169,60 @@
       </div>
     </section>
 
-    <section class="bg-[linear-gradient(180deg,#eef4f8_0%,#e8f0f5_100%)] py-20">
-      <div class="mx-auto grid max-w-7xl overflow-hidden rounded-[2rem] bg-white shadow-[0_35px_80px_rgba(15,23,42,0.12)] lg:grid-cols-[0.95fr_1.05fr]">
-        <div class="bg-dental-blue-dark px-8 py-12 text-white sm:px-10 lg:px-12">
-          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-white/60">Request Consultation</p>
-          <h2 class="mt-4 max-w-sm text-4xl font-semibold leading-tight tracking-[-0.04em]">Ready to Upgrade Your Clinic?</h2>
-          <p class="mt-5 max-w-md text-base leading-7 text-white/78">
-            Speak with a curation specialist to build a custom equipment package tailored to your practice size and clinical goals.
+    <!-- Testimonials Section -->
+    <section class="bg-white py-20 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+          <p class="text-sm font-semibold uppercase tracking-[0.24em] text-dental-blue-dark">Client Feedback</p>
+          <h2 class="mt-4 text-3xl font-semibold tracking-[-0.04em] text-[#111827] sm:text-4xl lg:text-5xl">Trusted by Professionals</h2>
+          <p class="mx-auto mt-4 max-w-2xl text-base leading-7 text-dental-secondary">
+            Discover how our advanced equipment and dedicated support have elevated dental practices across the country.
           </p>
+        </div>
 
-          <div class="mt-10 space-y-5">
-            <div class="flex items-start gap-3">
-              <div class="mt-1 flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 0 1 2-2h2.28a2 2 0 0 1 1.97 1.658l.478 2.87a2 2 0 0 1-.576 1.77l-1.516 1.516a16 16 0 0 0 6.364 6.364l1.516-1.516a2 2 0 0 1 1.77-.576l2.87.478A2 2 0 0 1 21 16.72V19a2 2 0 0 1-2 2h-1C9.716 21 3 14.284 3 6V5Z" />
+        <div class="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-for="testimonial in testimonials" :key="testimonial.author" class="flex flex-col justify-between rounded-[2rem] bg-[#f8fbfd] p-8 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md border border-[#e8f1fb]">
+            <div>
+              <div class="flex gap-1 text-[#fbbf24]">
+                <svg v-for="i in 5" :key="i" class="h-5 w-5" fill="currentColor" viewBox="0 0 20 20">
+                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                 </svg>
               </div>
-              <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Phone Support</p>
-                <a href="tel:+60312345678" class="mt-1 block text-lg font-semibold text-white">+603 1234 5678</a>
-              </div>
+              <p class="mt-6 text-base leading-7 text-dental-secondary">"{{ testimonial.quote }}"</p>
             </div>
-
-            <div class="flex items-start gap-3">
-              <div class="mt-1 flex h-9 w-9 items-center justify-center rounded-xl bg-white/10">
-                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16v12H4z" />
-                  <path stroke-linecap="round" stroke-linejoin="round" d="m4 7 8 6 8-6" />
-                </svg>
+            <div class="mt-8 flex items-center gap-4">
+              <div class="flex h-12 w-12 items-center justify-center rounded-full bg-dental-blue-dark text-lg font-bold text-white shadow-inner">
+                {{ testimonial.author.charAt(0) }}
               </div>
               <div>
-                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-white/55">Email Inquiries</p>
-                <a href="mailto:info@dentapro.com.my" class="mt-1 block text-lg font-semibold text-white">info@dentapro.com.my</a>
+                <p class="text-sm font-semibold text-[#111827]">{{ testimonial.author }}</p>
+                <p class="text-xs text-dental-secondary">{{ testimonial.role }}</p>
               </div>
             </div>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="bg-[#f8fafc] px-8 py-10 sm:px-10 lg:px-12">
-          <form class="grid gap-4 sm:grid-cols-2">
-            <label class="block">
-              <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748b]">Full Name</span>
-              <input type="text" placeholder="John Doe" class="w-full rounded-xl border border-[#dbe4ec] bg-white px-4 py-3 text-sm text-dental-text outline-none transition focus:border-dental-blue-dark focus:ring-2 focus:ring-dental-blue-dark/10" />
-            </label>
-            <label class="block">
-              <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748b]">Practice Name</span>
-              <input type="text" placeholder="Advanced Smiles" class="w-full rounded-xl border border-[#dbe4ec] bg-white px-4 py-3 text-sm text-dental-text outline-none transition focus:border-dental-blue-dark focus:ring-2 focus:ring-dental-blue-dark/10" />
-            </label>
-            <label class="block sm:col-span-2">
-              <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748b]">Email Address</span>
-              <input type="email" placeholder="john@example.com" class="w-full rounded-xl border border-[#dbe4ec] bg-white px-4 py-3 text-sm text-dental-text outline-none transition focus:border-dental-blue-dark focus:ring-2 focus:ring-dental-blue-dark/10" />
-            </label>
-            <label class="block sm:col-span-2">
-              <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748b]">Equipment Interest</span>
-              <select class="w-full rounded-xl border border-[#dbe4ec] bg-white px-4 py-3 text-sm text-dental-text outline-none transition focus:border-dental-blue-dark focus:ring-2 focus:ring-dental-blue-dark/10">
-                <option>Select Category</option>
-                <option v-for="option in inquiryOptions" :key="option">{{ option }}</option>
-              </select>
-            </label>
-            <label class="block sm:col-span-2">
-              <span class="mb-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-[#64748b]">Message</span>
-              <textarea rows="5" placeholder="How can we help you?" class="w-full rounded-xl border border-[#dbe4ec] bg-white px-4 py-3 text-sm text-dental-text outline-none transition focus:border-dental-blue-dark focus:ring-2 focus:ring-dental-blue-dark/10"></textarea>
-            </label>
-            <div class="sm:col-span-2">
-              <NuxtLink to="/contact" class="inline-flex w-full items-center justify-center rounded-xl bg-dental-blue-dark px-6 py-3.5 text-sm font-semibold text-white shadow-[0_18px_40px_rgba(0,83,138,0.16)] transition duration-200 hover:bg-[#00446f]">
-                Request Professional Quote
-              </NuxtLink>
-            </div>
-          </form>
+    <!-- Call to Action Section -->
+    <section class="relative overflow-hidden bg-[linear-gradient(135deg,#003153_0%,#00538a_100%)] py-20 sm:py-28">
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_rgba(255,255,255,0.1),_transparent_40%)]"></div>
+      
+      <div class="relative mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+        <h2 class="text-3xl font-semibold tracking-[-0.04em] text-white sm:text-4xl lg:text-5xl">Ready to Upgrade Your Clinic?</h2>
+        <p class="mx-auto mt-6 max-w-2xl text-lg leading-8 text-white/80">
+          Speak with a curation specialist to build a custom equipment package tailored to your practice size and clinical goals.
+        </p>
+        <div class="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <NuxtLink to="/contact" class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-8 py-4 text-sm font-semibold text-dental-blue-dark shadow-[0_15px_30px_rgba(0,0,0,0.15)] transition duration-200 hover:-translate-y-0.5 hover:bg-[#f8fafc] sm:w-auto">
+            Contact Us Today
+            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14m-4-4 4 4-4 4" />
+            </svg>
+          </NuxtLink>
+          <NuxtLink to="/products" class="inline-flex w-full items-center justify-center rounded-xl border border-white/20 bg-white/10 px-8 py-4 text-sm font-semibold text-white backdrop-blur-sm transition duration-200 hover:bg-white/20 sm:w-auto">
+            Browse Equipment
+          </NuxtLink>
         </div>
       </div>
     </section>
@@ -238,7 +230,7 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { products } from '~/data/products.js'
 
 // --- Hero background effects ---
@@ -263,7 +255,23 @@ const bgStyle = computed(() => ({
   transition: 'transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
 }))
 
-onMounted(() => window.addEventListener('scroll', onScroll, { passive: true }))
+function tryPlayHeroVideo() {
+  const video = heroBg.value
+  if (!video) return
+
+  video.muted = true
+  const playPromise = video.play()
+
+  if (playPromise?.catch) {
+    playPromise.catch(() => {})
+  }
+}
+
+onMounted(() => {
+  tryPlayHeroVideo()
+  window.addEventListener('scroll', onScroll, { passive: true })
+})
+
 onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 const heroHighlights = [
@@ -303,12 +311,22 @@ const featuredCollection = {
   },
 }
 
-const inquiryOptions = [
-  'Dental Chairs',
-  'Imaging Systems',
-  'Sterilization',
-  'Handpieces',
-  'Complete Clinic Setup',
+const testimonials = [
+  {
+    quote: "The EMS prophylaxis equipment we procured has completely transformed our hygiene workflows. The patient feedback has been phenomenal.",
+    author: "Dr. Sarah Lim",
+    role: "Lead Dentist, Advanced Dental"
+  },
+  {
+    quote: "Exceptional service from day one. Their team guided us through the entire setup process, ensuring our imaging systems were perfectly calibrated.",
+    author: "Dr. Michael Chen",
+    role: "Founder, Pristine Smiles Clinic"
+  },
+  {
+    quote: "Reliable after-sales support makes all the difference. We never have to worry about downtime with their rapid response technical team.",
+    author: "Dr. Emily Wong",
+    role: "Orthodontist, Zenith Dental Center"
+  }
 ]
 
 const ShieldIcon = {

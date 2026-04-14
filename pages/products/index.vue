@@ -9,10 +9,10 @@
     </section>
 
     <!-- Filters & Products -->
-    <section class="py-12 bg-dental-gray-light min-h-screen">
+    <section class="pb-12 bg-dental-gray-light min-h-screen">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <!-- Breadcrumb -->
-        <nav class="flex text-sm text-dental-secondary mb-8" aria-label="Breadcrumb">
+        <nav class="flex text-sm text-dental-secondary pt-4 pb-8" aria-label="Breadcrumb">
           <ol class="inline-flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap">
             <li class="inline-flex items-center">
               <NuxtLink to="/" class="inline-flex items-center hover:text-dental-blue transition-colors">
