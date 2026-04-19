@@ -1,134 +1,92 @@
 <template>
-  <div>
-    <section class="page-intro">
-      <div class="page-intro-panel">
-        <span class="page-intro-eyebrow">Product Catalog</span>
-        <h1 class="page-intro-title">Curated dental systems for modern clinical practice.</h1>
-        <p class="page-intro-copy">Browse our range of professional equipment, compare categories, and find the right setup for your operatory.</p>
+  <div class="section-pad">
+    <section class="shell ">
+      <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+        <div>
+          <span class="eyebrow-light">Catalog</span>
+          <h1 class="headline mt-6 max-w-3xl">A curated equipment catalog with faster paths to shortlisting and enquiry.</h1>
+        </div>
+        <div class="surface-panel p-6 sm:p-8">
+          <p class="section-copy">Filter by category, scan product ranges, and move straight into WhatsApp or enquiry when you need pricing, availability, or specification advice.</p>
+        </div>
       </div>
     </section>
 
-    <!-- Filters & Products -->
-    <section class="pb-12 bg-dental-gray-light min-h-screen">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Breadcrumb -->
-        <nav class="flex text-sm text-dental-secondary pt-4 pb-8" aria-label="Breadcrumb">
-          <ol class="inline-flex items-center space-x-1 md:space-x-3 overflow-x-auto whitespace-nowrap">
-            <li class="inline-flex items-center">
-              <NuxtLink to="/" class="inline-flex items-center hover:text-dental-blue transition-colors">
-                <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path></svg>
-                Home
-              </NuxtLink>
-            </li>
-            <li :aria-current="selectedCategory === 'All' ? 'page' : undefined">
-              <div class="flex items-center">
-                <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
-                <NuxtLink v-if="selectedCategory !== 'All'" to="/products" @click.prevent="selectedCategory = 'All'" class="ml-1 md:ml-2 hover:text-dental-blue transition-colors">Products</NuxtLink>
-                <span v-else class="ml-1 md:ml-2 text-gray-500 font-medium">Products</span>
-              </div>
-            </li>
-            <li v-if="selectedCategory !== 'All'" aria-current="page">
-              <div class="flex items-center">
-                <svg class="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clip-rule="evenodd"></path></svg>
-                <span class="ml-1 md:ml-2 text-gray-500 font-medium">{{ selectedCategory }}</span>
-              </div>
-            </li>
-          </ol>
-        </nav>
-
-        <!-- Search + Filter Bar -->
-        <div class="flex flex-col md:flex-row gap-4 mb-8">
-          <div class="relative flex-1">
-            <svg class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-dental-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35"/>
+    <section class="shell mt-12">
+      <div class="surface-panel p-5 sm:p-6">
+        <div class="grid gap-4 lg:grid-cols-[1fr_260px]">
+          <div class="relative">
+            <input v-model="searchQuery" type="text" class="input-field pl-12" placeholder="Search products, categories, brands..." />
+            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-dental-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="11" cy="11" r="8" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3" />
             </svg>
-            <input
-              v-model="searchQuery"
-              type="text"
-              placeholder="Search products, brands, categories..."
-              class="input-field pl-12"
-            />
           </div>
-          <select v-model="selectedCategory" class="input-field md:w-64">
-            <option v-for="cat in categories" :key="cat" :value="cat">{{ cat }}</option>
+          <select v-model="selectedCategory" class="input-field">
+            <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
           </select>
         </div>
 
-        <!-- Category Chips -->
-        <div class="md:flex flex-wrap gap-2 mb-8 hidden">
+        <div class="mt-4 flex flex-wrap gap-2">
           <button
-            v-for="cat in categories"
-            :key="cat"
-            @click="selectedCategory = cat"
-            :class="['px-4 py-2 rounded-full text-sm font-medium transition-all duration-200',
-              selectedCategory === cat
-                ? 'bg-dental-blue text-white shadow-btn'
-                : 'bg-white text-dental-secondary hover:text-dental-blue border border-primary-200 hover:border-dental-blue'
-            ]"
+            v-for="category in categories"
+            :key="category"
+            type="button"
+            class="rounded-full px-4 py-2 text-xs font-bold uppercase tracking-[0.2em] transition duration-300"
+            :class="selectedCategory === category ? 'bg-dental-blue-dark text-white' : 'bg-white/70 text-dental-secondary border border-[rgba(19,54,74,0.12)] hover:border-[rgba(19,54,74,0.24)]'"
+            @click="selectedCategory = category"
           >
-            {{ cat }}
+            {{ category }}
           </button>
-        </div>
-
-        <!-- Results count -->
-        <p class="text-dental-secondary text-sm mb-6">
-          Showing <span class="font-semibold text-dental-blue">{{ filteredProducts.length }}</span> products
-          <span v-if="selectedCategory !== 'All'"> in <strong>{{ selectedCategory }}</strong></span>
-          <span v-if="searchQuery"> matching "<strong>{{ searchQuery }}</strong>"</span>
-        </p>
-
-        <!-- Product Grid -->
-        <div v-if="filteredProducts.length" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          <NuxtLink
-            v-for="product in filteredProducts"
-            :key="product.id"
-            :to="`/products/${product.id}`"
-            class="card overflow-hidden group hover:-translate-y-1 transition-all duration-300"
-          >
-            <div class="bg-gradient-to-br from-primary-50 to-primary-100 h-44 flex items-center justify-center text-6xl group-hover:scale-110 transition-transform duration-500">
-              {{ product.image }}
-            </div>
-            <div class="p-5">
-              <div class="flex items-center justify-between mb-2">
-                <span v-if="product.badge" :class="['badge', product.badgeColor === 'blue' ? 'badge-blue' : 'badge-sky']">{{ product.badge }}</span>
-                <span v-else></span>
-                <span class="text-xs text-dental-secondary font-medium">{{ product.brand }}</span>
-              </div>
-              <h3 class="font-semibold text-dental-text text-sm leading-tight mb-1 group-hover:text-dental-blue transition-colors">{{ product.name }}</h3>
-              <p class="text-xs text-dental-secondary mb-3">{{ product.category }}</p>
-              <div class="flex items-center justify-between">
-                <span class="text-dental-blue font-bold text-sm">{{ product.price }}</span>
-                <span class="text-dental-blue opacity-0 group-hover:opacity-100 transition-opacity duration-200 text-xs font-medium">View Details →</span>
-              </div>
-            </div>
-          </NuxtLink>
-        </div>
-
-        <!-- Empty state -->
-        <div v-else class="text-center py-20">
-          <div class="text-6xl mb-4">🔍</div>
-          <h3 class="font-heading text-2xl font-bold text-dental-blue-dark mb-2">No products found</h3>
-          <p class="text-dental-secondary mb-6">Try adjusting your search or filter criteria.</p>
-          <button @click="clearFilters" class="btn-primary">Clear Filters</button>
         </div>
       </div>
     </section>
 
-    <!-- CTA -->
-    <section class="py-14 bg-white">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="section-title mb-4">Can't Find What You Need?</h2>
-        <p class="section-sub mb-8">We carry many more products from our supplier network. Contact us and our team will help you source the right equipment.</p>
-        <NuxtLink to="/contact" class="btn-primary">Contact Our Team</NuxtLink>
+    <section class="shell mt-8">
+      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-sm text-dental-secondary">
+          Showing <span class="font-bold text-dental-blue-dark">{{ filteredProducts.length }}</span> products
+        </p>
+        <button type="button" class="line-link" @click="clearFilters">Reset filters</button>
+      </div>
+
+      <div v-if="filteredProducts.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+        <NuxtLink
+          v-for="product in filteredProducts"
+          :key="product.id"
+          :to="`/products/${product.id}`"
+          class="surface-panel group overflow-hidden p-6 transition duration-300 hover:-translate-y-1"
+        >
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-dental-blue">{{ product.category }}</p>
+              <h2 class="mt-5 text-4xl leading-[0.95]">{{ product.name }}</h2>
+            </div>
+            <div class="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(19,54,74,0.1)] text-xl text-dental-blue-dark">{{ product.image }}</div>
+          </div>
+          <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ product.description }}</p>
+          <div class="mt-6 flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-5">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.18em] text-dental-secondary">{{ product.brand }}</p>
+              <p class="mt-1 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-dark">{{ product.price }}</p>
+            </div>
+            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(19,54,74,0.12)] transition duration-300 group-hover:translate-x-1">→</span>
+          </div>
+        </NuxtLink>
+      </div>
+
+      <div v-else class="surface-panel p-10 text-center">
+        <p class="font-heading text-5xl">No products match this search.</p>
+        <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">Try another category or reset the filters to browse the full catalog.</p>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted } from 'vue'
-import { useRoute, useRouter } from 'nuxt/app'
-import { products, categories } from '~/data/products.js'
+import { computed, onMounted, ref, watch } from 'vue'
+import { useRoute, useRouter, useSeoMeta } from '#imports'
+import { categories, products } from '~/data/products.js'
 
 const route = useRoute()
 const router = useRouter()
@@ -136,33 +94,29 @@ const searchQuery = ref('')
 const selectedCategory = ref('All')
 
 onMounted(() => {
-  if (route.query.category && categories.includes(route.query.category)) {
+  if (typeof route.query.category === 'string' && categories.includes(route.query.category)) {
     selectedCategory.value = route.query.category
   }
 })
 
-watch(selectedCategory, (newCat) => {
-  if (newCat === 'All') {
-    const { category, ...query } = route.query
-    router.replace({ query })
-  } else {
-    router.replace({ query: { ...route.query, category: newCat } })
+watch(selectedCategory, (value) => {
+  if (value === 'All') {
+    const { category, ...rest } = route.query
+    router.replace({ query: rest })
+    return
   }
+
+  router.replace({ query: { ...route.query, category: value } })
 })
 
 const filteredProducts = computed(() => {
   let list = products
   if (selectedCategory.value !== 'All') {
-    list = list.filter(p => p.category === selectedCategory.value)
+    list = list.filter((product) => product.category === selectedCategory.value)
   }
   if (searchQuery.value.trim()) {
-    const q = searchQuery.value.toLowerCase()
-    list = list.filter(p =>
-      p.name.toLowerCase().includes(q) ||
-      p.brand.toLowerCase().includes(q) ||
-      p.category.toLowerCase().includes(q) ||
-      p.description.toLowerCase().includes(q)
-    )
+    const query = searchQuery.value.toLowerCase()
+    list = list.filter((product) => [product.name, product.brand, product.category, product.description].some((value) => value.toLowerCase().includes(query)))
   }
   return list
 })
@@ -171,4 +125,9 @@ const clearFilters = () => {
   searchQuery.value = ''
   selectedCategory.value = 'All'
 }
+
+useSeoMeta({
+  title: 'Catalog',
+  description: 'Browse Wise Heritage dental equipment by category, compare systems, and move quickly into enquiry.',
+})
 </script>

@@ -1,127 +1,64 @@
 <template>
-  <div>
-    <section class="page-intro">
-      <div class="page-intro-panel">
-        <span class="page-intro-eyebrow">About Us</span>
-        <h1 class="page-intro-title">
-          Built on trust, refined through two decades of dental support.
-        </h1>
-        <p class="page-intro-copy">
-          From a small supply operation in Shah Alam to a trusted EMS Dental distributor and nationwide service partner, this is how DentaPro has grown with Malaysian clinics.
-        </p>
-      </div>
-    </section>
-
-    <!-- Story -->
-    <section class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-2 gap-16 items-center">
-          <div>
-            <span class="badge-blue mb-4 inline-block">Our Story</span>
-            <h2 class="section-title mb-6">Built on Trust,<br>Driven by Innovation</h2>
-            <p class="text-dental-secondary leading-relaxed mb-5">
-              DentaPro Malaysia was founded in 2003 by Dr. Samuel Tan, a former practicing dentist who identified a critical gap in the Malaysian market: dental clinics deserved better access to high-quality, certified equipment with proper after-sales support.
-            </p>
-            <p class="text-dental-secondary leading-relaxed mb-5">
-              Starting with just 3 staff and a 500 sq ft warehouse in Shah Alam, we have grown into a 150-person company serving over 500 dental practices across all 13 states and 3 federal territories of Malaysia.
-            </p>
-            <p class="text-dental-secondary leading-relaxed">
-              Today, DentaPro is an official distributor for leading global dental equipment brands, including EMS Dental in Malaysia, and operates a state-of-the-art service center equipped to support installation, training, and after-sales care across a wide range of dental systems.
-            </p>
-          </div>
-          <div class="grid grid-cols-2 gap-6">
-            <div v-for="stat in companyStats" :key="stat.label" class="card p-6 text-center">
-              <div class="text-3xl mb-2">{{ stat.icon }}</div>
-              <div class="font-heading text-3xl font-bold text-dental-blue mb-1">{{ stat.value }}</div>
-              <div class="text-dental-secondary text-sm">{{ stat.label }}</div>
+  <div class="section-pad">
+    <section class="shell">
+      <div class="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
+        <div>
+          <span class="eyebrow-light">About Wise Heritage</span>
+          <h1 class="headline mt-6 max-w-3xl">Built to make dental procurement feel precise, elegant, and genuinely supported.</h1>
+          <p class="section-copy mt-6 max-w-2xl">
+            Wise Heritage positions itself as the specialist layer between ambitious clinics and high-performance equipment. We focus on EMS systems, clinical planning, and after-sales service that stays close to the realities of treatment-room operations.
+          </p>
+        </div>
+        <div class="surface-panel-dark p-8">
+          <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe0d1]">Showroom principles</p>
+          <div class="mt-6 space-y-5">
+            <div v-for="principle in principles" :key="principle.title">
+              <h2 class="text-3xl">{{ principle.title }}</h2>
+              <p class="mt-2 text-sm leading-7 text-white/66">{{ principle.copy }}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Mission & Vision -->
-    <section class="py-20 bg-dental-gray-light">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-2 gap-8">
-          <div class="card p-8 border-l-4 border-dental-blue">
-            <div class="text-4xl mb-4">🎯</div>
-            <h3 class="font-heading text-2xl font-bold text-dental-blue-dark mb-4">Our Mission</h3>
-            <p class="text-dental-secondary leading-relaxed">
-              To empower Malaysian dental professionals with world-class equipment, reliable support, and continuing education — so they can deliver the highest standard of patient care.
-            </p>
-          </div>
-          <div class="card p-8 border-l-4 border-dental-sky">
-            <div class="text-4xl mb-4">🔭</div>
-            <h3 class="font-heading text-2xl font-bold text-dental-blue-dark mb-4">Our Vision</h3>
-            <p class="text-dental-secondary leading-relaxed">
-              To be the most trusted dental equipment partner in Southeast Asia, setting the benchmark for quality, service, and innovation in the dental industry.
-            </p>
-          </div>
+    <section class="shell mt-16">
+      <div class="grid gap-6 md:grid-cols-3">
+        <div v-for="stat in stats" :key="stat.label" class="surface-panel p-6">
+          <p class="font-heading text-5xl">{{ stat.value }}</p>
+          <p class="mt-2 text-sm uppercase tracking-[0.24em] text-dental-blue">{{ stat.label }}</p>
+          <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ stat.copy }}</p>
         </div>
       </div>
     </section>
 
-    <!-- Milestones Timeline -->
-    <section class="py-20 bg-white">
-      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-          <span class="badge-blue mb-3 inline-block">History</span>
-          <h2 class="section-title">Our Milestones</h2>
-        </div>
-        <div class="relative">
-          <div class="absolute left-8 md:left-1/2 top-0 bottom-0 w-0.5 bg-primary-200 -translate-x-1/2"></div>
-          <div v-for="(milestone, i) in milestones" :key="milestone.year"
-            :class="['relative flex items-start gap-6 mb-10', i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse']"
-          >
-            <div :class="['flex-1', i % 2 === 0 ? 'md:text-right' : 'md:text-left', 'text-left pl-16 md:pl-0']">
-              <div class="card p-5 inline-block text-left md:max-w-xs">
-                <span class="badge-blue text-xs mb-2 inline-block">{{ milestone.year }}</span>
-                <h4 class="font-semibold text-dental-text mb-1">{{ milestone.title }}</h4>
-                <p class="text-dental-secondary text-sm">{{ milestone.desc }}</p>
-              </div>
-            </div>
-            <div class="absolute left-8 md:static md:flex-shrink-0 w-8 h-8 bg-dental-blue rounded-full border-4 border-white shadow-md flex items-center justify-center -translate-x-4 md:translate-x-0 z-10">
-              <span class="text-white text-sm">{{ milestone.icon }}</span>
-            </div>
-            <div class="hidden md:block flex-1"></div>
-          </div>
+    <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="section-kicker">Our story</p>
+        <h2 class="headline mt-4">From distributor to clinical partner.</h2>
+      </div>
+      <div class="space-y-6">
+        <div v-for="chapter in story" :key="chapter.year" class="surface-panel p-6">
+          <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-dental-blue">{{ chapter.year }}</p>
+          <h3 class="mt-4 text-3xl">{{ chapter.title }}</h3>
+          <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ chapter.copy }}</p>
         </div>
       </div>
     </section>
 
-    <!-- Team -->
-    <section class="py-20 bg-dental-gray-light">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <span class="badge-blue mb-3 inline-block">Our Team</span>
-          <h2 class="section-title mb-4">Meet Our Leadership</h2>
+    <section class="shell mt-16">
+      <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="section-kicker">Leadership</p>
+          <h2 class="headline mt-3">A team spanning sales, service, and project delivery.</h2>
         </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div v-for="member in team" :key="member.name" class="card p-6 text-center hover:-translate-y-1 transition-all duration-300">
-            <div class="w-20 h-20 mx-auto bg-hero-gradient rounded-full flex items-center justify-center text-2xl font-bold text-white mb-4 shadow-btn">
-              {{ member.avatar }}
-            </div>
-            <h3 class="font-semibold text-dental-text">{{ member.name }}</h3>
-            <p class="text-dental-blue text-xs font-medium mt-1">{{ member.role }}</p>
-            <p class="text-dental-secondary text-xs mt-2 leading-relaxed">{{ member.bio }}</p>
-          </div>
-        </div>
+        <NuxtLink to="/contact" class="line-link">Meet the team via enquiry →</NuxtLink>
       </div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="py-16 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-10">
-          <h2 class="section-title">Certifications & Memberships</h2>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
-          <div v-for="cert in certifications" :key="cert.name" class="card p-6 text-center hover:-translate-y-1 transition-all duration-300">
-            <div class="text-4xl mb-3">{{ cert.icon }}</div>
-            <div class="font-bold text-dental-blue text-sm">{{ cert.name }}</div>
-            <div class="text-dental-secondary text-xs mt-1">{{ cert.desc }}</div>
-          </div>
+      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div v-for="member in team" :key="member.name" class="surface-panel p-6">
+          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-dental-blue-dark text-lg font-bold text-white">{{ member.avatar }}</div>
+          <h3 class="mt-6 text-3xl">{{ member.name }}</h3>
+          <p class="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-dental-blue">{{ member.role }}</p>
+          <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ member.bio }}</p>
         </div>
       </div>
     </section>
@@ -129,34 +66,35 @@
 </template>
 
 <script setup>
-const companyStats = [
-  { icon: '📅', value: '2003', label: 'Founded' },
-  { icon: '👥', value: '150+', label: 'Team Members' },
-  { icon: '🏥', value: '500+', label: 'Clinic Partners' },
-  { icon: '📦', value: '1,000+', label: 'Products' },
+import { useSeoMeta } from '#imports'
+
+const principles = [
+  { title: 'Clinical clarity', copy: 'Every product conversation should connect back to workflow, room usage, and operator confidence.' },
+  { title: 'Service proximity', copy: 'A premium sale is incomplete without install planning, handover, and realistic support pathways.' },
+  { title: 'Calm authority', copy: 'Our brand language aims to feel specialist and assured rather than loud, generic, or trade-show noisy.' },
 ]
 
-const milestones = [
-  { year: '2003', icon: '🏪', title: 'Company Founded', desc: 'DentaPro established in Shah Alam, Selangor with 3 staff and a small warehouse.' },
-  { year: '2007', icon: '🤝', title: 'First International Partnership', desc: 'Became authorized distributor for NSK Japan and W&H Austria in Malaysia.' },
-  { year: '2010', icon: '🏗️', title: 'New Headquarters', desc: 'Moved to our 20,000 sq ft headquarters and service center in Shah Alam.' },
-  { year: '2013', icon: '🏅', title: 'ISO 9001 Certified', desc: 'Achieved ISO 9001:2008 certification for quality management systems.' },
-  { year: '2016', icon: '🌏', title: 'East Malaysia Expansion', desc: 'Opened service offices in Kota Kinabalu and Kuching to serve East Malaysia.' },
-  { year: '2020', icon: '💻', title: 'Digital Transformation', desc: 'Launched online ordering portal and virtual showroom during the pandemic.' },
-  { year: '2023', icon: '🎉', title: '20th Anniversary', desc: 'Celebrated 20 years of service with over 500 clinic partners across Malaysia.' },
+const stats = [
+  { value: '20+', label: 'Years', copy: 'Supporting clinics, project teams, and service coordination across Malaysia.' },
+  { value: '500+', label: 'Partner clinics', copy: 'Private and specialist practices that rely on us for system sourcing and aftercare.' },
+  { value: 'EMS', label: 'Signature focus', copy: 'A dedicated emphasis on guided biofilm therapy systems and hygiene-room upgrades.' },
+]
+
+const story = [
+  { year: '2003', title: 'Started with field-level clinic support', copy: 'The company began by helping practices source dependable equipment with more personal guidance than large catalog resellers offered.' },
+  { year: '2016', title: 'Expanded into service-led installations', copy: 'The business evolved from supply-only procurement into planning, delivery coordination, and technical follow-through.' },
+  { year: 'Today', title: 'Positioning as an EMS-forward showroom', copy: 'The current identity focuses on premium prophylaxis, curated equipment systems, and cleaner digital access for enquiries and support.' },
 ]
 
 const team = [
-  { avatar: 'ST', name: 'Dr. Samuel Tan', role: 'Founder & CEO', bio: 'Former practicing dentist with vision to elevate dental equipment standards in Malaysia.' },
-  { avatar: 'LM', name: 'Lee Mei Ying', role: 'Chief Operating Officer', bio: '15 years of experience in medical device distribution and operations management.' },
-  { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Head of Technical Services', bio: 'Master-certified dental equipment technician, leads our 30-strong service team.' },
-  { avatar: 'PK', name: 'Priya Krishnan', role: 'Director of Sales', bio: 'Built DentaPro\'s nationwide sales network covering all 13 states of Malaysia.' },
+  { avatar: 'ST', name: 'Samuel Tan', role: 'Founder & Managing Director', bio: 'Shapes long-term partnerships with clinics and supplier brands while guiding the company’s specialist positioning.' },
+  { avatar: 'MY', name: 'Mei Ying Lee', role: 'Operations Lead', bio: 'Coordinates procurement, scheduling, and the behind-the-scenes flow that keeps projects on time.' },
+  { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Technical Services Head', bio: 'Leads installation, preventive maintenance, and service escalation across key equipment categories.' },
+  { avatar: 'PK', name: 'Priya Krishnan', role: 'Commercial Director', bio: 'Works with clinics on quotations, fit-out planning, and product matching based on room and workflow needs.' },
 ]
 
-const certifications = [
-  { icon: '🏛️', name: 'MDA Registered', desc: 'Medical Device Authority Malaysia' },
-  { icon: '📋', name: 'ISO 9001:2015', desc: 'Quality Management System' },
-  { icon: '🏥', name: 'MOH Compliant', desc: 'Ministry of Health Malaysia' },
-  { icon: '🌟', name: 'ADA Member', desc: 'Asian Dental Association' },
-]
+useSeoMeta({
+  title: 'About',
+  description: 'Learn how Wise Heritage supports Malaysian clinics with EMS-focused dental equipment, project planning, and after-sales service.',
+})
 </script>

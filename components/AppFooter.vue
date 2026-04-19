@@ -1,59 +1,105 @@
 <template>
-  <footer class="border-t border-[#dde5ed] bg-[#edf3f8] text-[#334155]">
-    <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+  <!-- ================================================================
+       APP FOOTER
+       Four-column layout: brand blurb, navigation, contact details,
+       and a fast-enquiry CTA card. Uses a deep navy background.
+
+       Key contrast fix: the "Fast Enquiry" card previously used the
+       light surface-panel class inside the dark footer, causing text
+       to be nearly invisible. It now uses a dark transparent panel
+       (bg-white/[0.07]) so all text reads clearly at high contrast.
+       ================================================================ -->
+  <footer class="mt-16 border-t border-[rgba(19,54,74,0.12)] bg-[rgba(10,33,49,0.98)] text-white">
+    <div class="shell py-14">
+      <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
+
+        <!-- Brand blurb column -->
         <div>
-          <span class="block font-heading text-2xl italic leading-none text-dental-blue-dark">DentaPro</span>
-          <p class="mt-5 max-w-xs text-sm leading-6 text-[#607286]">
-            Precision engineered excellence in dental distribution. Curating the tools for tomorrow’s smile.
+          <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#9fe0d1]">Official EMS partner</p>
+          <h2 class="mt-4 max-w-sm font-heading text-4xl leading-[0.95]">Malaysia's clinical showroom for precision prophylaxis and operatory systems.</h2>
+          <p class="mt-4 max-w-md text-sm leading-7 text-white/68">
+            Wise Heritage helps clinics specify, procure, install, and maintain premium dental systems with direct access to product guidance, training, and service support.
           </p>
         </div>
 
+        <!-- Navigation links column -->
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Quick Links</h3>
-          <div class="mt-5 space-y-3 text-sm">
-            <NuxtLink v-for="link in quickLinks" :key="link.to" :to="link.to" class="block transition hover:text-dental-blue-dark">
+          <h3 class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Navigate</h3>
+          <div class="mt-5 space-y-3 text-sm text-white/80">
+            <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="block transition hover:text-[#9fe0d1]">
               {{ link.label }}
             </NuxtLink>
           </div>
         </div>
 
+        <!-- Contact details column -->
         <div>
-          <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Connect</h3>
-          <div class="mt-5 space-y-3 text-sm">
-            <a href="mailto:info@dentapro.com.my" class="block transition hover:text-dental-blue-dark">Contact Us</a>
-            <NuxtLink to="/contact" class="block transition hover:text-dental-blue-dark">Newsletter Signup</NuxtLink>
-            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="block transition hover:text-dental-blue-dark">LinkedIn</a>
-            <a href="https://twitter.com" target="_blank" rel="noopener" class="block transition hover:text-dental-blue-dark">Twitter</a>
+          <h3 class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Contact</h3>
+          <div class="mt-5 space-y-3 text-sm text-white/80">
+            <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="block transition hover:text-[#9fe0d1]">WhatsApp concierge</a>
+            <a :href="`mailto:${siteConfig.email}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.email }}</a>
+            <a href="tel:+60312345678" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.phone }}</a>
+            <!-- Address at slightly lower opacity as secondary info -->
+            <p class="pt-2 leading-6 text-white/65">{{ siteConfig.addressLines.join(', ') }}</p>
           </div>
         </div>
 
-        <div>
-          <h3 class="text-sm font-semibold uppercase tracking-[0.2em] text-[#526273]">Certifications</h3>
-          <div class="mt-5 flex flex-wrap gap-2">
-            <span v-for="badge in certifications" :key="badge" class="rounded-full border border-[#cfd9e2] bg-white px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-[#607286]">
-              {{ badge }}
-            </span>
+        <!-- Fast Enquiry CTA card
+             CONTRAST FIX: uses a dark transparent bg-white/[0.07] panel
+             instead of the light surface-panel class which was causing
+             white text to appear nearly invisible on the grayish overlay. -->
+        <div class="rounded-[2rem] border border-white/12 bg-white/[0.07] backdrop-blur">
+          <div class="p-6">
+            <p class="text-xs font-bold uppercase tracking-[0.28em] text-[#9fe0d1]">Fast enquiry</p>
+            <!-- Text at /85 opacity for strong readability on dark background -->
+            <p class="mt-4 text-sm leading-7 text-white/85">Send us your clinic list, product shortlist, or service issue and we'll route it to the right team.</p>
+            <div class="mt-6 space-y-3">
+              <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-primary !flex !w-full !justify-center !px-4 !py-3">Open WhatsApp</a>
+              <!-- Secondary button with explicit white text for dark footer context -->
+              <NuxtLink to="/contact" class="btn-secondary !flex !w-full !justify-center !px-4 !py-3 !text-white !border-white/20 !bg-white/10">Use contact form</NuxtLink>
+            </div>
           </div>
         </div>
+
       </div>
     </div>
 
-    <div class="border-t border-[#d8e1e9]">
-      <div class="mx-auto max-w-7xl px-4 py-5 text-center text-xs text-[#708195] sm:px-6 lg:px-8">
-        © {{ new Date().getFullYear() }} DentaPro Malaysia. Precision Engineered Excellence.
+    <!-- Copyright bar -->
+    <div class="border-t border-white/10">
+      <div class="shell flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+        <p>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</p>
+        <p>EMS-focused dental equipment distributor for Malaysian clinics.</p>
       </div>
     </div>
   </footer>
 </template>
 
 <script setup>
-const quickLinks = [
-  { to: '/products', label: 'Products' },
-  { to: '/services', label: 'Services' },
+/**
+ * AppFooter.vue
+ * ─────────────────────────────────────────────────────────────────────────────
+ * Site-wide footer component rendered at the bottom of every page via app.vue.
+ *
+ * Sections:
+ *  1. Brand blurb   — company positioning and EMS partner label
+ *  2. Navigation    — quick links mirroring the top navbar
+ *  3. Contact       — WhatsApp, email, phone, and address
+ *  4. Fast enquiry  — dual CTA: WhatsApp + contact form
+ *
+ * Design note: All columns sit inside a deep navy footer (bg-[rgba(10,33,49,0.98)]).
+ * The fast-enquiry card intentionally avoids the light surface-panel class and
+ * uses bg-white/[0.07] so white text remains clearly readable.
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
+import { siteConfig } from '~/data/site.js'
+
+/** Footer navigation links — mirrors the top navbar set. */
+const links = [
+  { to: '/', label: 'Home' },
   { to: '/about', label: 'About Us' },
+  { to: '/products', label: 'Catalog' },
+  { to: '/services', label: 'Services' },
+  { to: '/blog', label: 'Journal' },
   { to: '/contact', label: 'Contact' },
 ]
-
-const certifications = ['ISO 9001', 'ADA Member', 'MDA Verified']
 </script>

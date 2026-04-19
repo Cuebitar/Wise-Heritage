@@ -1,91 +1,60 @@
 <template>
-  <div>
-    <section class="page-intro">
-      <div class="page-intro-panel">
-        <span class="page-intro-eyebrow">Services</span>
-        <h1 class="page-intro-title">
-          End-to-end support for clinics that need more than just equipment supply.
-        </h1>
-        <p class="page-intro-copy">
-          From planning and installation to training, maintenance, and fast-response service, we help practices stay operational with confidence.
-        </p>
+  <div class="section-pad">
+    <section class="shell">
+      <div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
+        <div>
+          <span class="eyebrow-light">Services</span>
+          <h1 class="headline mt-6 max-w-3xl">The support layer that keeps premium equipment usable after the pitch deck ends.</h1>
+        </div>
+        <div class="surface-panel p-8">
+          <p class="section-copy">
+            We support specification, deployment, team onboarding, service contracts, and maintenance planning so equipment choices continue to make sense long after purchase.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- Services Grid -->
-    <section class="py-20 bg-dental-gray-light">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <div
-            v-for="(service, i) in services"
-            :key="service.id"
-            class="card p-8 hover:-translate-y-2 transition-all duration-300 group"
-          >
-            <div class="w-16 h-16 bg-gradient-to-br from-primary-100 to-primary-200 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300">
-              {{ service.icon }}
-            </div>
-            <h3 class="font-heading text-xl font-bold text-dental-blue-dark mb-3">{{ service.title }}</h3>
-            <p class="text-dental-secondary text-sm leading-relaxed mb-5">{{ service.description }}</p>
-            <ul class="space-y-2">
-              <li v-for="f in service.features" :key="f" class="flex items-center gap-2 text-xs text-dental-secondary">
-                <svg class="w-4 h-4 text-dental-blue flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
-                </svg>
-                {{ f }}
-              </li>
-            </ul>
+    <section class="shell mt-16">
+      <div class="grid gap-6 lg:grid-cols-3">
+        <div v-for="service in services" :key="service.id" class="surface-panel p-7">
+          <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-dental-blue">{{ service.title }}</p>
+          <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ service.description }}</p>
+          <ul class="mt-6 space-y-3 text-sm text-dental-secondary">
+            <li v-for="item in service.features" :key="item" class="flex items-start gap-3">
+              <span class="mt-2 h-1.5 w-1.5 rounded-full bg-dental-blue"></span>
+              <span>{{ item }}</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="section-kicker">Delivery flow</p>
+        <h2 class="headline mt-4">A simple process clinics can actually follow.</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        <div v-for="(step, index) in steps" :key="step.title" class="surface-panel p-6">
+          <p class="font-heading text-5xl text-dental-blue-dark/25">0{{ index + 1 }}</p>
+          <h3 class="mt-3 text-3xl">{{ step.title }}</h3>
+          <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ step.copy }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="shell mt-16">
+      <div class="surface-panel-dark p-8 sm:p-10">
+        <div class="grid gap-8 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe0d1]">Coverage</p>
+            <h2 class="mt-4 font-heading text-5xl">Supporting practices across Peninsular and East Malaysia.</h2>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Process -->
-    <section class="py-20 bg-white">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-14">
-          <span class="badge-blue mb-3 inline-block">How It Works</span>
-          <h2 class="section-title">Our Service Process</h2>
-        </div>
-        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 relative">
-          <!-- Connector line (desktop) -->
-          <div class="hidden lg:block absolute top-10 left-[calc(12.5%+16px)] right-[calc(12.5%+16px)] h-0.5 bg-primary-200 z-0"></div>
-          <div v-for="(step, i) in processSteps" :key="i" class="relative z-10 text-center">
-            <div class="w-20 h-20 mx-auto bg-hero-gradient rounded-full flex items-center justify-center text-2xl shadow-btn mb-4">
-              {{ step.icon }}
+          <div class="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div v-for="state in malaysiaStates" :key="state" class="rounded-[1.2rem] border border-white/10 px-4 py-3 text-sm text-white/76">
+              {{ state }}
             </div>
-            <div class="absolute -top-2 left-1/2 -translate-x-1/2 w-6 h-6 bg-white border-2 border-dental-blue rounded-full flex items-center justify-center text-dental-blue text-xs font-bold">
-              {{ i + 1 }}
-            </div>
-            <h4 class="font-semibold text-dental-text mb-2">{{ step.title }}</h4>
-            <p class="text-dental-secondary text-xs">{{ step.desc }}</p>
           </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Service Areas -->
-    <section class="py-20 bg-hero-gradient">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <h2 class="font-heading text-4xl font-bold text-white mb-4">We Serve All of Malaysia</h2>
-          <p class="text-primary-100 text-lg">Our service network covers all 13 states and 3 federal territories.</p>
-        </div>
-        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          <div v-for="state in malaysiaStates" :key="state" class="bg-white/10 border border-white/20 rounded-xl px-4 py-3 text-center text-white text-sm font-medium hover:bg-white/20 transition-colors duration-200">
-            {{ state }}
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section class="py-16 bg-white">
-      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-        <h2 class="section-title mb-4">Need a Service Quote?</h2>
-        <p class="section-sub mb-8">Get in touch and our service team will respond within 24 hours.</p>
-        <div class="flex flex-wrap gap-4 justify-center">
-          <NuxtLink to="/contact" class="btn-primary">Contact Us</NuxtLink>
-          <a href="tel:+60312345678" class="btn-outline">📞 Call +603 1234 5678</a>
         </div>
       </div>
     </section>
@@ -93,18 +62,20 @@
 </template>
 
 <script setup>
+import { useSeoMeta } from '#imports'
 import { services } from '~/data/services.js'
 
-const processSteps = [
-  { icon: '📞', title: 'Contact Us', desc: 'Call, WhatsApp, or fill in our online enquiry form.' },
-  { icon: '📋', title: 'Assessment', desc: 'Our team assesses your needs and provides recommendations.' },
-  { icon: '📄', title: 'Quotation', desc: 'Receive a detailed, transparent quote with no hidden costs.' },
-  { icon: '✅', title: 'Delivery & Setup', desc: 'Equipment delivered, installed, and commissioned by our technicians.' },
+const steps = [
+  { title: 'Brief', copy: 'Tell us whether you are comparing systems, fitting out a new room, or solving a service problem.' },
+  { title: 'Recommend', copy: 'We align products and support packages around workflow, budget, and install realities.' },
+  { title: 'Deploy', copy: 'Equipment is scheduled, delivered, installed, and handed over with team onboarding.' },
+  { title: 'Maintain', copy: 'Maintenance intervals, priority support, and service documentation keep the room running cleanly.' },
 ]
 
-const malaysiaStates = [
-  'Selangor', 'Kuala Lumpur', 'Putrajaya', 'Johor', 'Perak',
-  'Penang', 'Kelantan', 'Terengganu', 'Pahang', 'Negeri Sembilan',
-  'Melaka', 'Kedah', 'Perlis', 'Sabah', 'Sarawak', 'Labuan',
-]
+const malaysiaStates = ['Selangor', 'Kuala Lumpur', 'Johor', 'Penang', 'Perak', 'Sabah', 'Sarawak', 'Negeri Sembilan', 'Melaka']
+
+useSeoMeta({
+  title: 'Services',
+  description: 'Installation, maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.',
+})
 </script>
