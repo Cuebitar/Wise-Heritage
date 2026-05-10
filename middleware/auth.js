@@ -17,7 +17,9 @@ export default defineNuxtRouteMiddleware(() => {
   if (import.meta.server) return
 
   const user = useState('auth_user')
-  if (!user.value) {
+  const claims = useState('auth_claims', () => ({ role: null, passwordUpdated: false }))
+
+  if (!user.value || claims.value.role !== 'admin') {
     return navigateTo('/login')
   }
 })

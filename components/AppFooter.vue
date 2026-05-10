@@ -15,8 +15,8 @@
 
         <!-- Brand blurb column -->
         <div>
-          <p class="text-[10px] font-bold uppercase tracking-[0.34em] text-[#9fe0d1]">Official EMS partner</p>
-          <h2 class="mt-4 max-w-sm font-heading text-4xl leading-[0.95]">Malaysia's clinical showroom for precision prophylaxis and operatory systems.</h2>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Official EMS partner</p>
+          <h2 class="mt-4 max-w-sm font-heading text-4xl leading-[0.95]">Malaysia's dedicated EMS clinic product distributor for precision prophylaxis and operatory systems.</h2>
           <p class="mt-4 max-w-md text-sm leading-7 text-white/68">
             Wise Heritage helps clinics specify, procure, install, and maintain premium dental systems with direct access to product guidance, training, and service support.
           </p>
@@ -24,7 +24,7 @@
 
         <!-- Navigation links column -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Navigate</h3>
+          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Navigate</h3>
           <div class="mt-5 space-y-3 text-sm text-white/80">
             <NuxtLink v-for="link in links" :key="link.to" :to="link.to" class="block transition hover:text-[#9fe0d1]">
               {{ link.label }}
@@ -34,11 +34,11 @@
 
         <!-- Contact details column -->
         <div>
-          <h3 class="text-xs font-bold uppercase tracking-[0.28em] text-white/70">Contact</h3>
+          <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Contact</h3>
           <div class="mt-5 space-y-3 text-sm text-white/80">
             <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="block transition hover:text-[#9fe0d1]">WhatsApp concierge</a>
-            <a :href="`mailto:${siteConfig.email}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.email }}</a>
-            <a href="tel:+60312345678" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.phone }}</a>
+            <a :href="`mailto:${siteConfig.contactEmail || siteConfig.email}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.contactEmail || siteConfig.email }}</a>
+            <a :href="`tel:${String(siteConfig.phone ?? '').replace(/[^\d+]/g, '')}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.phone }}</a>
             <!-- Address at slightly lower opacity as secondary info -->
             <p class="pt-2 leading-6 text-white/65">{{ siteConfig.addressLines.join(', ') }}</p>
           </div>
@@ -50,7 +50,7 @@
              white text to appear nearly invisible on the grayish overlay. -->
         <div class="rounded-[2rem] border border-white/12 bg-white/[0.07] backdrop-blur">
           <div class="p-6">
-            <p class="text-xs font-bold uppercase tracking-[0.28em] text-[#9fe0d1]">Fast enquiry</p>
+            <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Fast enquiry</p>
             <!-- Text at /85 opacity for strong readability on dark background -->
             <p class="mt-4 text-sm leading-7 text-white/85">Send us your clinic list, product shortlist, or service issue and we'll route it to the right team.</p>
             <div class="mt-6 space-y-3">
@@ -66,7 +66,7 @@
 
     <!-- Copyright bar -->
     <div class="border-t border-white/10">
-      <div class="shell flex flex-col gap-2 py-5 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <div class="shell flex flex-col gap-2 py-5 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
         <p>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</p>
         <p>EMS-focused dental equipment distributor for Malaysian clinics.</p>
       </div>
@@ -91,7 +91,9 @@
  * uses bg-white/[0.07] so white text remains clearly readable.
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { siteConfig } from '~/data/site.js'
+import { useSiteContent } from '~/composables/useSiteContent.js'
+
+const { siteConfig } = useSiteContent()
 
 /** Footer navigation links — mirrors the top navbar set. */
 const links = [
@@ -99,7 +101,7 @@ const links = [
   { to: '/about', label: 'About Us' },
   { to: '/products', label: 'Catalog' },
   { to: '/services', label: 'Services' },
-  { to: '/blog', label: 'Journal' },
+  { to: '/blog', label: 'Blog' },
   { to: '/contact', label: 'Contact' },
 ]
 </script>

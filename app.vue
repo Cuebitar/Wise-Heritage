@@ -5,15 +5,18 @@
       <div class="absolute bottom-10 right-[-6%] h-80 w-80 rounded-full bg-[rgba(207,166,109,0.14)] blur-3xl"></div>
     </div>
 
-    <AppNavbar />
+    <AppNavbar v-if="!hidePublicChrome" />
 
-    <main class="flex-1 pt-8 md:pt-10">
-      <NuxtPage />
+    <main :class="['flex-1', hidePublicChrome ? 'pt-0' : 'pt-8 md:pt-10']">
+      <ScrollMotionScope>
+        <NuxtPage />
+      </ScrollMotionScope>
     </main>
 
-    <AppFooter />
+    <AppFooter v-if="!hidePublicChrome" />
 
     <a
+      v-if="!hidePublicChrome"
       :href="siteConfig.whatsappLink"
       target="_blank"
       rel="noopener"
@@ -30,16 +33,26 @@
 </template>
 
 <script setup>
-import { useHead } from '#imports'
-import { siteConfig } from '~/data/site.js'
+import { computed, onMounted } from 'vue'
+import { useHead, useRoute } from '#imports'
+import { useSiteContent } from '~/composables/useSiteContent.js'
+
+const { siteConfig, loadCompanyProfile } = useSiteContent()
+const route = useRoute()
+
+const hidePublicChrome = computed(() => route.path.startsWith('/admin'))
+
+onMounted(() => {
+  loadCompanyProfile()
+})
 
 useHead({
   bodyAttrs: {
     class: 'text-dental-text',
   },
   meta: [
-    { name: 'description', content: siteConfig.description },
-    { property: 'og:site_name', content: siteConfig.brand },
+    { name: 'description', content: () => siteConfig.value.description },
+    { property: 'og:site_name', content: () => siteConfig.value.brand },
   ],
 })
 </script>

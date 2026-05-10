@@ -16,48 +16,88 @@
  */
 
 import { getApp, getApps, initializeApp } from "firebase/app";
-import { getAuth, onAuthStateChanged } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
+import { connectAuthEmulator, getAuth, onIdTokenChanged } from "firebase/auth";
+import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
-// export default defineNuxtPlugin(async () => {
-//   const config = useRuntimeConfig()
+export default defineNuxtPlugin(async () => {
+  const config = useRuntimeConfig();
 
-//   const firebaseConfig = {
-//     apiKey: config.public.firebaseApiKey,
-//     authDomain: config.public.firebaseAuthDomain,
-//     projectId: config.public.firebaseProjectId,
-//     storageBucket: config.public.firebaseStorageBucket,
-//     messagingSenderId: config.public.firebaseMessagingSenderId,
-//     appId: config.public.firebaseAppId,
-//   }
+  const firebaseConfig = {
+    apiKey: config.public.firebaseApiKey,
+    authDomain: config.public.firebaseAuthDomain,
+    projectId: config.public.firebaseProjectId,
+    storageBucket: config.public.firebaseStorageBucket,
+    messagingSenderId: config.public.firebaseMessagingSenderId,
+    appId: config.public.firebaseAppId,
+  };
 
-//   const app = getApps().length ? getApp() : initializeApp(firebaseConfig)
-//   const auth = getAuth(app)
-//   const db = getFirestore(app)
+  const hasMissingConfig = Object.values(firebaseConfig).some(
+    (value) => !value || String(value).includes("your-"),
+  );
 
-//   const authUser = useState('auth_user', () => null)
-//   const authReady = useState('auth_ready', () => false)
+  if (hasMissingConfig) {
+    console.error(
+      "[Firebase] Missing or placeholder Firebase environment variables. Update .env with real Firebase web app credentials and restart the Nuxt server.",
+    );
+  }
 
-//   // Wait for Firebase to restore auth state before the app mounts.
-//   // This ensures middleware always sees the correct user on first render.
-//   await new Promise((resolve) => {
-//     const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
-//       authUser.value = firebaseUser
-//       authReady.value = true
-//       unsubscribe()
-//       resolve()
-//     })
-//   })
+  const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+  const useEmulators = Boolean(config.public.firebaseUseEmulators);
 
-//   // Keep auth state in sync for sign-in / sign-out events
-//   onAuthStateChanged(auth, (firebaseUser) => {
-//     authUser.value = firebaseUser
-//   })
+  if (useEmulators) {
+    connectAuthEmulator(
+      auth,
+      `http://${config.public.firebaseAuthEmulatorHost}:${config.public.firebaseAuthEmulatorPort}`,
+      { disableWarnings: true },
+    );
+    connectFirestoreEmulator(
+      db,
+      config.public.firebaseFirestoreEmulatorHost,
+      config.public.firebaseFirestoreEmulatorPort,
+    );
+  }
 
-//   return {
-//     provide: {
-//       firebaseAuth: auth,
-//       db,
-//     },
-//   }
-// })
+  const authUser = useState("auth_user", () => null);
+  const authReady = useState("auth_ready", () => false);
+  const authClaims = useState("auth_claims", () => ({
+    role: null,
+    passwordUpdated: false,
+  }));
+
+  // Wait for Firebase to restore auth state before the app mounts.
+  // This ensures middleware always sees the correct user on first render.
+  await new Promise((resolve) => {
+    let settled = false;
+
+    onIdTokenChanged(auth, async (firebaseUser) => {
+      authUser.value = firebaseUser;
+      if (firebaseUser) {
+        const tokenResult = await firebaseUser.getIdTokenResult();
+        authClaims.value = {
+          role: tokenResult.claims.role ?? null,
+          passwordUpdated: Boolean(tokenResult.claims.passwordUpdated),
+        };
+      } else {
+        authClaims.value = {
+          role: null,
+          passwordUpdated: false,
+        };
+      }
+
+      authReady.value = true;
+      if (!settled) {
+        settled = true;
+        resolve();
+      }
+    });
+  });
+
+  return {
+    provide: {
+      firebaseAuth: auth,
+      db,
+    },
+  };
+});

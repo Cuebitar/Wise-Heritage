@@ -3,14 +3,13 @@
     <section class="shell">
       <div class="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
         <div>
-          <span class="eyebrow-light">About Wise Heritage</span>
-          <h1 class="headline mt-6 max-w-3xl">Built to make dental procurement feel precise, elegant, and genuinely supported.</h1>
+          <h1 class="headline mt-6 max-w-3xl">About Wise Heritage</h1>
           <p class="section-copy mt-6 max-w-2xl">
-            Wise Heritage positions itself as the specialist layer between ambitious clinics and high-performance equipment. We focus on EMS systems, clinical planning, and after-sales service that stays close to the realities of treatment-room operations.
+            {{ siteConfig.aboutDescription }}
           </p>
         </div>
         <div class="surface-panel-dark p-8">
-          <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-[#9fe0d1]">Showroom principles</p>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Clinical principles</p>
           <div class="mt-6 space-y-5">
             <div v-for="principle in principles" :key="principle.title">
               <h2 class="text-3xl">{{ principle.title }}</h2>
@@ -38,7 +37,7 @@
       </div>
       <div class="space-y-6">
         <div v-for="chapter in story" :key="chapter.year" class="surface-panel p-6">
-          <p class="text-[10px] font-bold uppercase tracking-[0.28em] text-dental-blue">{{ chapter.year }}</p>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ chapter.year }}</p>
           <h3 class="mt-4 text-3xl">{{ chapter.title }}</h3>
           <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ chapter.copy }}</p>
         </div>
@@ -57,7 +56,7 @@
         <div v-for="member in team" :key="member.name" class="surface-panel p-6">
           <div class="flex h-14 w-14 items-center justify-center rounded-full bg-dental-blue-dark text-lg font-bold text-white">{{ member.avatar }}</div>
           <h3 class="mt-6 text-3xl">{{ member.name }}</h3>
-          <p class="mt-2 text-xs font-bold uppercase tracking-[0.22em] text-dental-blue">{{ member.role }}</p>
+          <p class="mt-2 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ member.role }}</p>
           <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ member.bio }}</p>
         </div>
       </div>
@@ -66,7 +65,11 @@
 </template>
 
 <script setup>
+import { onMounted } from 'vue'
 import { useSeoMeta } from '#imports'
+import { useSiteContent } from '~/composables/useSiteContent.js'
+
+const { loadCompanyProfile, siteConfig } = useSiteContent()
 
 const principles = [
   { title: 'Clinical clarity', copy: 'Every product conversation should connect back to workflow, room usage, and operator confidence.' },
@@ -83,7 +86,7 @@ const stats = [
 const story = [
   { year: '2003', title: 'Started with field-level clinic support', copy: 'The company began by helping practices source dependable equipment with more personal guidance than large catalog resellers offered.' },
   { year: '2016', title: 'Expanded into service-led installations', copy: 'The business evolved from supply-only procurement into planning, delivery coordination, and technical follow-through.' },
-  { year: 'Today', title: 'Positioning as an EMS-forward showroom', copy: 'The current identity focuses on premium prophylaxis, curated equipment systems, and cleaner digital access for enquiries and support.' },
+  { year: 'Today', title: "Malaysia's dedicated EMS clinic product specialist", copy: 'The current identity focuses on premium prophylaxis, curated EMS clinic equipment systems, and cleaner digital access for enquiries and support.' },
 ]
 
 const team = [
@@ -92,6 +95,10 @@ const team = [
   { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Technical Services Head', bio: 'Leads installation, preventive maintenance, and service escalation across key equipment categories.' },
   { avatar: 'PK', name: 'Priya Krishnan', role: 'Commercial Director', bio: 'Works with clinics on quotations, fit-out planning, and product matching based on room and workflow needs.' },
 ]
+
+onMounted(() => {
+  loadCompanyProfile()
+})
 
 useSeoMeta({
   title: 'About',

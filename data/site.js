@@ -42,13 +42,15 @@ export const siteConfig = {
   legalName: 'Wise Heritage Sdn. Bhd.',
   description:
     'Wise Heritage is a Malaysia-based dental equipment distributor and EMS-focused clinical partner, connecting practices with premium prophylaxis systems, service support, and procurement guidance.',
+  aboutDescription:
+    'Wise Heritage positions itself as the specialist layer between ambitious clinics and high-performance equipment. We focus on EMS systems, clinical planning, and after-sales service that stays close to the realities of treatment-room operations.',
   domain: 'https://wiseheritage.com.my',
   whatsappNumber: '60123456789',
-  whatsappLink:
-    'https://wa.me/60123456789?text=Hello%20Wise%20Heritage%2C%20I%20would%20like%20to%20enquire%20about%20your%20EMS%20dental%20equipment.',
   email: 'hello@wiseheritage.com.my',
+  contactEmail: 'hello@wiseheritage.com.my',
   phone: '+603 1234 5678',
   mobile: '+6012 345 6789',
+  whatsappPrefillMessage: 'Hello Wise Heritage, I would like to enquire about your EMS dental equipment.',
   addressLines: [
     'Lot 18, Jalan Astaka U8/82',
     'Bukit Jelutong Business Centre',
@@ -58,6 +60,38 @@ export const siteConfig = {
     'Monday to Friday, 9:00am to 6:00pm',
     'Saturday, 9:00am to 1:00pm',
   ],
+  socialLinks: {
+    facebook: '',
+    instagram: '',
+    linkedin: '',
+    youtube: '',
+  },
+}
+
+export const buildWhatsappLink = (config = siteConfig) => {
+  const baseNumber = String(config.whatsappNumber ?? '').replace(/\D/g, '')
+  const message = encodeURIComponent(
+    config.whatsappPrefillMessage || 'Hello Wise Heritage, I would like to enquire about your products.',
+  )
+
+  if (!baseNumber) return '#'
+  return `https://wa.me/${baseNumber}?text=${message}`
+}
+
+export const getSiteConfig = (overrides = {}) => {
+  const merged = {
+    ...siteConfig,
+    ...overrides,
+    socialLinks: {
+      ...siteConfig.socialLinks,
+      ...(overrides.socialLinks ?? {}),
+    },
+    addressLines: overrides.addressLines ?? siteConfig.addressLines,
+    businessHours: overrides.businessHours ?? siteConfig.businessHours,
+  }
+
+  merged.whatsappLink = buildWhatsappLink(merged)
+  return merged
 }
 
 /**
@@ -80,15 +114,15 @@ export const primaryStats = [
  */
 export const contactChannels = [
   {
-    label: 'WhatsApp concierge',
+    label: 'WhatsApp',
     value: '+60 12 345 6789',
-    href: siteConfig.whatsappLink,
+    href: buildWhatsappLink(siteConfig),
     note: 'Fastest route for product availability and quotes',
   },
   {
     label: 'Email',
-    value: siteConfig.email,
-    href: `mailto:${siteConfig.email}`,
+    value: siteConfig.contactEmail,
+    href: `mailto:${siteConfig.contactEmail}`,
     note: 'Share tender lists, floor plans, and purchasing briefs',
   },
   {
