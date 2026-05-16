@@ -14,6 +14,11 @@ export default defineNuxtConfig({
       firebaseStorageBucket: process.env.FIREBASE_STORAGE_BUCKET || '',
       firebaseMessagingSenderId: process.env.FIREBASE_MESSAGING_SENDER_ID || '',
       firebaseAppId: process.env.FIREBASE_APP_ID || '',
+      firebaseUseEmulators: process.env.FIREBASE_USE_EMULATORS === 'true',
+      firebaseAuthEmulatorHost: process.env.FIREBASE_AUTH_EMULATOR_HOST || '127.0.0.1',
+      firebaseAuthEmulatorPort: Number(process.env.FIREBASE_AUTH_EMULATOR_PORT || 9099),
+      firebaseFirestoreEmulatorHost: process.env.FIREBASE_FIRESTORE_EMULATOR_HOST || '127.0.0.1',
+      firebaseFirestoreEmulatorPort: Number(process.env.FIREBASE_FIRESTORE_EMULATOR_PORT || 8080),
     },
   },
 
@@ -46,6 +51,12 @@ export default defineNuxtConfig({
   },
 
   devServer: {
-    port: 8080,
+    port: 3000,
+  },
+
+  vite: {
+    server: {
+      allowedHosts: ['f162-2001-e68-542f-1f1c-3cd2-ee35-4351-90e0.ngrok-free.app'],
+    },
   },
 })
