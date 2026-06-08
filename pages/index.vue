@@ -1,6 +1,6 @@
 <template>
   <div ref="pageRoot">
-    <section class="shell pt-14 lg:pt-16">
+    <section class="shell pt-6 lg:pt-8">
       <div ref="heroPanel" class="surface-panel-dark hero-panel relative overflow-hidden px-6 py-7 sm:px-8 sm:py-8 lg:min-h-[calc(100svh-8.5rem)] lg:px-10 lg:py-8">
         <div class="hero-ambient absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(159,224,209,0.16),transparent_22%),radial-gradient(circle_at_85%_18%,rgba(207,166,109,0.18),transparent_22%)]"></div>
         <div class="hero-grid relative items-start lg:h-full lg:items-stretch">
@@ -11,7 +11,7 @@
                 Malaysia's dedicated EMS Dental clinic product distributor — precision prophylaxis and operatory systems.
               </h1>
               <p class="mt-4 max-w-xl text-base leading-7 text-white/74 stagger-in animate-delay-200">
-                Wise Heritage curates EMS-led prophylaxis systems, imaging, treatment units, and technical support so practices can move from shortlist to installation with clarity.
+                Wise Heritage curates EMS-led prophylaxis systems and technical support so practices can move from shortlist to deployment with clarity.
               </p>
               <div class="mt-5 flex flex-col gap-3 sm:flex-row stagger-in animate-delay-300">
                 <NuxtLink to="/products" class="btn-primary">Explore Catalog</NuxtLink>
@@ -51,7 +51,7 @@
             <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3 grid-cols-1">
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0" data-depth="16">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">EMS focus</p>
-                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">AIRFLOW platforms, scaler systems, and hygiene-room planning.</h2>
+                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">AIRFLOW platforms and scaler systems.</h2>
               </div>
 
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0.08" data-depth="20">
@@ -61,7 +61,7 @@
 
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0.16" data-depth="24">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">After-sales</p>
-                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">24-hour priority technical response for service-critical systems.</h2>
+                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">24-hour priority technical response for servising.</h2>
               </div>
             </div>
           </div>
@@ -125,7 +125,7 @@
         <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
             <p class="section-kicker">Service architecture</p>
-            <h2 class="mt-3 max-w-2xl font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Specification, installation, and maintenance designed as one experience.</h2>
+            <h2 class="mt-3 max-w-2xl font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Specification, deployment, and maintenance designed as one experience.</h2>
           </div>
           <NuxtLink to="/services" class="line-link">See service scope →</NuxtLink>
         </div>
@@ -144,7 +144,7 @@
       <div class="shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div class="surface-panel-dark mobile-parallax scroll-reveal p-8 sm:p-10" data-reveal-delay="0" data-depth="18">
           <p class="section-kicker !text-[#9fe0d1]">Contact pathways</p>
-          <h2 class="mt-4 font-heading text-4xl leading-[0.96] tracking-[-0.04em]">Easy access to the team behind the quote, the install, and the service call.</h2>
+          <h2 class="mt-4 font-heading text-4xl leading-[0.96] tracking-[-0.04em]">Easy access to the team behind the quote, the delivery, and the service call.</h2>
           <div class="mt-8 space-y-4">
             <a v-for="channel in contactChannels" :key="channel.label" :href="channel.href" target="_blank" rel="noopener" class="block rounded-[1.5rem] border border-white/10 bg-white/5 p-5 transition duration-300 hover:bg-white/10">
               <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">{{ channel.label }}</p>
@@ -211,7 +211,6 @@ const setMobileParallax = () => {
   parallaxNodes.forEach((node) => {
     if (!isMobile) {
       node.style.setProperty('--parallax-y', '0px')
-      node.style.setProperty('--parallax-rotate', '0deg')
       return
     }
 
@@ -222,10 +221,8 @@ const setMobileParallax = () => {
     const progress = distanceFromCenter / viewportHeight
     const depth = Number(node.dataset.depth ?? 16)
     const yShift = Math.max(Math.min(progress * depth, depth), -depth)
-    const rotateShift = Math.max(Math.min(progress * 2.4, 2.4), -2.4)
 
     node.style.setProperty('--parallax-y', `${yShift.toFixed(2)}px`)
-    node.style.setProperty('--parallax-rotate', `${rotateShift.toFixed(2)}deg`)
   })
 }
 
@@ -241,19 +238,19 @@ const onScroll = () => {
 
 const reasons = [
   {
-    label: 'Expertise',
-    title: 'Specialist knowledge, not just a catalog',
-    copy: 'Every product recommendation is backed by clinical workflow experience — matching system, room, and operator need to the right solution from the start.',
+    label: 'Partnership',
+    title: 'Support for the life of the system',
+    copy: 'Preventive maintenance, priority technical response, and upgrade guidance keep equipment performing well long after the initial handover.',
   },
   {
     label: 'Coverage',
     title: 'End-to-end from specification to service',
-    copy: 'We handle sourcing, delivery logistics, professional installation, and after-sales coordination so practices have one reliable contact at every stage.',
+    copy: 'We handle sourcing, delivery logistics, and after-sales coordination so practices have one reliable contact at every stage.',
   },
   {
-    label: 'Partnership',
-    title: 'Support for the life of the system',
-    copy: 'Preventive maintenance, priority technical response, and upgrade guidance keep equipment performing well long after the initial handover.',
+    label: 'Support',
+    title: 'Social media support for your practice',
+    copy: 'We help clinics build their online presence with content guidance and social media support — so your practice stays visible and connected to patients.',
   },
 ]
 
@@ -261,11 +258,11 @@ const servicePillars = [
   {
     label: 'Plan',
     title: 'Clinic specification',
-    copy: 'We review room flow, shortlist equipment, and align purchasing with the realities of installation and support.',
+    copy: 'We review room flow, shortlist equipment, and align purchasing with the realities of deployment and support.',
   },
   {
     label: 'Launch',
-    title: 'Installation and training',
+    title: 'Deployment and training',
     copy: 'Technical handover includes deployment, calibration, team onboarding, and the practical details that make day one smoother.',
   },
   {
@@ -390,7 +387,6 @@ useSeoMeta({
 
 .mobile-parallax {
   --parallax-y: 0px;
-  --parallax-rotate: 0deg;
 }
 
 @media (max-width: 1023px) {
@@ -409,9 +405,7 @@ useSeoMeta({
 
 @media (max-width: 767px) {
   .mobile-parallax {
-    transform:
-      translate3d(0, var(--parallax-y), 0)
-      rotateZ(var(--parallax-rotate));
+    transform: translate3d(0, var(--parallax-y), 0);
     transition:
       transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.35s ease,
@@ -428,7 +422,6 @@ useSeoMeta({
   .mobile-parallax.scroll-reveal.is-visible {
     transform:
       translate3d(0, var(--parallax-y), 0)
-      rotateZ(var(--parallax-rotate))
       scale(1);
   }
 }

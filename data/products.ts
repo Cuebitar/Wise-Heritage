@@ -2,73 +2,6 @@ import type { Product } from '~/types/product'
 
 const productsBase: Product[] = [
   {
-    "id": "gbt-flowcontrol",
-    "name": "GBT Flowcontrol®",
-    "slug": "gbt-flowcontrol",
-    "category": "Accessories",
-    "subcategory": "Aerosol Control",
-    "shortDescription": "The GBT Flowcontrol® is an advanced high-speed suction device designed to significantly reduce aerosols and splatter during dental treatments. Unlike traditional cannulas, it traps aerosols directly at the source by creating a focused suction zone around the handpiece, minimizing airborne particles in the operatory and enhancing safety for both clinicians and patients.",
-    "standoutFeatures": [
-      "Aerosol Capture at Source: Unlike standard cannulas, the GBT Flowcontrol® creates a focused suction zone directly where aerosol is generated — used like a toothbrush around the tooth with the handpiece inside the cannula.",
-      "Autoclave Compatible: Sterilizable at 135°C (275°F); body and skirt must be disassembled before reprocessing for effective and safe sterilization.",
-      "High Reuse Durability: Both the body (PP) and skirt (TPE) are rated for up to 250 reprocessing cycles, reducing consumable costs.",
-      "Dual-Material Construction: Body made from PP (Polypropylene) for rigidity; skirt from TPE (Thermoplastic Elastomer) for flexibility and patient comfort.",
-      "Swiss Made: Manufactured in Nyon, Switzerland to EMS quality standards."
-    ],
-    "practitionerBenefits": [
-      "Near aerosol-free GBT treatment conditions",
-      "Reduces airborne particle exposure for clinicians and patients",
-      "Simple technique — use like a toothbrush around the tooth",
-      "Durable: up to 250 autoclave cycles per component",
-      "Compatible with AIRFLOW® MAX and all GBT procedures"
-    ],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01JZJKYGY8KRCV0Q0XKCP8KJ1F.png",
-        "alt": "GBT Flowcontrol®",
-        "isPrimary": true
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JZ38EFP4SNQ5HGWXHGB2AVH9.png",
-        "alt": "GBT Flowcontrol®",
-        "isPrimary": false
-      }
-    ],
-    documents: [],
-    faqs: [
-      {
-        "faqId": "ef662c5b",
-        "question": "How should you use the GBT flowcontrol® during a GBT treatment?",
-        "answer": "Use the GBT flowcontrol® like a toothbrush around the tooth, placing the handpiece inside the cannula. This technique ensures optimal aerosol capture during AIRFLOW® MAX or other GBT-related procedures."
-      },
-      {
-        "faqId": "078e6a39",
-        "question": "How is it different from traditional cannulas?",
-        "answer": "Unlike standard cannulas designed for high-speed turbines, the GBT flowcontrol® Cannula creates a focused suction zone directly where aerosol is generated, offering superior control and nearly aerosol-free treatment conditions."
-      },
-      {
-        "faqId": "e7b42200",
-        "question": "How should the GBT Flowcontrol® be cleaned and sterilized?",
-        "answer": "Always separate the body and the skirt before reprocessing.\nCompatible with sterilization at 135°C (275°F) in an autoclave."
-      },
-      {
-        "faqId": "d08ef46e",
-        "question": "What materials is the GBT Flowcontrol® Cannula made from?",
-        "answer": "Body: PP (Polypropylene).\nSkirt: TPE (Thermoplastic Elastomer)."
-      },
-      {
-        "faqId": "e9b4a7b4",
-        "question": "How many times can the GBT flowcontrol® be reused?",
-        "answer": "Body: Up to 250 reprocessing cycles\nSkirt: Up to 250 reprocessing cycles"
-      }
-    ]
-  },
-  {
     "id": "gbt-visigate",
     "name": "GBT Visigate®",
     "slug": "gbt-visigate",
@@ -896,89 +829,6 @@ const productsBase: Product[] = [
     ]
   },
   {
-    "id": "airflow-handy-30",
-    "name": "AIRFLOW® Handy 3.0",
-    "slug": "airflow-handy-30",
-    "category": "",
-    "subcategory": "",
-    "shortDescription": "Perfect Swiss harmony. The result is no pain.",
-    "standoutFeatures": [
-      "Safe, quick and clean refill with AIRFLOW® EASY-FILL",
-      "Designed to facilitate goodvisibility of the treatment area. Easy and effortless ergonomic swiveling and well-balanced for comfortable handling.",
-      "Suitable for all common turbine connections, easy to connect (Plug and Play)"
-    ],
-    "practitionerBenefits": [
-      "Safety",
-      "Efficacy",
-      "No Pain"
-    ],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01JZJJH9C0SNRXW3GE2MDT37KC.png",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": true
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYGKEAJXV5YV1ZT7SDE01RJQ.png",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYR5HGTTQEXPKZ5509TCV7Q6.jpg",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYR5JVNM0GSVGJ9J087DGZF1.jpg",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYR58C0W5YEK4WCQ6S3VD6CP.jpg",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYR58C11JFE6FRM4WSHAJATS.jpg",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JYR58C15QVWFEKBWRVVXD2QQ_1757597803.webp",
-        "alt": "AIRFLOW® Handy 3.0",
-        "isPrimary": false
-      }
-    ],
-    "documents": [],
-    "faqs": [
-      {
-        "faqId": "18c6f596",
-        "question": "What is the EMS AIRFLOW® Handy 3.0?",
-        "answer": "The EMS AIRFLOW® Handy 3.0 is a portable air polishing device designed for dental professionals. It effectively removes biofilm, stains, and early calculus from both supragingival and subgingival areas, enhancing patient comfort and treatment efficiency"
-      },
-      {
-        "faqId": "1b4b514a",
-        "question": "What are the available handpiece options?",
-        "answer": "The AIRFLOW® Handy 3.0 offers two handpiece configurations:"
-      },
-      {
-        "faqId": "202722f1",
-        "question": "Is the AIRFLOW® Handy 3.0 compatible with standard dental units?",
-        "answer": "Yes, the AIRFLOW® Handy 3.0 connects easily to all common turbine connections, facilitating seamless integration into existing dental units"
-      },
-      {
-        "faqId": "411de838",
-        "question": "What are the ergonomic features of the AIRFLOW® Handy 3.0 ?",
-        "answer": "Designed with user comfort in mind, the device offers:"
-      }
-    ]
-  },
-  {
     "id": "airflow-one",
     "name": "AIRFLOW® One",
     "slug": "airflow-one",
@@ -1384,7 +1234,7 @@ const productsBase: Product[] = [
       {
         "faqId": "ebea2aba",
         "question": "Where can I find the user manual and other documents?",
-        "answer": "All relevant documents, including the user manual, installation guide, and maintenance instructions, are available on the support page found in the menu."
+        "answer": "All relevant documents, including the user manual and maintenance instructions, are available on the support page found in the menu."
       },
       {
         "faqId": "c2b32748",
@@ -1574,138 +1424,6 @@ const emsTechnicalDefaults = {
 }
 
 const productEnrichment: Record<string, ProductEnrichment> = {
-  'gbt-flowcontrol': {
-    category: 'Accessories',
-    subcategory: 'Aerosol Control',
-    shortDescription: 'A source-capture suction cannula created for Guided Biofilm Therapy, helping control aerosols and splatter exactly where AIRFLOW® treatment happens.',
-    standoutFeatures: [
-      'Source-level aerosol capture surrounds the handpiece with a focused suction zone instead of waiting for spray to drift.',
-      'Two-part PP and TPE construction balances a rigid body with a flexible patient-facing skirt.',
-      'Validated for autoclave reprocessing at 135°C, with body and skirt separated before sterilization.',
-      'Designed for repeated clinical use, with both body and skirt rated for up to 250 reprocessing cycles.',
-      'Swiss-made accessory engineered around the realities of AIRFLOW® MAX and GBT workflows.',
-    ],
-    practitionerBenefits: [
-      'Keeps the operator field calmer during aerosol-generating prophylaxis.',
-      'Reduces dependence on improvised suction positioning.',
-      'Supports safer, more confident GBT appointments for clinician, assistant, and patient.',
-      'Reusable construction helps lower accessory waste and repeat consumable cost.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'GBT accessory',
-      Application: 'Aerosol and splatter capture during AIRFLOW® procedures',
-      Sterilization: 'Autoclave at 135°C after disassembly',
-      Materials: 'PP body, TPE skirt',
-      Reprocessing: 'Up to 250 cycles per component',
-    },
-    imageAltBase: 'GBT Flowcontrol aerosol control cannula for AIRFLOW treatment',
-  },
-  'gbt-visigate': {
-    category: 'Accessories',
-    subcategory: 'Retractors',
-    shortDescription: 'A flexible, latex-free lip and cheek retractor that opens the field of view for GBT while helping patients stay relaxed through the appointment.',
-    standoutFeatures: [
-      'Soft flexible form adapts to the mouth instead of forcing a rigid opening.',
-      'Latex-free construction supports use with patients who report latex sensitivity.',
-      'Improves access and visibility for AIRFLOW®, PERIOFLOW®, disclosing, and inspection steps.',
-      'Helps reduce manual cheek retraction, freeing the mirror for vision and control.',
-      'Designed to support aerosol management by keeping the treatment field stable and open.',
-    ],
-    practitionerBenefits: [
-      'Creates a cleaner working window for hygienists and dentists.',
-      'Improves patient comfort during longer preventive appointments.',
-      'Reduces assistant workload and mirror gymnastics during GBT.',
-      'Supports more consistent photography, disclosing, and patient education.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'GBT accessory',
-      Application: 'Lip and cheek retraction',
-      Latex: '100% latex-free',
-      'Protocol fit': 'Guided Biofilm Therapy visibility and access',
-    },
-    imageAltBase: 'GBT Visigate flexible latex-free cheek and lip retractor',
-  },
-  'gbt-airfoam': {
-    category: 'Accessories',
-    subcategory: 'Post-Treatment Care',
-    shortDescription: 'A berry-and-mint fluoride finishing foam for step 7 of GBT, leaving teeth smooth, fresh, and protected without rubber cups or polishing paste.',
-    standoutFeatures: [
-      '1450 ppm fluoride supports enamel protection after professional cleaning.',
-      'Erythritol and xylitol add preventive value while keeping the finish gentle.',
-      'CPC-containing formula supports antimicrobial post-treatment care.',
-      '150 ml bottle provides approximately 70 to 80 chairside applications.',
-      'Pleasant berry and mint flavors turn the final step into a memorable patient moment.',
-    ],
-    practitionerBenefits: [
-      'Replaces the reflex request for rubber cup polishing after GBT.',
-      'Adds a polished-feeling finish while preserving the minimally invasive philosophy.',
-      'Quick finger application keeps the final step simple and low mess.',
-      'Creates a fresh close to the appointment that patients can immediately feel.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'GBT finishing foam',
-      Application: 'Step 7 of Guided Biofilm Therapy',
-      'Bottle size': '150 ml',
-      Fluoride: '1450 ppm',
-      Applications: 'Approximately 70 to 80 per bottle',
-      'Key ingredients': 'Fluoride, erythritol, xylitol, CPC',
-      Flavors: 'Berry and mint',
-    },
-    imageAltBase: 'GBT Airfoam fluoride finishing foam in berry and mint flavors',
-  },
-  'night-cleaner': {
-    category: 'Accessories',
-    subcategory: 'Maintenance',
-    shortDescription: 'A daily cleaning and disinfection solution for EMS AIRFLOW® unit waterlines, helping prevent biofilm, lime, and algae buildup overnight.',
-    standoutFeatures: [
-      'Supports daily decontamination of EMS AIRFLOW® unit waterlines.',
-      'Bactericidal and fungicidal solution for hygiene-focused maintenance routines.',
-      'Helps prevent biofilm formation that can shorten unit life and compromise consistency.',
-      'Removes and helps prevent lime and algae formation inside waterlines.',
-      'Compatible with AIRFLOW® Prophylaxis Master and AIRFLOW® One.',
-    ],
-    practitionerBenefits: [
-      'Makes end-of-day maintenance more predictable.',
-      'Protects device longevity when used as part of the recommended daily routine.',
-      'Supports cleaner waterline conditions for patient-facing prophylaxis.',
-      'Reduces preventable service issues linked to waterline contamination.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'Waterline cleaning solution',
-      Application: 'AIRFLOW® unit waterline decontamination',
-      Compatibility: 'AIRFLOW® Prophylaxis Master and AIRFLOW® One',
-      Action: 'Bactericidal and fungicidal',
-      Targets: 'Biofilm, lime, and algae formation',
-      Composition: 'EDTA, p-hydroxybenzoic acid ester, polyhexamethylene biguanide',
-    },
-    faqs: [
-      {
-        faqId: 'night-cleaner-01',
-        question: 'What is Night Cleaner used for?',
-        answer: 'Night Cleaner is used for daily decontamination of EMS AIRFLOW® unit waterlines. It helps prevent biofilm formation and supports longer device life.',
-      },
-      {
-        faqId: 'night-cleaner-02',
-        question: 'What does Night Cleaner help remove or prevent?',
-        answer: 'It helps remove and prevent biofilm, lime, and algae formation inside compatible EMS AIRFLOW® waterlines.',
-      },
-      {
-        faqId: 'night-cleaner-03',
-        question: 'Which EMS units is it compatible with?',
-        answer: 'EMS describes Night Cleaner as compatible with AIRFLOW® Prophylaxis Master and AIRFLOW® One.',
-      },
-      {
-        faqId: 'night-cleaner-04',
-        question: 'Why use it daily?',
-        answer: 'Daily use keeps the waterline maintenance routine simple, reduces contamination risk, and helps protect unit performance over time.',
-      },
-    ],
-    imageAltBase: 'Night Cleaner bottle for EMS AIRFLOW waterline decontamination',
-  },
   'airflow-station': {
     category: 'Prophylaxis Systems',
     subcategory: 'Mobile Stations',
@@ -1730,7 +1448,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       Motion: '360° movement',
       Dimensions: '33 cm W x 36 cm L x 81 cm H',
       Weight: '7 kg',
-      Included: 'Cart, cable sleeve, installation kit',
+      Included: 'Cart, cable sleeve',
     },
     imageAltBase: 'AIRFLOW Station mobile prophylaxis cart with compact clinical storage',
   },
@@ -1871,57 +1589,6 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       },
     ],
     imageAltBase: 'AIRFLOW Comfort sodium bicarbonate powder for supragingival stain removal',
-  },
-  'bacterx-pro': {
-    category: 'Accessories',
-    subcategory: 'Pre-Procedural Rinse',
-    shortDescription: 'An alcohol-free antimicrobial rinse for the first step of GBT, formulated to reduce viable bacteria and viruses in aerosols before treatment begins.',
-    standoutFeatures: [
-      'Alcohol-free formula designed for broad patient acceptance before dental treatment.',
-      'CHX 0.1%, CPC 0.05%, and sodium fluoride 0.01% combine antimicrobial and preventive support.',
-      'Used as a 40-second pre-procedural rinse before GBT, surgical, restorative, or prophylaxis care.',
-      'Can be used with PIEZON® PS scaling workflows when added at the recommended dose.',
-      'Pleasant taste helps teams standardize pre-treatment rinsing without patient resistance.',
-    ],
-    practitionerBenefits: [
-      'Creates a cleaner starting point before aerosol-generating procedures.',
-      'Fits naturally into step 1 of the GBT protocol.',
-      'Supports infection-control conversations with patients.',
-      'Adds fluoride and breath-freshening value while targeting oral biofilm.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'Antimicrobial mouth rinse',
-      Alcohol: 'Alcohol-free',
-      CHX: '0.1% chlorhexidine digluconate',
-      CPC: '0.05% cetylpyridinium chloride',
-      'Sodium fluoride': '0.01% sodium fluoride, 0.005% fluoride',
-      'Rinse time': '40 seconds before treatment',
-      'Protocol fit': 'Step 1 of Guided Biofilm Therapy',
-    },
-    faqs: [
-      {
-        faqId: 'b425f15e',
-        question: 'What is BacterX® Pro?',
-        answer: 'BacterX® Pro is a professional-grade pre-procedural mouth rinse for dental clinics. Used for 40 seconds before treatment, it reduces viable bacteria and viruses in aerosols — helping protect both patients and the clinical team throughout the appointment.',
-      },
-      {
-        faqId: 'ecea9b2a',
-        question: 'What are the active ingredients in BacterX® Pro?',
-        answer: 'BacterX® Pro combines three clinically active ingredients:\n• Chlorhexidine digluconate (CHX) 0.1% — broad-spectrum antimicrobial\n• Cetylpyridinium chloride (CPC) 0.05% — antiviral and antibacterial surfactant\n• Sodium fluoride 0.01% — remineralization and fluoride protection\n\nThe formula is completely alcohol-free for maximum patient acceptance.',
-      },
-      {
-        faqId: '8c57494a',
-        question: 'How should BacterX® Pro be used?',
-        answer: 'Patients should rinse and gargle with BacterX® Pro for 40 seconds immediately before dental treatment begins. This pre-procedural step helps reduce the microbial load in aerosols released during scaling, polishing, and other chairside procedures.',
-      },
-      {
-        faqId: '7c9e4729',
-        question: 'Where does BacterX® Pro fit within Guided Biofilm Therapy?',
-        answer: 'BacterX® Pro is used at Step 1 of the GBT protocol — before treatment begins. It sets a cleaner starting point, reduces aerosol contamination risk, and complements the minimally invasive philosophy of the full protocol.',
-      },
-    ],
-    imageAltBase: 'BacterX Pro alcohol-free antimicrobial pre-procedural dental rinse',
   },
   'biofilm-discloser': {
     category: 'Accessories',
@@ -2260,47 +1927,6 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       Applications: 'Biofilm, stain, periodontal, implant, and restoration maintenance',
     },
     imageAltBase: 'AIRFLOW One prophylaxis device with touch controls for GBT workflows',
-  },
-  'gbt-lounge': {
-    category: 'Accessories',
-    subcategory: 'Patient Experience',
-    shortDescription: 'A patient-facing GBT presentation and comfort concept that helps practices make prevention feel premium, calm, and easy to understand.',
-    standoutFeatures: [
-      'Supports the GBT experience with a polished patient-education environment.',
-      'Helps communicate the value of evidence-based prevention before treatment starts.',
-      'Designed to make prophylaxis feel less procedural and more wellness-oriented.',
-      'Pairs naturally with AIRFLOW® systems, Biofilm Discloser, and patient motivation conversations.',
-    ],
-    practitionerBenefits: [
-      'Helps teams explain GBT in a more visual and reassuring way.',
-      'Supports higher acceptance for premium hygiene protocols.',
-      'Turns recall and prevention into a branded experience patients remember.',
-      'Gives clinics a softer entry point for discussing biofilm, comfort, and long-term oral health.',
-    ],
-    technicalSpecs: {
-      ...emsTechnicalDefaults,
-      Category: 'GBT patient experience accessory',
-      Application: 'Patient education and GBT presentation',
-      'Protocol fit': 'Guided Biofilm Therapy communication',
-    },
-    faqs: [
-      {
-        faqId: 'gbt-lounge-01',
-        question: 'What is the GBT Lounge used for?',
-        answer: 'It supports patient education and presentation of Guided Biofilm Therapy, helping clinics explain prevention, comfort, and biofilm removal in a more engaging way.',
-      },
-      {
-        faqId: 'gbt-lounge-02',
-        question: 'Who benefits most from it?',
-        answer: 'Clinics that position hygiene as a premium preventive service can use it to make the GBT conversation clearer, calmer, and more memorable for patients.',
-      },
-      {
-        faqId: 'gbt-lounge-03',
-        question: 'Does it replace clinical GBT equipment?',
-        answer: 'No. It complements the clinical workflow by supporting communication and patient experience around AIRFLOW®, disclosing, and prevention.',
-      },
-    ],
-    imageAltBase: 'GBT Lounge patient education display for Guided Biofilm Therapy',
   },
   'airflow-prophylaxis-master': {
     category: 'Prophylaxis Systems',
