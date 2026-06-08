@@ -51,7 +51,7 @@
               </div>
               <div class="rounded-[1.4rem] border border-[rgba(19,54,74,0.1)] bg-white/70 p-4">
                 <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-secondary">Support</p>
-                <p class="mt-2 text-sm leading-6 text-dental-secondary">Installation planning, training, and service contract options.</p>
+                <p class="mt-2 text-sm leading-6 text-dental-secondary">Training, and service contract options.</p>
               </div>
             </div>
           </div>

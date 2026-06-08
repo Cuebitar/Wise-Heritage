@@ -103,11 +103,11 @@ const steps = [
   },
   {
     title: "Recommend",
-    copy: "We align products and support packages around workflow, budget, and install realities.",
+    copy: "We align products and support packages around workflow, budget, and delivery realities.",
   },
   {
     title: "Deploy",
-    copy: "Equipment is scheduled, delivered, installed, and handed over with team onboarding.",
+    copy: "Equipment is scheduled, delivered, and handed over with team onboarding.",
   },
   {
     title: "Maintain",
@@ -130,6 +130,6 @@ const malaysiaStates = [
 useSeoMeta({
   title: "Services",
   description:
-    "Installation, maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.",
+    "Maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.",
 });
 </script>

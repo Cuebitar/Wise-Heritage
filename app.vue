@@ -1,5 +1,5 @@
 <template>
-  <div class="relative flex min-h-screen flex-col overflow-hidden">
+  <div class="relative flex min-h-screen flex-col overflow-x-clip">
     <div class="pointer-events-none fixed inset-0 -z-10">
       <div class="absolute left-[-12%] top-10 h-72 w-72 rounded-full bg-[rgba(159,224,209,0.2)] blur-3xl"></div>
       <div class="absolute bottom-10 right-[-6%] h-80 w-80 rounded-full bg-[rgba(207,166,109,0.14)] blur-3xl"></div>
@@ -7,7 +7,7 @@
 
     <AppNavbar v-if="!hidePublicChrome" />
 
-    <main :class="['flex-1', hidePublicChrome ? 'pt-0' : 'pt-8 md:pt-10']">
+    <main :class="['flex-1', hidePublicChrome ? 'pt-0' : 'pt-[var(--nav-offset)]']">
       <ScrollMotionScope>
         <NuxtPage />
       </ScrollMotionScope>

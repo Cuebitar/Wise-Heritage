@@ -18,7 +18,7 @@ When powder delivery, irrigation, and scaling workflows are unified, training be
 
 ## Procurement decisions should include support, not just hardware
 
-The most successful installations pair the system with onboarding, consumable planning, and after-sales service so the room stays productive after launch day.`,
+The most successful deployments pair the system with onboarding, consumable planning, and after-sales service so the room stays productive after launch day.`,
     coverImageUrl: '/images/blog/hero-dental-chair.png',
     tags: ['Clinical Insight', 'EMS', 'Prophylaxis'],
     type: 'product-feature',

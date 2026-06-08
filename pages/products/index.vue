@@ -1,129 +1,128 @@
 <template>
   <div class="section-pad">
-    <section class="shell ">
-      <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
-        <div>
-          <h1 class="headline mt-6 max-w-3xl">Catalog</h1>
-          <p class="section-copy mt-4">Filter by category, scan product ranges, and move straight into WhatsApp or enquiry when you need pricing, availability, or specification advice.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell mt-12">
-      <div class="surface-panel p-5 sm:p-6">
-        <div class="flex flex-col gap-4">
-          <div class="relative">
-            <input v-model="searchQuery" type="text" class="input-field pl-12" placeholder="Search products, categories, brands..." />
-            <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-dental-secondary" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <circle cx="11" cy="11" r="8" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3" />
-            </svg>
-          </div>
-          <select v-model="selectedCategory" class="input-field md:hidden">
-            <option v-for="category in categories" :key="category" :value="category">{{ category }}</option>
-          </select>
-        </div>
-
-        <div class="mt-4 hidden md:flex flex-wrap gap-2">
-          <button
-            v-for="category in categories"
-            :key="category"
-            type="button"
-            class="rounded-full px-4 py-2 text-sm font-bold uppercase tracking-[0.14em] transition duration-300"
-            :class="selectedCategory === category ? 'bg-dental-blue-dark text-white' : 'bg-white/70 text-dental-secondary border border-[rgba(19,54,74,0.12)] hover:border-[rgba(19,54,74,0.24)]'"
-            @click="selectedCategory = category"
-          >
-            {{ category }}
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section class="shell mt-8">
-      <div class="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <p class="text-sm text-dental-secondary">
-          Showing <span class="font-bold text-dental-blue-dark">{{ filteredProducts.length }}</span> products
+    <!-- Page header -->
+    <section class="shell">
+      <div class="max-w-2xl">
+        <p class="section-kicker mb-3">Product Catalog</p>
+        <h1 class="headline">Our Products</h1>
+        <p class="section-copy mt-4">
+          Browse our full range of professional dental equipment, grouped by category.
         </p>
-        <button type="button" class="line-link" @click="clearFilters">Reset filters</button>
+      </div>
+    </section>
+
+    <!-- Category sections -->
+    <section
+      v-for="group in groupedProducts"
+      :key="group.category"
+      class="shell mt-20"
+    >
+      <!-- Category heading -->
+      <div class="mb-10 border-b border-[rgba(19,54,74,0.1)] pb-5">
+        <h2 class="font-heading text-5xl font-semibold tracking-[-0.03em] uppercase lg:text-6xl">
+          {{ group.category }}
+        </h2>
       </div>
 
-      <div v-if="filteredProducts.length" class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+      <!-- Product grid -->
+      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
         <NuxtLink
-          v-for="product in filteredProducts"
+          v-for="product in group.products"
           :key="product.id"
           :to="`/products/${product.slug}`"
-          class="surface-panel group flex flex-col overflow-hidden p-6 transition duration-300 hover:-translate-y-1"
+          class="surface-panel group flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-[0_35px_80px_rgba(10,33,49,0.18)]"
         >
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-blue">{{ product.category }}</p>
-              <h2 class="mt-5 text-4xl leading-[0.95]">{{ product.name }}</h2>
+          <!-- Product image -->
+          <div
+            class="relative flex items-center justify-center overflow-hidden rounded-t-[2rem] p-10"
+            style="
+              aspect-ratio: 4/3;
+              background: linear-gradient(135deg, rgba(159,224,209,0.12) 0%, rgba(19,54,74,0.04) 100%);
+            "
+          >
+            <img
+              v-if="product.images?.[0]?.url"
+              :src="product.images[0].url"
+              :alt="product.images[0].alt || product.name"
+              class="h-full w-full object-contain transition duration-500 group-hover:scale-[1.05]"
+              style="filter: drop-shadow(0 18px 32px rgba(10,33,49,0.14));"
+            />
+            <div v-else class="flex h-full items-center justify-center">
+              <svg
+                class="h-20 w-20 opacity-15"
+                style="color: var(--muted);"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1"
+                viewBox="0 0 24 24"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
             </div>
+            <!-- Shine on hover -->
+            <div
+              class="pointer-events-none absolute inset-0 rounded-t-[2rem] opacity-0 transition duration-500 group-hover:opacity-100"
+              style="background: linear-gradient(135deg, rgba(255,255,255,0.07), transparent 55%);"
+            />
           </div>
-          <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ product.shortDescription }}</p>
-          <div class="mt-auto flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-5">
-            <div>
-              <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-secondary">{{ product.technicalSpecs.Brand }}</p>
-              <p class="mt-1 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-dark">Contact for pricing</p>
+
+          <!-- Text content -->
+          <div class="flex flex-1 flex-col p-6">
+            <h3 class="font-heading text-[1.65rem] font-semibold leading-tight tracking-[-0.02em]">
+              {{ product.name }}
+            </h3>
+            <p class="mt-3 line-clamp-3 text-sm leading-[1.75] text-dental-secondary">
+              {{ product.shortDescription }}
+            </p>
+
+            <div class="mt-auto flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-4 mt-5">
+              <span class="text-xs font-bold uppercase tracking-[0.18em] text-dental-secondary">
+                View details
+              </span>
+              <span
+                class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(19,54,74,0.12)] text-sm transition duration-300 group-hover:translate-x-1 group-hover:border-dental-blue group-hover:text-dental-blue"
+              >
+                →
+              </span>
             </div>
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(19,54,74,0.12)] transition duration-300 group-hover:translate-x-1">→</span>
           </div>
         </NuxtLink>
-      </div>
-
-      <div v-else class="surface-panel p-10 text-center">
-        <p class="font-heading text-5xl">No products match this search.</p>
-        <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">Try another category or reset the filters to browse the full catalog.</p>
       </div>
     </section>
   </div>
 </template>
 
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
-import { useRoute, useRouter, useSeoMeta } from '#imports'
-import { categories, products } from '~/data/products'
+import { computed } from 'vue'
+import { useSeoMeta } from '#imports'
+import { products } from '~/data/products'
 
-const route = useRoute()
-const router = useRouter()
-const searchQuery = ref('')
-const selectedCategory = ref('All')
+const categoryOrder = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
 
-onMounted(() => {
-  if (typeof route.query.category === 'string' && categories.includes(route.query.category)) {
-    selectedCategory.value = route.query.category
+const groupedProducts = computed(() => {
+  const map = new Map()
+  for (const product of products) {
+    if (!product.isPublished) continue
+    if (!map.has(product.category)) map.set(product.category, [])
+    map.get(product.category).push(product)
   }
+  // Sort categories by defined order, then alphabetically for any extras
+  return Array.from(map.entries())
+    .sort(([a], [b]) => {
+      const ai = categoryOrder.indexOf(a)
+      const bi = categoryOrder.indexOf(b)
+      if (ai === -1 && bi === -1) return a.localeCompare(b)
+      if (ai === -1) return 1
+      if (bi === -1) return -1
+      return ai - bi
+    })
+    .map(([category, prods]) => ({ category, products: prods }))
 })
-
-watch(selectedCategory, (value) => {
-  if (value === 'All') {
-    const { category, ...rest } = route.query
-    router.replace({ query: rest })
-    return
-  }
-
-  router.replace({ query: { ...route.query, category: value } })
-})
-
-const filteredProducts = computed(() => {
-  let list = products
-  if (selectedCategory.value !== 'All') {
-    list = list.filter((product) => product.category === selectedCategory.value)
-  }
-  if (searchQuery.value.trim()) {
-    const query = searchQuery.value.toLowerCase()
-    list = list.filter((product) => [product.name, product.brand, product.category, product.description].some((value) => value.toLowerCase().includes(query)))
-  }
-  return list
-})
-
-const clearFilters = () => {
-  searchQuery.value = ''
-  selectedCategory.value = 'All'
-}
 
 useSeoMeta({
-  title: 'Catalog',
-  description: 'Browse Wise Heritage dental equipment by category, compare systems, and move quickly into enquiry.',
+  title: 'Products',
+  description: 'Browse Wise Heritage dental equipment by category — prophylaxis systems, handpieces, scalers, and accessories.',
 })
 </script>

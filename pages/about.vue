@@ -73,7 +73,7 @@ const { loadCompanyProfile, siteConfig } = useSiteContent()
 
 const principles = [
   { title: 'Clinical clarity', copy: 'Every product conversation should connect back to workflow, room usage, and operator confidence.' },
-  { title: 'Service proximity', copy: 'A premium sale is incomplete without install planning, handover, and realistic support pathways.' },
+  { title: 'Service proximity', copy: 'A premium sale is incomplete without delivery planning, handover, and realistic support pathways.' },
   { title: 'Calm authority', copy: 'Our brand language aims to feel specialist and assured rather than loud, generic, or trade-show noisy.' },
 ]
 
@@ -85,14 +85,14 @@ const stats = [
 
 const story = [
   { year: '2003', title: 'Started with field-level clinic support', copy: 'The company began by helping practices source dependable equipment with more personal guidance than large catalog resellers offered.' },
-  { year: '2016', title: 'Expanded into service-led installations', copy: 'The business evolved from supply-only procurement into planning, delivery coordination, and technical follow-through.' },
+  { year: '2016', title: 'Expanded into service-led deployments', copy: 'The business evolved from supply-only procurement into planning, delivery coordination, and technical follow-through.' },
   { year: 'Today', title: "Malaysia's dedicated EMS clinic product specialist", copy: 'The current identity focuses on premium prophylaxis, curated EMS clinic equipment systems, and cleaner digital access for enquiries and support.' },
 ]
 
 const team = [
   { avatar: 'ST', name: 'Samuel Tan', role: 'Founder & Managing Director', bio: 'Shapes long-term partnerships with clinics and supplier brands while guiding the company’s specialist positioning.' },
   { avatar: 'MY', name: 'Mei Ying Lee', role: 'Operations Lead', bio: 'Coordinates procurement, scheduling, and the behind-the-scenes flow that keeps projects on time.' },
-  { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Technical Services Head', bio: 'Leads installation, preventive maintenance, and service escalation across key equipment categories.' },
+  { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Technical Services Head', bio: 'Leads preventive maintenance, service escalation, and technical support across key equipment categories.' },
   { avatar: 'PK', name: 'Priya Krishnan', role: 'Commercial Director', bio: 'Works with clinics on quotations, fit-out planning, and product matching based on room and workflow needs.' },
 ]
 

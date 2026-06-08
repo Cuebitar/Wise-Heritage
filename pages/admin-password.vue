@@ -6,8 +6,8 @@
       description="Update the admin password to access the Wise Heritage dashboard."
     />
 
-    <section class="shell mt-10 flex flex-col items-center">
-      <div class="surface-panel p-6 sm:p-8 max-w-[40vw] flex flex-col items-center">
+    <section class="shell mt-10">
+      <div class="surface-panel mx-auto w-full max-w-xl p-6 sm:max-w-2xl sm:p-8">
         <div
           v-if="!hasUpdatedPassword"
           class="rounded-[1.2rem] border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900 text-center"
@@ -15,7 +15,7 @@
           Change the password once to unlock the rest of the admin area.
         </div>
 
-        <form class="mt-6 space-y-5 flex flex-col items-center w-full" @submit.prevent="submitPasswordChange">
+        <form class="mt-6 w-full space-y-5" @submit.prevent="submitPasswordChange">
           <div class="w-full">
             <label for="current-password" class="mb-1.5 block text-sm font-medium text-dental-text">Current password</label>
             <input
@@ -29,9 +29,9 @@
             />
           </div>
 
-          <div class="grid gap-5 md:grid-cols-2 w-full">
-            <div>
-              <label for="new-password" class="mb-1.5 block text-sm font-medium text-dental-text">New password</label>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-end">
+            <div class="min-w-0">
+              <label for="new-password" class="mb-1.5 block text-sm font-medium leading-snug text-dental-text">New password</label>
               <input
                 id="new-password"
                 v-model="form.newPassword"
@@ -43,8 +43,8 @@
                 placeholder="Use at least 8 characters"
               />
             </div>
-            <div>
-              <label for="confirm-password" class="mb-1.5 block text-sm font-medium text-dental-text">Confirm new password</label>
+            <div class="min-w-0">
+              <label for="confirm-password" class="mb-1.5 block text-sm font-medium leading-snug text-dental-text">Confirm new password</label>
               <input
                 id="confirm-password"
                 v-model="form.confirmPassword"
@@ -65,7 +65,7 @@
           <p v-if="errorMsg" class="rounded-[1rem] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 w-full text-center">{{ errorMsg }}</p>
           <p v-if="successMsg" class="rounded-[1rem] border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700 w-full text-center">{{ successMsg }}</p>
 
-          <div class="flex flex-col gap-3 sm:flex-row items-center w-full justify-center">
+          <div class="flex w-full flex-col gap-3 sm:flex-row sm:justify-center">
             <button type="submit" class="btn-primary w-full" :disabled="saving">
               {{ saving ? 'Updating password...' : hasUpdatedPassword ? 'Save new password' : 'Unlock admin access' }}
             </button>

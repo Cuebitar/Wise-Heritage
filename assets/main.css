@@ -20,6 +20,8 @@
   --whatsapp: #1fa866;
   --shadow-soft: 0 25px 70px rgba(16, 37, 50, 0.12);
   --shadow-hard: 0 35px 80px rgba(10, 33, 49, 0.18);
+  /* Fixed navbar: shell pt-4 + bar py-3 + h-11 row */
+  --nav-offset: calc(5.75rem + env(safe-area-inset-top, 0px));
 }
 
 @layer base {
@@ -374,7 +376,6 @@
 
   .site-mobile-parallax {
     --site-parallax-y: 0px;
-    --site-parallax-rotate: 0deg;
   }
 }
 
@@ -404,9 +405,7 @@
 
 @media (max-width: 767px) {
   .site-mobile-parallax {
-    transform:
-      translate3d(0, var(--site-parallax-y), 0)
-      rotateZ(var(--site-parallax-rotate));
+    transform: translate3d(0, var(--site-parallax-y), 0);
     transition:
       transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
       box-shadow 0.35s ease,
@@ -423,7 +422,6 @@
   .site-mobile-parallax.site-scroll-reveal.is-site-visible {
     transform:
       translate3d(0, var(--site-parallax-y), 0)
-      rotateZ(var(--site-parallax-rotate))
       scale(1);
   }
 }

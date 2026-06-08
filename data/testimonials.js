@@ -12,7 +12,7 @@ export const testimonials = [
         name: 'Dr. Nur Aisyah Binti Razak',
         clinic: 'Pusat Pergigian An-Nur, Johor Bahru',
         rating: 5,
-        text: 'We recently upgraded our X-ray system with DentaPro\'s PanoXray CBCT unit. The team was professional throughout the installation and training. The image quality is far superior to our old system.',
+        text: 'We recently upgraded our X-ray system with DentaPro\'s PanoXray CBCT unit. The team was professional throughout the setup and training. The image quality is far superior to our old system.',
         avatar: 'N',
     },
     {
@@ -28,7 +28,7 @@ export const testimonials = [
         name: 'Dr. Tan Siew Ling',
         clinic: 'SmilePlus Dental Centre, Penang',
         rating: 5,
-        text: 'We fitted out our entire new clinic with DentaPro equipment. From dental chairs to compressors, everything was delivered on time and installed perfectly. Our patients love the modern setup.',
+        text: 'We fitted out our entire new clinic with DentaPro equipment. From dental chairs to compressors, everything was delivered on time and set up perfectly. Our patients love the modern setup.',
         avatar: 'T',
     },
     {

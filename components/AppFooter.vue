@@ -18,7 +18,7 @@
           <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Official EMS partner</p>
           <h2 class="mt-4 max-w-sm font-heading text-4xl leading-[0.95]">Malaysia's dedicated EMS clinic product distributor for precision prophylaxis and operatory systems.</h2>
           <p class="mt-4 max-w-md text-sm leading-7 text-white/68">
-            Wise Heritage helps clinics specify, procure, install, and maintain premium dental systems with direct access to product guidance, training, and service support.
+            Wise Heritage helps clinics specify, procure, and maintain premium dental systems with direct access to product guidance, training, and service support.
           </p>
         </div>
 

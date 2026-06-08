@@ -1,12 +1,5 @@
 export const services = [
     {
-        id: 1,
-        icon: '🔧',
-        title: 'Equipment Installation',
-        description: 'Professional on-site installation of all dental equipment by our certified technicians. We handle everything from dental chairs to complex imaging systems, ensuring your clinic is operational quickly.',
-        features: ['Certified technicians', 'Full wiring & plumbing', 'Operator training included', 'Post-install inspection', 'Same-day commissioning'],
-    },
-    {
         id: 2,
         icon: '🛠️',
         title: 'Maintenance & Repair',

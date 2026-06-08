@@ -41,7 +41,6 @@ const setMobileParallax = () => {
   parallaxNodes.forEach((node) => {
     if (!isMobile) {
       node.style.setProperty('--site-parallax-y', '0px')
-      node.style.setProperty('--site-parallax-rotate', '0deg')
       return
     }
 
@@ -52,10 +51,8 @@ const setMobileParallax = () => {
     const progress = distanceFromCenter / viewportHeight
     const depth = Number(node.dataset.siteDepth ?? 14)
     const yShift = Math.max(Math.min(progress * depth, depth), -depth)
-    const rotateShift = Math.max(Math.min(progress * 2, 2), -2)
 
     node.style.setProperty('--site-parallax-y', `${yShift.toFixed(2)}px`)
-    node.style.setProperty('--site-parallax-rotate', `${rotateShift.toFixed(2)}deg`)
   })
 }
 
