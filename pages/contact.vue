@@ -19,14 +19,14 @@
         </div>
       </div>
 
-      <div class="surface-panel p-6 sm:p-8">
-        <div class="lg:sticky lg:top-28">
+      <div class="surface-panel p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
+        <div>
           <h2 class="font-heading text-4xl">Enquiry form</h2>
           <Transition name="fade" mode="out-in">
             <div v-if="submitted" key="success" class="py-16 text-center">
               <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-blue">Sent</p>
               <h3 class="mt-4 font-heading text-4xl">Your message is on its way.</h3>
-              <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">We’ll route it to the right sales or service team and follow up within one business day.</p>
+              <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">We’ll route it to the right sales or service team and follow up within few business days.</p>
               <button type="button" class="btn-primary mt-8" @click="submitted = false">Send another enquiry</button>
             </div>
 
@@ -85,7 +85,7 @@
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
 import { addDoc, collection } from 'firebase/firestore'
-import { useSeoMeta } from '#imports'
+import { useHead, useSeoMeta } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
 const { $db } = useNuxtApp()
@@ -130,9 +130,68 @@ onMounted(() => {
   loadCompanyProfile()
 })
 
+const BASE = 'https://wiseheritage.com.my'
+const PAGE = `${BASE}/contact`
+const DESC = 'Contact Wise Heritage by WhatsApp, email, or enquiry form for dental equipment quotes, support, and product guidance.'
+
 useSeoMeta({
   title: 'Contact',
-  description: 'Contact Wise Heritage by WhatsApp, email, or enquiry form for dental equipment quotes, support, and product guidance.',
+  description: DESC,
+  ogUrl: PAGE,
+  ogType: 'website',
+  ogTitle: 'Contact Wise Heritage | Dental Equipment Enquiries',
+  ogDescription: DESC,
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'Contact Wise Heritage | Dental Equipment Enquiries',
+  twitterDescription: DESC,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: PAGE }],
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'local-business',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'LocalBusiness',
+        '@id': 'https://wiseheritage.com.my/#local-business',
+        name: 'Wise Heritage Sdn Bhd',
+        url: 'https://wiseheritage.com.my',
+        telephone: '+60126419856',
+        email: 'whdent3909@yahoo.com',
+        address: {
+          '@type': 'PostalAddress',
+          streetAddress: 'Lot 18, Jalan Astaka U8/82, Bukit Jelutong Business Centre',
+          addressLocality: 'Shah Alam',
+          addressRegion: 'Selangor',
+          postalCode: '40150',
+          addressCountry: 'MY',
+        },
+        geo: {
+          '@type': 'GeoCoordinates',
+          latitude: 3.1085,
+          longitude: 101.5342,
+        },
+        openingHoursSpecification: [
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+            opens: '09:00',
+            closes: '18:00',
+          },
+          {
+            '@type': 'OpeningHoursSpecification',
+            dayOfWeek: ['Saturday'],
+            opens: '09:00',
+            closes: '13:00',
+          },
+        ],
+        parentOrganization: { '@id': 'https://wiseheritage.com.my/#organization' },
+      }),
+    },
+  ],
 })
 </script>
 

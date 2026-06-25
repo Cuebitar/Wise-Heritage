@@ -93,7 +93,7 @@
 </template>
 
 <script setup>
-import { useSeoMeta } from "#imports";
+import { useHead, useSeoMeta } from "#imports";
 import { services } from "~/data/services.js";
 
 const steps = [
@@ -127,9 +127,24 @@ const malaysiaStates = [
   "Melaka",
 ];
 
+const BASE = 'https://wiseheritage.com.my'
+const PAGE = `${BASE}/services`
+const DESC = 'Maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.'
+
 useSeoMeta({
-  title: "Services",
-  description:
-    "Maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.",
-});
+  title: 'Services',
+  description: DESC,
+  ogUrl: PAGE,
+  ogType: 'website',
+  ogTitle: 'Services | Wise Heritage',
+  ogDescription: DESC,
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'Services | Wise Heritage',
+  twitterDescription: DESC,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: PAGE }],
+})
 </script>

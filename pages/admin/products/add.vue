@@ -951,7 +951,6 @@
               type="text"
               placeholder="Search blog titles (min 2 characters)…"
               class="input-field"
-              @input="onBlogSearch"
             />
             <!-- Results dropdown -->
             <div v-if="blogResults.length" class="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-2xl border border-[rgba(19,54,74,0.12)] bg-white shadow-card">
@@ -1344,8 +1343,6 @@ const blogResults = computed(() => {
     .filter(b => b.title.toLowerCase().includes(q) && !relatedBlogs.value.find(rb => rb.id === b.id))
     .slice(0, 5)
 })
-
-const onBlogSearch = () => {} // computed drives results; nothing async needed after preload
 
 const addBlog = (blog) => {
   relatedBlogs.value.push(blog)

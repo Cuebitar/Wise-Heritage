@@ -100,10 +100,10 @@ export const useSiteContent = () => {
         label: 'Email',
         value: current.contactEmail || current.email,
         href: `mailto:${current.contactEmail || current.email}`,
-        note: 'Share tender lists, floor plans, and purchasing briefs',
+        note: 'For detailed enquiries, quotations, and documentation',
       },
       {
-        label: 'Office line',
+        label: 'Direct line',
         value: current.phone,
         href: `tel:${String(current.phone ?? '').replace(/[^\d+]/g, '')}`,
         note: 'For service coordination and general enquiries',

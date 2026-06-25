@@ -64,7 +64,7 @@
                 :class="basic.isPublished
                   ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
                   : 'border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100'"
-                @click="basic.isPublished = !basic.isPublished; markDirty()"
+                @click="togglePublishedStatus"
               >
                 <span
                   class="h-1.5 w-1.5 flex-shrink-0 rounded-full transition-colors"
@@ -72,12 +72,13 @@
                 ></span>
                 {{ basic.isPublished ? 'Published' : 'Draft' }}
               </button>
-              <Transition name="fade">
-                <span v-if="isDirty" class="hidden items-center gap-1.5 text-[11px] text-dental-secondary/60 sm:flex">
-                  <span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
-                  Unsaved
-                </span>
-              </Transition>
+              <span class="hidden items-center gap-1.5 text-[11px] text-dental-secondary/60 sm:flex">
+                <span
+                  class="h-1.5 w-1.5 rounded-full"
+                  :class="isDirty ? 'bg-amber-400' : 'bg-emerald-500'"
+                ></span>
+                {{ isDirty ? 'Unsaved' : 'Saved' }}
+              </span>
             </div>
 
             <!-- Center: product name -->
@@ -106,20 +107,12 @@
               </button>
               <button
                 type="button"
-                class="h-8 rounded-xl border border-[rgba(19,54,74,0.16)] bg-white px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-dental-secondary transition hover:border-[rgba(19,54,74,0.30)] hover:bg-[rgba(19,54,74,0.03)] disabled:opacity-40"
-                :disabled="isSubmitting"
-                @click="handleSubmit(false)"
-              >
-                {{ isSubmitting && !basic.isPublished ? 'Saving…' : 'Save draft' }}
-              </button>
-              <button
-                type="button"
                 class="flex h-8 items-center gap-1.5 rounded-xl px-4 text-[11px] font-bold uppercase tracking-[0.14em] text-white transition hover:-translate-y-px disabled:opacity-40"
                 style="background: linear-gradient(135deg, var(--teal) 0%, #1a6b7a 100%); box-shadow: 0 2px 10px rgba(46,140,139,0.35);"
                 :disabled="isSubmitting"
-                @click="handleSubmit(true)"
+                @click="handleSubmit(basic.isPublished)"
               >
-                {{ isSubmitting ? 'Saving…' : 'Update & publish' }}
+                {{ submitButtonLabel }}
               </button>
             </div>
 
@@ -871,7 +864,6 @@
                 type="text"
                 placeholder="Search blog titles (min 2 characters)…"
                 class="input-field"
-                @input="onBlogSearch"
               />
               <div v-if="blogResults.length" class="absolute left-0 right-0 top-full z-30 mt-1 overflow-hidden rounded-2xl border border-[rgba(19,54,74,0.12)] bg-white shadow-card">
                 <button
@@ -1189,11 +1181,20 @@ const blogResults = computed(() => {
     .filter(b => b.title.toLowerCase().includes(q) && !relatedBlogs.value.find(rb => rb.id === b.id))
     .slice(0, 5)
 })
-const onBlogSearch = () => {}
 const addBlog = (blog) => { relatedBlogs.value.push(blog); blogSearch.value = ''; markDirty() }
 const removeBlog = (id) => { relatedBlogs.value = relatedBlogs.value.filter(b => b.id !== id); markDirty() }
 
 // ─── Submit + cancel ──────────────────────────────────────────────────────────
+
+const submitButtonLabel = computed(() => {
+  if (isSubmitting.value) return 'Saving…'
+  return basic.isPublished ? 'Update & publish' : 'Save product'
+})
+
+const togglePublishedStatus = () => {
+  basic.isPublished = !basic.isPublished
+  markDirty()
+}
 
 const handleSubmit = async (publishNow) => {
   try {
@@ -1205,8 +1206,9 @@ const handleSubmit = async (publishNow) => {
       showToast('Please fill the required field below before saving.', 'warn')
       return
     }
-    showToast(publishNow ? 'Product updated and published!' : 'Draft saved!')
-    await navigateTo(`/admin/products/${result.docId}/preview`)
+    showToast(publishNow ? 'Product updated and published!' : 'Product updated!')
+
+    await navigateTo(basic.isPublished ? `/admin/products/${result.docId}/preview` : `/admin-product`)
   } catch (err) {
     showToast(`Save failed: ${err.message}`, 'error')
   }

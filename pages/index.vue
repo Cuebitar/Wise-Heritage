@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <section class="py-10 sm:py-12 lg:py-14">
+    <section v-if="featuredHero" class="py-10 sm:py-12 lg:py-14">
       <div class="shell grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <NuxtLink
           :to="`/products/${featuredHero.slug}`"
@@ -122,19 +122,16 @@
 
     <section class="py-10 sm:py-12 lg:py-14">
       <div class="shell">
-        <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div class="mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
-            <p class="section-kicker">Service architecture</p>
-            <h2 class="mt-3 max-w-2xl font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Specification, deployment, and maintenance designed as one experience.</h2>
-          </div>
-          <NuxtLink to="/services" class="line-link">See service scope →</NuxtLink>
+        <div class="mb-8 max-w-2xl mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
+          <p class="section-kicker">Our values</p>
+          <h2 class="mt-3 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">What our customers, employees, partners and suppliers deserve.</h2>
         </div>
 
-        <div class="grid gap-6 lg:grid-cols-3">
-          <div v-for="(pillar, index) in servicePillars" :key="pillar.title" class="surface-panel mobile-parallax scroll-reveal p-7" :data-reveal-delay="0.08 * (index + 1)" :data-depth="15 + (index * 4)">
-            <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ pillar.label }}</p>
-            <h3 class="mt-5 text-3xl">{{ pillar.title }}</h3>
-            <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ pillar.copy }}</p>
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <div v-for="(value, index) in companyValues" :key="value.name" class="surface-panel mobile-parallax scroll-reveal p-7" :data-reveal-delay="0.06 * (index + 1)" :data-depth="14 + (index * 3)">
+            <p class="font-heading text-4xl leading-none text-dental-blue">{{ String(index + 1).padStart(2, '0') }}</p>
+            <h3 class="mt-5 text-3xl">{{ value.name }}</h3>
+            <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ value.copy }}</p>
           </div>
         </div>
       </div>
@@ -177,13 +174,14 @@ import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useSeoMeta } from '#imports'
 import heroVideo from '~/assets/main_video.mp4'
 import { blogPosts } from '~/data/blog'
-import { products } from '~/data/products'
+import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
 const { contactChannels, loadCompanyProfile, primaryStats, siteConfig } = useSiteContent()
+const { products, loadProducts } = usePublicProducts()
 
-const featuredHero = products.find((product) => product.technicalSpecs.Brand === 'EMS') ?? products[0]
-const featureGrid = [products[2], products[3], products[1]]
+const featuredHero = computed(() => products.value.find((product) => product.technicalSpecs.Brand === 'EMS') ?? products.value[0] ?? null)
+const featureGrid = computed(() => products.value.filter((product) => product.slug !== featuredHero.value?.slug).slice(0, 3))
 const pageRoot = ref(null)
 const heroPanel = ref(null)
 
@@ -248,28 +246,19 @@ const reasons = [
     copy: 'We handle sourcing, delivery logistics, and after-sales coordination so practices have one reliable contact at every stage.',
   },
   {
-    label: 'Support',
-    title: 'Social media support for your practice',
-    copy: 'We help clinics build their online presence with content guidance and social media support — so your practice stays visible and connected to patients.',
+    label: 'Showcase',
+    title: 'Real clinics using EMS, visible online',
+    copy: 'Browse our website and social channels to see practices already running EMS equipment — documented installations, practitioner recommendations, and real patient environments that build confidence before you commit.',
   },
-]
+];
 
-const servicePillars = [
-  {
-    label: 'Plan',
-    title: 'Clinic specification',
-    copy: 'We review room flow, shortlist equipment, and align purchasing with the realities of deployment and support.',
-  },
-  {
-    label: 'Launch',
-    title: 'Deployment and training',
-    copy: 'Technical handover includes deployment, calibration, team onboarding, and the practical details that make day one smoother.',
-  },
-  {
-    label: 'Maintain',
-    title: 'After-sales response',
-    copy: 'Preventive maintenance and rapid troubleshooting reduce downtime when a room depends on one critical system.',
-  },
+const companyValues = [
+  { name: 'Respect', copy: 'We treat every customer, colleague, and partner with dignity and fairness.' },
+  { name: 'Excellence', copy: 'We hold our products and service to the highest clinical and professional standards.' },
+  { name: 'Customer focus', copy: 'Every decision starts with what is best for the clinics and patients we serve.' },
+  { name: 'Openness', copy: 'We communicate honestly and transparently in every relationship.' },
+  { name: 'Passion', copy: 'We care deeply about dentistry and the outcomes that good equipment makes possible.' },
+  { name: 'Sustainability', copy: 'We build lasting partnerships and responsible practices for the long term.' },
 ]
 
 const FilteredblogPosts = computed(() => {
@@ -278,6 +267,7 @@ const FilteredblogPosts = computed(() => {
 
 onMounted(() => {
   loadCompanyProfile()
+  loadProducts()
   if (!process.client || !pageRoot.value) return
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -329,11 +319,23 @@ onUnmounted(() => {
   }
 })
 
+const BASE = 'https://wiseheritage.com.my'
+
 useSeoMeta({
   title: 'Dental Equipment Distributor',
   description: () => siteConfig.value.description,
   ogTitle: 'Wise Heritage | Dental Equipment Distributor',
   ogDescription: () => siteConfig.value.description,
+  ogUrl: BASE,
+  ogType: 'website',
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'Wise Heritage | Dental Equipment Distributor',
+  twitterDescription: () => siteConfig.value.description,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: BASE }],
 })
 </script>
 

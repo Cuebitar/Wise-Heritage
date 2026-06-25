@@ -365,59 +365,6 @@ const productsBase: Product[] = [
     ]
   },
   {
-    "id": "bacterx-pro",
-    "name": "BacterX® Pro",
-    "slug": "bacterx-pro",
-    "category": "",
-    "subcategory": "",
-    "shortDescription": "Your antimicrobial rinsing solution",
-    "standoutFeatures": [
-      "The new BACTERX® PRO, available without alcohol only, provides dental professionals with an effective solution for reducing the number of viable bacteria and viruses in aerosols released during dental procedures",
-      "The pleasant tasting formula has been specifically designed for use before surgical, restorative and prophylaxis treatments, catering to almost all patient types. BACTERX® PRO can also be used in combination with the PIEZON® PS Instrument during scaling procedures by adding the recommended dose to the bottle of your ultrasonic scaler (Warning: rinse the bottle and unit’s waterlines after use)"
-    ],
-    "practitionerBenefits": [],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01JZJKWJ6ZJCCWRXFACXF7VJ71.png",
-        "alt": "BacterX® Pro",
-        "isPrimary": true
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JZ33DE2WFFPKKSR8JAYE3N5H.png",
-        "alt": "BacterX® Pro",
-        "isPrimary": false
-      }
-    ],
-    "documents": [],
-    "faqs": [
-      {
-        "faqId": "b425f15e",
-        "question": "What is BacterX Pro?",
-        "answer": "BacterX Pro is a professional-grade mouth rinse designed for use in dental clinics. It is used to reduce viable bacteria and viruses before treatment."
-      },
-      {
-        "faqId": "ecea9b2a",
-        "question": "What are the active ingredients in BacterX Pro?",
-        "answer": "BacterX Pro contains:"
-      },
-      {
-        "faqId": "8c57494a",
-        "question": "How should BacterX Pro be used?",
-        "answer": "Patients should gargle with BacterX Pro for 40 seconds prior to dental treatments. This pre-procedural rinse helps protect both patients and dental professionals by reducing aerosols containing viable pathogens."
-      },
-      {
-        "faqId": "7c9e4729",
-        "question": "Where does BacterX Pro fit within Guided Biofilm Therapy (GBT)?",
-        "answer": "BacterX Pro is ideal for use in the first step of Guided Biofilm Therapy, helping to prevent infections and set the stage for a clean, comfortable, and effective treatment experience.BacterX Pro is ideal for use in the first step of Guided Biofilm Therapy, helping to prevent infections and set the stage for a clean, comfortable, and effective treatment experience."
-      }
-    ]
-  },
-  {
     "id": "biofilm-discloser",
     "name": "Biofilm Discloser",
     "slug": "biofilm-discloser",
@@ -1009,30 +956,6 @@ const productsBase: Product[] = [
       {
         "url": "https://admin.ems-dental.com/files/01JY6RHGX5RHSSJJ0HN7GXW2HC.jpg",
         "alt": "AIRFLOW® One",
-        "isPrimary": false
-      }
-    ],
-    "documents": [],
-    "faqs": []
-  },
-  {
-    "id": "gbt-lounge",
-    "name": "GBT Lounge",
-    "slug": "gbt-lounge",
-    "category": "",
-    "subcategory": "",
-    "shortDescription": "",
-    "standoutFeatures": [],
-    "practitionerBenefits": [],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01K0C9MGDB77KQJBRXWWQG30F4.png",
-        "alt": "GBT Lounge",
         "isPrimary": false
       }
     ],

@@ -189,7 +189,7 @@
 
 <script setup>
 import { computed, ref } from "vue";
-import { useSeoMeta } from "#imports";
+import { useHead, useSeoMeta } from "#imports";
 import { blogPosts } from "~/data/blog";
 
 // ── Data ──────────────────────────────────────────────
@@ -233,11 +233,26 @@ const formatDate = (date) => {
   });
 };
 
+const BASE = 'https://wiseheritage.com.my'
+const PAGE = `${BASE}/blog`
+const DESC = 'Read Wise Heritage articles on EMS systems, clinic planning, and dental equipment service decisions.'
+
 useSeoMeta({
-  title: "Blog",
-  description:
-    "Read Wise Heritage articles on EMS systems, clinic planning, and dental equipment service decisions.",
-});
+  title: 'Blog',
+  description: DESC,
+  ogUrl: PAGE,
+  ogType: 'website',
+  ogTitle: 'Blog | Wise Heritage',
+  ogDescription: DESC,
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'Blog | Wise Heritage',
+  twitterDescription: DESC,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: PAGE }],
+})
 </script>
 
 <style scoped>
@@ -346,6 +361,11 @@ useSeoMeta({
   background: #13364a;
   border-color: #13364a;
   color: #fff;
+}
+
+.filter-pill--active:hover {
+  color: var(--color-dental-text, #13364a);
+  border-color: rgba(19, 54, 74, 0.06);
 }
 
 /* ── Search ──────────────────────────────────────────── */

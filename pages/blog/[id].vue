@@ -38,7 +38,7 @@
 
 <script setup>
 import { computed } from 'vue'
-import { useRoute, useSeoMeta } from '#imports'
+import { useHead, useRoute, useSeoMeta } from '#imports'
 import { blogPosts } from '~/data/blog'
 
 const route = useRoute()
@@ -63,8 +63,60 @@ const contentSections = computed(() => {
     })
 })
 
+const BASE = 'https://wiseheritage.com.my'
+
 useSeoMeta({
   title: () => (post.value ? post.value.title : 'Blog article'),
   description: () => (post.value ? post.value.summary : 'Wise Heritage blog article'),
+  ogUrl: () => (post.value ? `${BASE}/blog/${post.value.slug}` : `${BASE}/blog`),
+  ogType: 'article',
+  ogTitle: () => (post.value ? post.value.title : 'Blog article'),
+  ogDescription: () => (post.value ? post.value.summary : 'Wise Heritage blog article'),
+  ogImage: () => (post.value?.coverImageUrl?.startsWith('http') ? post.value.coverImageUrl : `${BASE}/og-image.png`),
+  articleAuthor: () => post.value?.author ?? 'Wise Heritage Editorial',
+  articlePublishedTime: () => post.value?.publishedAt?.toISOString() ?? undefined,
+  articleModifiedTime: () => post.value?.updatedAt?.toISOString() ?? undefined,
+  articleTag: () => post.value?.tags ?? [],
+  twitterTitle: () => (post.value ? post.value.title : 'Blog article'),
+  twitterDescription: () => (post.value ? post.value.summary : 'Wise Heritage blog article'),
+  twitterImage: () => (post.value?.coverImageUrl?.startsWith('http') ? post.value.coverImageUrl : `${BASE}/og-image.png`),
+})
+
+useHead({
+  link: [
+    {
+      rel: 'canonical',
+      href: () => (post.value ? `${BASE}/blog/${post.value.slug}` : `${BASE}/blog`),
+    },
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'blog-post-schema',
+      innerHTML: () => {
+        if (!post.value) return '{}'
+        return JSON.stringify({
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          '@id': `${BASE}/blog/${post.value.slug}`,
+          headline: post.value.title,
+          description: post.value.summary,
+          url: `${BASE}/blog/${post.value.slug}`,
+          datePublished: post.value.publishedAt?.toISOString(),
+          dateModified: post.value.updatedAt?.toISOString() ?? post.value.publishedAt?.toISOString(),
+          author: {
+            '@type': 'Organization',
+            '@id': `${BASE}/#organization`,
+            name: post.value.author ?? 'Wise Heritage Editorial',
+          },
+          publisher: { '@id': `${BASE}/#organization` },
+          image: post.value.coverImageUrl?.startsWith('http') ? post.value.coverImageUrl : `${BASE}/og-image.png`,
+          keywords: post.value.tags?.join(', '),
+          inLanguage: 'en-MY',
+          isPartOf: { '@id': `${BASE}/#website` },
+        })
+      },
+    },
+  ],
 })
 </script>

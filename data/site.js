@@ -39,17 +39,17 @@
 export const siteConfig = {
   brand: 'Wise Heritage',
   subbrand: 'EMS Clinical Systems',
-  legalName: 'Wise Heritage Sdn. Bhd.',
+  legalName: 'Wise Heritage Sdn Bhd',
   description:
     'Wise Heritage is a Malaysia-based dental equipment distributor and EMS-focused clinical partner, connecting practices with premium prophylaxis systems, service support, and procurement guidance.',
   aboutDescription:
     'Wise Heritage positions itself as the specialist layer between ambitious clinics and high-performance equipment. We focus on EMS systems, clinical planning, and after-sales service that stays close to the realities of treatment-room operations.',
   domain: 'https://wiseheritage.com.my',
-  whatsappNumber: '60123456789',
-  email: 'hello@wiseheritage.com.my',
-  contactEmail: 'hello@wiseheritage.com.my',
-  phone: '+603 1234 5678',
-  mobile: '+6012 345 6789',
+  whatsappNumber: '60126419856',
+  email: 'whdent3909@yahoo.com',
+  contactEmail: 'whdent3909@yahoo.com',
+  phone: '+6012-6419856',
+  mobile: '+6012-6419856',
   whatsappPrefillMessage: 'Hello Wise Heritage, I would like to enquire about your EMS dental equipment.',
   addressLines: [
     'Lot 18, Jalan Astaka U8/82',
@@ -61,7 +61,7 @@ export const siteConfig = {
     'Saturday, 9:00am to 1:00pm',
   ],
   socialLinks: {
-    facebook: '',
+    facebook: 'https://www.facebook.com/wiseheritage/?locale=ms_MY',
     instagram: '',
     linkedin: '',
     youtube: '',
@@ -115,7 +115,7 @@ export const primaryStats = [
 export const contactChannels = [
   {
     label: 'WhatsApp',
-    value: '+60 12 345 6789',
+    value: '+6012-6419856',
     href: buildWhatsappLink(siteConfig),
     note: 'Fastest route for product availability and quotes',
   },
@@ -123,12 +123,12 @@ export const contactChannels = [
     label: 'Email',
     value: siteConfig.contactEmail,
     href: `mailto:${siteConfig.contactEmail}`,
-    note: 'Share tender lists, floor plans, and purchasing briefs',
+    note: 'For detailed enquiries, quotations, and documentation',
   },
   {
-    label: 'Office line',
+    label: 'Direct line',
     value: siteConfig.phone,
-    href: 'tel:+60312345678',
+    href: `tel:${siteConfig.phone.replace(/[^\d+]/g, '')}`,
     note: 'For service coordination and general enquiries',
   },
 ]
