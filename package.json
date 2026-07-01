@@ -12,7 +12,11 @@
     "seed-products": "node scripts/seed-products.mjs --force",
     "export-emulator": "node scripts/export-emulator.mjs",
     "migrate-to-live": "node --env-file=.env scripts/migrate-to-live.mjs",
-    "migrate": "node scripts/export-emulator.mjs && node --env-file=.env scripts/migrate-to-live.mjs"
+    "migrate": "node scripts/export-emulator.mjs && node --env-file=.env scripts/migrate-to-live.mjs",
+    "pull-from-live": "node --env-file=.env scripts/pull-from-live.mjs",
+"emulator": "firebase emulators:start",
+    "emulator:save": "firebase emulators:export ./emulator-data",
+    "emulator:load": "firebase emulators:start --import=./emulator-data"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
