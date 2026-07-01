@@ -30,7 +30,7 @@
                 </div>
                 <div class="rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
                   <p class="text-sm font-bold uppercase tracking-[0.16em] text-white/48">Brand</p>
-                  <p class="mt-4 font-heading text-4xl">{{ product.technicalSpecs.Brand }}</p>
+                  <p class="mt-4 font-heading text-4xl">{{ displayBrand }}</p>
                 </div>
               </div>
             </div>
@@ -170,18 +170,6 @@
         </div>
       </section>
 
-      <section class="shell">
-        <div class="surface-panel p-7">
-          <p class="section-kicker">FAQ</p>
-          <div class="mt-6 space-y-4">
-            <details v-for="faq in faqItems" :key="faq.question" class="rounded-[1.5rem] border border-[rgba(19,54,74,0.08)] bg-white/60 p-5">
-              <summary class="cursor-pointer list-none text-lg font-semibold text-dental-blue-dark">{{ faq.question }}</summary>
-              <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ faq.answer }}</p>
-            </details>
-          </div>
-        </div>
-      </section>
-
       <section v-if="relatedProducts.length" class="shell">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -201,7 +189,21 @@
       </section>
     </div>
 
-    <section v-else class="shell">
+    <section v-else-if="error" class="shell">
+      <div class="surface-panel p-10 text-center">
+        <h1 class="font-heading text-5xl">Product could not be loaded.</h1>
+        <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">Please refresh the page or try again later.</p>
+        <NuxtLink to="/products" class="btn-primary mt-8">Browse catalog</NuxtLink>
+      </div>
+    </section>
+
+    <section v-else-if="pending || !loaded" class="shell">
+      <div class="surface-panel py-12 text-center text-sm text-dental-secondary">
+        Loading product from database...
+      </div>
+    </section>
+
+    <section v-else-if="loaded" class="shell">
       <div class="surface-panel p-10 text-center">
         <h1 class="font-heading text-5xl">Product not found.</h1>
         <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">The product may have moved or the link may be outdated.</p>
@@ -214,12 +216,13 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useHead, useRoute, useSeoMeta } from '#imports'
-import { products } from '~/data/products'
+import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
-const product = computed(() => products.find((item) => item.slug === route.params.id))
+const { products, pending, loaded, error, loadProducts, productBySlug } = usePublicProducts()
+const product = computed(() => productBySlug(String(route.params.id)))
 const selectedImageIndex = ref(0)
 const isCarouselPaused = ref(false)
 let carouselTimer
@@ -229,7 +232,6 @@ const productImages = computed(() => {
   return product.value.images.filter((image) => image.url && !image.url.endsWith('/null'))
 })
 
-const activeProductImage = computed(() => productImages.value[selectedImageIndex.value] || productImages.value[0])
 const carouselShowcaseImages = computed(() => {
   if (!productImages.value.length) return []
   return [-1, 0, 1].map((offset) => {
@@ -290,6 +292,7 @@ watch(
 
 onMounted(() => {
   loadCompanyProfile()
+  loadProducts()
   startCarousel()
 })
 onBeforeUnmount(stopCarousel)
@@ -298,6 +301,8 @@ const heroSummary = computed(() => {
   if (!product.value) return ''
   return `${product.value.shortDescription} Built for clinics that want cleaner workflow, stronger patient confidence, and dependable daily performance.`
 })
+
+const displayBrand = computed(() => product.value?.brand || product.value?.technicalSpecs?.Brand || 'Brand available on request')
 
 const combinedFeatures = computed(() => {
   if (!product.value) return []
@@ -316,43 +321,91 @@ const excellenceCards = computed(() => {
   ]
 })
 
-const faqItems = computed(() => {
-  if (!product.value) return []
-  return [
-    {
-      question: `Why consider ${product.value.name}?`,
-      answer: `It combines ${product.value.standoutFeatures[0].toLowerCase()} with a support-friendly configuration, making it appealing for clinics that need both performance and operational confidence.`,
-    },
-    {
-      question: 'Can your team help with installation planning?',
-      answer: 'Yes. Wise Heritage can support specification review, room planning conversations, installation coordination, and post-install onboarding.',
-    },
-    {
-      question: 'How do I request a quotation?',
-      answer: 'Use the WhatsApp button, email the admin team, or send a formal enquiry through the contact page and mention the product name.',
-    },
-    {
-      question: 'Is after-sales support available?',
-      answer: 'Service options can include preventive maintenance planning, troubleshooting support, and coordination for replacement parts depending on the system and package.',
-    },
-  ]
-})
-
 const relatedProducts = computed(() => {
   if (!product.value) return []
-  return products.filter((item) => item.category === product.value.category && item.slug !== product.value.slug).slice(0, 3)
+  return products.value.filter((item) => item.category === product.value.category && item.slug !== product.value.slug).slice(0, 3)
 })
+
+const BASE = 'https://wiseheritage.com.my'
 
 useSeoMeta({
   title: () => (product.value ? product.value.name : 'Product'),
-  description: () => (product.value ? `${product.value.name} by ${product.value.technicalSpecs.Brand}. Technical specifications, benefits, downloads, FAQs, and enquiry access.` : 'Dental equipment product detail'),
+  description: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
+  ogType: 'website',
+  ogTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
+  ogDescription: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  ogImage: () => {
+    const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
+    return img?.url ?? `${BASE}/og-image.png`
+  },
+  twitterTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
+  twitterDescription: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  twitterImage: () => {
+    const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
+    return img?.url ?? `${BASE}/og-image.png`
+  },
 })
 
 useHead({
   link: [
     {
       rel: 'canonical',
-      href: () => (product.value ? `${siteConfig.value.domain}/products/${product.value.slug}` : `${siteConfig.value.domain}/products`),
+      href: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
+    },
+  ],
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'product-schema',
+      innerHTML: () => {
+        if (!product.value) return '{}'
+        const primaryImage = product.value.images?.find(i => i.isPrimary) ?? product.value.images?.[0]
+        return JSON.stringify({
+          '@context': 'https://schema.org',
+          '@graph': [
+            {
+              '@type': 'Product',
+              '@id': `${BASE}/products/${product.value.slug}`,
+              name: product.value.name,
+              description: product.value.shortDescription,
+              url: `${BASE}/products/${product.value.slug}`,
+              image: primaryImage ? [primaryImage.url] : [],
+              brand: {
+                '@type': 'Brand',
+                name: displayBrand.value,
+              },
+              category: product.value.category,
+              offers: {
+                '@type': 'Offer',
+                url: `${BASE}/products/${product.value.slug}`,
+                availability: 'https://schema.org/InStock',
+                seller: { '@id': `${BASE}/#organization` },
+                priceSpecification: {
+                  '@type': 'PriceSpecification',
+                  priceCurrency: 'MYR',
+                  description: 'Contact for pricing',
+                },
+              },
+              manufacturer: { '@id': `${BASE}/#organization` },
+              isRelatedTo: relatedProducts.value.map(p => ({
+                '@type': 'Product',
+                name: p.name,
+                url: `${BASE}/products/${p.slug}`,
+              })),
+            },
+            {
+              '@type': 'BreadcrumbList',
+              itemListElement: [
+                { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
+                { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${BASE}/products` },
+                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products?category=${encodeURIComponent(product.value.category)}` },
+                { '@type': 'ListItem', position: 4, name: product.value.name, item: `${BASE}/products/${product.value.slug}` },
+              ],
+            },
+          ],
+        })
+      },
     },
   ],
 })

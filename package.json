@@ -8,7 +8,15 @@
     "build": "nuxt build",
     "preview": "nuxt preview",
     "set-admin": "node --env-file=.env scripts/set-admin.mjs",
-    "set-admin:emulator": "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node scripts/set-admin.mjs"
+    "set-admin:emulator": "FIREBASE_AUTH_EMULATOR_HOST=127.0.0.1:9099 node scripts/set-admin.mjs",
+    "seed-products": "node scripts/seed-products.mjs --force",
+    "export-emulator": "node scripts/export-emulator.mjs",
+    "migrate-to-live": "node --env-file=.env scripts/migrate-to-live.mjs",
+    "migrate": "node scripts/export-emulator.mjs && node --env-file=.env scripts/migrate-to-live.mjs",
+    "pull-from-live": "node --env-file=.env scripts/pull-from-live.mjs",
+"emulator": "firebase emulators:start",
+    "emulator:save": "firebase emulators:export ./emulator-data",
+    "emulator:load": "firebase emulators:start --import=./emulator-data"
   },
   "dependencies": {
     "@heroicons/vue": "^2.2.0",
@@ -18,6 +26,8 @@
     "vuedraggable": "^4.1.0"
   },
   "devDependencies": {
+    "@nuxtjs/robots": "^6.1.1",
+    "@nuxtjs/sitemap": "^8.2.1",
     "@nuxtjs/tailwindcss": "^6.14.0",
     "autoprefixer": "^10.4.27",
     "nuxt": "^4.3.1",

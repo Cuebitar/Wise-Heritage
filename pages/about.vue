@@ -1,64 +1,87 @@
 <template>
   <div class="section-pad">
+    <!-- Intro -->
     <section class="shell">
-      <div class="grid gap-8 lg:grid-cols-[1fr_0.9fr]">
-        <div>
-          <h1 class="headline mt-6 max-w-3xl">About Wise Heritage</h1>
-          <p class="section-copy mt-6 max-w-2xl">
-            {{ siteConfig.aboutDescription }}
+      <p class="section-kicker">About us</p>
+      <h1 class="headline mt-5 max-w-3xl">A leading dental supplies company in Malaysia.</h1>
+      <p class="section-copy mt-6 max-w-2xl">
+        Wise Heritage Sdn Bhd is a growing dental supplies company based in Petaling Jaya, Selangor — supporting
+        clinics across Malaysia with premium prophylaxis systems and dependable after-sales support.
+      </p>
+    </section>
+
+    <!-- EMS partnership -->
+    <section class="shell mt-16">
+      <div class="surface-panel-dark p-8 sm:p-12">
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-light">Exclusive partnership</p>
+        <h2 class="headline mt-4 max-w-3xl text-white">
+          The authorised representative for EMS Switzerland.
+        </h2>
+        <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
+          We are the exclusive Authorised Representative, Importer and distributor for EMS (Switzerland) —
+          home of the Piezon® scaler and Air-Flow® polisher systems.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
+      <div>
+        <p class="section-kicker">Mission &amp; values</p>
+        <p class="mt-4 text-sm leading-7 text-dental-secondary">
+          We share the mission and values of our principal, EMS Electro Medical Systems SA.
+        </p>
+      </div>
+      <div>
+        <p class="font-heading text-3xl leading-snug sm:text-4xl lg:text-5xl">
+          “Happy and healthy patients, successful clinicians and passionate partners.”
+        </p>
+      </div>
+    </section>
+
+    <!-- Values grid -->
+    <section class="shell mt-12">
+      <div class="grid gap-6 md:grid-cols-2">
+        <div class="surface-panel p-8">
+          <h3 class="text-3xl">Least invasive outcomes</h3>
+          <p class="mt-3 text-sm leading-7 text-dental-secondary">
+            We deliver innovative and clinically proven treatment outcomes in the least invasive way.
           </p>
         </div>
-        <div class="surface-panel-dark p-8">
-          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Clinical principles</p>
-          <div class="mt-6 space-y-5">
-            <div v-for="principle in principles" :key="principle.title">
-              <h2 class="text-3xl">{{ principle.title }}</h2>
-              <p class="mt-2 text-sm leading-7 text-white/66">{{ principle.copy }}</p>
-            </div>
-          </div>
+        <div class="surface-panel p-8">
+          <h3 class="text-3xl">Knowledge &amp; skills</h3>
+          <p class="mt-3 text-sm leading-7 text-dental-secondary">
+            We are committed to fostering knowledge and skills by training and educating healthcare
+            professionals, partners and employees.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="shell mt-16">
-      <div class="grid gap-6 md:grid-cols-3">
-        <div v-for="stat in stats" :key="stat.label" class="surface-panel p-6">
-          <p class="font-heading text-5xl">{{ stat.value }}</p>
-          <p class="mt-2 text-sm uppercase tracking-[0.24em] text-dental-blue">{{ stat.label }}</p>
-          <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ stat.copy }}</p>
-        </div>
-      </div>
-    </section>
-
+    <!-- Guided Biofilm Therapy -->
     <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
       <div>
-        <p class="section-kicker">Our story</p>
-        <h2 class="headline mt-4">From distributor to clinical partner.</h2>
+        <p class="section-kicker">Guided Biofilm Therapy</p>
+        <h2 class="headline mt-4">The leaders in dental prevention &amp; prophylaxis.</h2>
+        <p class="section-copy mt-6 max-w-xl">
+          Our principal EMS are the game changers and inventors of the GBT protocol — setting the standard for
+          modern, comfortable, evidence-based prophylaxis.
+        </p>
       </div>
-      <div class="space-y-6">
-        <div v-for="chapter in story" :key="chapter.year" class="surface-panel p-6">
-          <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ chapter.year }}</p>
-          <h3 class="mt-4 text-3xl">{{ chapter.title }}</h3>
-          <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ chapter.copy }}</p>
+      <div class="grid gap-4 sm:grid-cols-2">
+        <div v-for="innovation in innovations" :key="innovation.name" class="surface-panel p-6">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ innovation.tag }}</p>
+          <h3 class="mt-3 text-2xl">{{ innovation.name }}</h3>
+          <p class="mt-2 text-sm leading-7 text-dental-secondary">{{ innovation.copy }}</p>
         </div>
       </div>
     </section>
 
+    <!-- CTA -->
     <section class="shell mt-16">
-      <div class="mb-8 flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div>
-          <p class="section-kicker">Leadership</p>
-          <h2 class="headline mt-3">A team spanning sales, service, and project delivery.</h2>
-        </div>
-        <NuxtLink to="/contact" class="line-link">Meet the team via enquiry →</NuxtLink>
-      </div>
-      <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
-        <div v-for="member in team" :key="member.name" class="surface-panel p-6">
-          <div class="flex h-14 w-14 items-center justify-center rounded-full bg-dental-blue-dark text-lg font-bold text-white">{{ member.avatar }}</div>
-          <h3 class="mt-6 text-3xl">{{ member.name }}</h3>
-          <p class="mt-2 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ member.role }}</p>
-          <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ member.bio }}</p>
-        </div>
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <h2 class="headline max-w-xl">Bring guided biofilm therapy to your clinic.</h2>
+        <NuxtLink to="/contact" class="line-link">Talk to our team →</NuxtLink>
       </div>
     </section>
   </div>
@@ -69,39 +92,37 @@ import { onMounted } from 'vue'
 import { useSeoMeta } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
-const { loadCompanyProfile, siteConfig } = useSiteContent()
+const { loadCompanyProfile } = useSiteContent()
 
-const principles = [
-  { title: 'Clinical clarity', copy: 'Every product conversation should connect back to workflow, room usage, and operator confidence.' },
-  { title: 'Service proximity', copy: 'A premium sale is incomplete without delivery planning, handover, and realistic support pathways.' },
-  { title: 'Calm authority', copy: 'Our brand language aims to feel specialist and assured rather than loud, generic, or trade-show noisy.' },
-]
-
-const stats = [
-  { value: '20+', label: 'Years', copy: 'Supporting clinics, project teams, and service coordination across Malaysia.' },
-  { value: '500+', label: 'Partner clinics', copy: 'Private and specialist practices that rely on us for system sourcing and aftercare.' },
-  { value: 'EMS', label: 'Signature focus', copy: 'A dedicated emphasis on guided biofilm therapy systems and hygiene-room upgrades.' },
-]
-
-const story = [
-  { year: '2003', title: 'Started with field-level clinic support', copy: 'The company began by helping practices source dependable equipment with more personal guidance than large catalog resellers offered.' },
-  { year: '2016', title: 'Expanded into service-led deployments', copy: 'The business evolved from supply-only procurement into planning, delivery coordination, and technical follow-through.' },
-  { year: 'Today', title: "Malaysia's dedicated EMS clinic product specialist", copy: 'The current identity focuses on premium prophylaxis, curated EMS clinic equipment systems, and cleaner digital access for enquiries and support.' },
-]
-
-const team = [
-  { avatar: 'ST', name: 'Samuel Tan', role: 'Founder & Managing Director', bio: 'Shapes long-term partnerships with clinics and supplier brands while guiding the company’s specialist positioning.' },
-  { avatar: 'MY', name: 'Mei Ying Lee', role: 'Operations Lead', bio: 'Coordinates procurement, scheduling, and the behind-the-scenes flow that keeps projects on time.' },
-  { avatar: 'AH', name: 'Ahmad Hafizi', role: 'Technical Services Head', bio: 'Leads preventive maintenance, service escalation, and technical support across key equipment categories.' },
-  { avatar: 'PK', name: 'Priya Krishnan', role: 'Commercial Director', bio: 'Works with clinics on quotations, fit-out planning, and product matching based on room and workflow needs.' },
+const innovations = [
+  { tag: 'Protocol', name: 'GBT Protocol', copy: 'A systematic, patient-friendly approach to professional biofilm management.' },
+  { tag: 'System', name: 'Airflow® Prophylaxis Master', copy: 'The flagship device powering guided biofilm therapy treatments.' },
+  { tag: 'Instrument', name: 'PS Instrument', copy: 'High-precision instrumentation for gentle, accurate sub- and supragingival care.' },
+  { tag: 'Powder', name: 'PLUS Powder', copy: 'Innovative low-abrasive powder designed for comfortable, effective cleaning.' },
 ]
 
 onMounted(() => {
   loadCompanyProfile()
 })
 
+const BASE = 'https://wiseheritage.com.my'
+const PAGE = `${BASE}/about`
+const DESC = 'Wise Heritage Sdn Bhd is the exclusive Malaysian distributor for EMS Switzerland — Piezon scalers, Air-Flow polishers, and Guided Biofilm Therapy.'
+
 useSeoMeta({
   title: 'About',
-  description: 'Learn how Wise Heritage supports Malaysian clinics with EMS-focused dental equipment, project planning, and after-sales service.',
+  description: DESC,
+  ogUrl: PAGE,
+  ogType: 'website',
+  ogTitle: 'About Wise Heritage | EMS Dental Distributor Malaysia',
+  ogDescription: DESC,
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'About Wise Heritage | EMS Dental Distributor Malaysia',
+  twitterDescription: DESC,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: PAGE }],
 })
 </script>

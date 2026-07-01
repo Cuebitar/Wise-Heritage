@@ -146,8 +146,8 @@ const productsBase: Product[] = [
     "faqs": [
       {
         "faqId": "3b7937c3",
-        "question": "What does the Night cleaner remove?",
-        "answer": "It removes:"
+        "question": "What does the Night Cleaner remove?",
+        "answer": "The Night Cleaner removes biofilm, mineral deposits, and microbial contamination that accumulate inside the water circuits of EMS AIRFLOW® units. Used daily at the end of each clinical session, it also prevents biofilm from reforming overnight in the waterlines."
       },
       {
         "faqId": "d42ddce6",
@@ -361,59 +361,6 @@ const productsBase: Product[] = [
         "faqId": "f0f6e717",
         "question": "Can AIRFLOW® CLASSIC COMFORT Powder be used subgingivally?",
         "answer": "No. AIRFLOW® CLASSIC COMFORT Powder is designed exclusively for supragingival use on healthy enamel only. For subgingival applications, EMS recommends using AIRFLOW® PERIO or AIRFLOW® PLUS powders."
-      }
-    ]
-  },
-  {
-    "id": "bacterx-pro",
-    "name": "BacterX® Pro",
-    "slug": "bacterx-pro",
-    "category": "",
-    "subcategory": "",
-    "shortDescription": "Your antimicrobial rinsing solution",
-    "standoutFeatures": [
-      "The new BACTERX® PRO, available without alcohol only, provides dental professionals with an effective solution for reducing the number of viable bacteria and viruses in aerosols released during dental procedures",
-      "The pleasant tasting formula has been specifically designed for use before surgical, restorative and prophylaxis treatments, catering to almost all patient types. BACTERX® PRO can also be used in combination with the PIEZON® PS Instrument during scaling procedures by adding the recommended dose to the bottle of your ultrasonic scaler (Warning: rinse the bottle and unit’s waterlines after use)"
-    ],
-    "practitionerBenefits": [],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01JZJKWJ6ZJCCWRXFACXF7VJ71.png",
-        "alt": "BacterX® Pro",
-        "isPrimary": true
-      },
-      {
-        "url": "https://admin.ems-dental.com/files/01JZ33DE2WFFPKKSR8JAYE3N5H.png",
-        "alt": "BacterX® Pro",
-        "isPrimary": false
-      }
-    ],
-    "documents": [],
-    "faqs": [
-      {
-        "faqId": "b425f15e",
-        "question": "What is BacterX Pro?",
-        "answer": "BacterX Pro is a professional-grade mouth rinse designed for use in dental clinics. It is used to reduce viable bacteria and viruses before treatment."
-      },
-      {
-        "faqId": "ecea9b2a",
-        "question": "What are the active ingredients in BacterX Pro?",
-        "answer": "BacterX Pro contains:"
-      },
-      {
-        "faqId": "8c57494a",
-        "question": "How should BacterX Pro be used?",
-        "answer": "Patients should gargle with BacterX Pro for 40 seconds prior to dental treatments. This pre-procedural rinse helps protect both patients and dental professionals by reducing aerosols containing viable pathogens."
-      },
-      {
-        "faqId": "7c9e4729",
-        "question": "Where does BacterX Pro fit within Guided Biofilm Therapy (GBT)?",
-        "answer": "BacterX Pro is ideal for use in the first step of Guided Biofilm Therapy, helping to prevent infections and set the stage for a clean, comfortable, and effective treatment experience.BacterX Pro is ideal for use in the first step of Guided Biofilm Therapy, helping to prevent infections and set the stage for a clean, comfortable, and effective treatment experience."
       }
     ]
   },
@@ -640,6 +587,78 @@ const productsBase: Product[] = [
         "faqId": "097a51cc",
         "question": "Why must the PERIOFLOW® Nozzle be used with the PERIOFLOW® MAX Handpiece?",
         "answer": "The PERIOFLOW® Nozzle is engineered to function optimally only with the PERIOFLOW® MAX Handpiece, which provides the precision and control required for subgingival biofilm removal."
+      }
+    ]
+  },
+  {
+    "id": "airflow-handy-30",
+    "name": "AIRFLOW® Handy 3.0",
+    "slug": "airflow-handy-30",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "A plug-and-play AIRFLOW® handpiece that brings Swiss air-polishing performance to common turbine connections without a dedicated standalone unit.",
+    "standoutFeatures": [
+      "AIRFLOW® EASY-FILL enables safer, quicker, cleaner powder refill.",
+      "Ergonomic swiveling improves visibility and hand balance during treatment.",
+      "Plug-and-play compatibility supports common turbine connections.",
+      "Lightweight body is built for comfortable daily handling.",
+      "Premium hand-made Swiss construction from the EMS research center in Nyon."
+    ],
+    "practitionerBenefits": [
+      "Adds AIRFLOW® capability to existing dental chairs with minimal setup friction.",
+      "Keeps hygiene workflows portable across rooms and operatories.",
+      "Improves access and visibility during supra- and subgingival air polishing.",
+      "Lets clinics enter GBT-style air polishing without immediately changing the full room platform."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Connection": "Common turbine connections",
+      "Refill": "AIRFLOW® EASY-FILL",
+      "Setup": "Plug and Play",
+      "Applications": "Supra- and subgingival biofilm, stain, and early calculus removal",
+      "Manufacture": "Hand-made in Nyon, Switzerland"
+    },
+    "images": [
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/ems-airflow-handy-plus-3.0-air-polisher-FT-225-600x600.webp",
+        "alt": "AIRFLOW® Handy 3.0 PLUS portable air polishing handpiece",
+        "isPrimary": true
+      },
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/2019/08/EMS-Handy-Standard-600x600.png",
+        "alt": "AIRFLOW® Handy 3.0 Standard portable air polishing handpiece",
+        "isPrimary": false
+      },
+      {
+        "url": "https://www.skydentalsupply.com/picts/products/tn850x700-ft-220_1.webp",
+        "alt": "AIRFLOW® Handy 3.0 Classic air polisher",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "18c6f596",
+        "question": "What is the EMS AIRFLOW® Handy 3.0?",
+        "answer": "The AIRFLOW® Handy 3.0 is a premium portable air polishing handpiece made by hand in Nyon, Switzerland. It connects to standard dental chair turbine connections and delivers the same EMS air-polishing performance — removing biofilm, stains, and early calculus supra- and subgingivally — without requiring a dedicated AIRFLOW® unit."
+      },
+      {
+        "faqId": "1b4b514a",
+        "question": "What handpiece configurations are available?",
+        "answer": "The AIRFLOW® Handy 3.0 is offered in two configurations:\n• Standard handpiece — for general supra- and subgingival prophylaxis workflows\n• PERIOFLOW® MAX-compatible version — for minimally invasive subgingival access in periodontal and peri-implant pockets\n\nBoth share the same EASY-FILL powder chamber and plug-and-play connection design."
+      },
+      {
+        "faqId": "202722f1",
+        "question": "Is the AIRFLOW® Handy 3.0 compatible with standard dental units?",
+        "answer": "Yes — it connects to all common turbine connections via a simple plug-and-play setup, integrating directly into existing dental chairs without modification or additional equipment."
+      },
+      {
+        "faqId": "411de838",
+        "question": "What ergonomic features does the AIRFLOW® Handy 3.0 offer?",
+        "answer": "The device is engineered for clinical comfort:\n• Lightweight body reduces hand fatigue across a full hygiene schedule\n• 360° swiveling improves access and visibility without awkward wrist positioning\n• Well-balanced weight distribution allows precise control during extended use\n• AIRFLOW® EASY-FILL system allows faster, cleaner, safer powder refill between patients"
       }
     ]
   },
@@ -1016,30 +1035,6 @@ const productsBase: Product[] = [
     "faqs": []
   },
   {
-    "id": "gbt-lounge",
-    "name": "GBT Lounge",
-    "slug": "gbt-lounge",
-    "category": "",
-    "subcategory": "",
-    "shortDescription": "",
-    "standoutFeatures": [],
-    "practitionerBenefits": [],
-    "isPublished": true,
-    "createdAt": new Date('2025-01-01'),
-    "updatedAt": new Date('2025-05-01'),
-    "relatedBlogIds": [],
-    "technicalSpecs": {},
-    "images": [
-      {
-        "url": "https://admin.ems-dental.com/files/01K0C9MGDB77KQJBRXWWQG30F4.png",
-        "alt": "GBT Lounge",
-        "isPrimary": false
-      }
-    ],
-    "documents": [],
-    "faqs": []
-  },
-  {
     "id": "airflow-prophylaxis-master",
     "name": "AIRFLOW®Prophylaxis Master",
     "slug": "airflow-prophylaxis-master",
@@ -1244,6 +1239,91 @@ const productsBase: Product[] = [
     ]
   },
   {
+    "id": "piezon-250",
+    "name": "PIEZON® 250",
+    "slug": "piezon-250",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Ultra-compact stand-alone ultrasonic scaler with Original Piezon® Method.",
+    "standoutFeatures": [
+      "Finger-tip power control35 LED-indicated power increments, including On/Off. Large ergonomic regulator for simple and precise power setting.",
+      "20 sec light assist timer6 LED lights continue to illuminate for 20 seconds after foot control release without instrument movement or irrigation. Daylight quality LEDs aid diagnosis.",
+      "Maximum user and patient comfortInstantaneous tip amplitude adjustment for smooth treatment. Exceptionally low operating noise level.",
+      "Stand-alone water supplyQuick-connect bottle (350 ml or 500 ml) — no permanent water line connection required.",
+      "Ultra-compact footprintOnly 150 × 215 mm — fits any benchtop or instrument trolley."
+    ],
+    "practitionerBenefits": [
+      "Precision",
+      "Efficiency",
+      "Comfort"
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {},
+    "images": [
+      {
+        "url": "https://www.skydentalsupply.com/picts/products/tn850x700-ft-224.png",
+        "alt": "PIEZON® 250",
+        "isPrimary": true
+      },
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/2019/08/EMS-Piezon-250-600x600.png",
+        "alt": "PIEZON® 250",
+        "isPrimary": false
+      },
+      {
+        "url": "https://www.mcdental.co.uk/wp-content/uploads/2019/08/EMS-Piezon-250-2.png",
+        "alt": "PIEZON® 250",
+        "isPrimary": false
+      },
+      {
+        "url": "https://www.skydentalsupply.com/picts/products/91_20230802185859FA-433_EN_ed_2014-11_Piezon250_HR-2newest.png",
+        "alt": "PIEZON® 250",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "p250-01",
+        "question": "What is the PIEZON® 250?",
+        "answer": "The PIEZON® 250 is EMS's ultra-compact, stand-alone ultrasonic scaler. It uses the Original Piezon® Method — absolutely linear tip oscillation with permanent feedback control and real-time power adjustment — for safe, efficient scaling across a wide range of clinical applications, from routine supragingival scaling to periodontal, endo, and restorative procedures."
+      },
+      {
+        "faqId": "p250-02",
+        "question": "Does the PIEZON® 250 require a permanent water line connection?",
+        "answer": "No. The PIEZON® 250 is fully stand-alone and uses a quick-connect bottle (350 ml or 500 ml) for its water supply. This makes it easy to place in any operatory or on a mobile trolley without requiring a fixed water plumbing connection."
+      },
+      {
+        "faqId": "p250-03",
+        "question": "How does the finger-tip power control work?",
+        "answer": "The large ergonomic power regulator on top of the unit gives simple, precise control with 35 LED-indicated power increments, including On/Off. The current level is clearly displayed by the LED power indicator so clinicians can set and adjust power without looking away from the patient."
+      },
+      {
+        "faqId": "p250-04",
+        "question": "What is the 20-second light assist timer?",
+        "answer": "After releasing the foot control, the 6 LED lights on the Original Piezon® LED handpiece continue to illuminate for 20 seconds without instrument movement or irrigation. This helps clinicians inspect the treated area under strong, daylight-quality LEDs to support diagnosis and confirm treatment quality."
+      },
+      {
+        "faqId": "p250-05",
+        "question": "What instruments and accessories are included with the PIEZON® 250?",
+        "answer": "The PIEZON® 250 ships complete with the Original Piezon® LED handpiece, a 2-step 360° foot control, and three EMS Swiss Instruments (A, P, PS) each in CombiTorque®. The unit also includes a quick-connect bottle and a peristaltic pump system with an easy-access quick-clip cover."
+      },
+      {
+        "faqId": "p250-06",
+        "question": "What clinical procedures can the PIEZON® 250 be used for?",
+        "answer": "The PIEZON® 250 is multifunctional. It supports supragingival and subgingival scaling, periodontal treatment, and safe endo and restorative applications — making it a versatile ultrasonic unit suitable for most routine clinical scenarios."
+      },
+      {
+        "faqId": "p250-07",
+        "question": "How does the Original Piezon® Method differ from other ultrasonic scalers?",
+        "answer": "Unlike magnetostrictive or standard piezoelectric scalers, the Original Piezon® Method produces absolutely linear tip oscillation — the tip moves back and forth in a straight line with no lateral or elliptical deflection. Combined with permanent feedback control and real-time power adjustment, this delivers gentler, more predictable treatment and the premium mirror finish of EMS Swiss Instruments."
+      }
+    ]
+  },
+  {
     "id": "gbt-machine",
     "name": "GBT Machine",
     "slug": "gbt-machine",
@@ -1411,6 +1491,373 @@ const productsBase: Product[] = [
     ],
     "documents": [],
     "faqs": []
+  },
+  {
+    "id": "piezon-instrument-a",
+    "name": "PIEZON® Instrument A",
+    "slug": "piezon-instrument-a",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Swiss-made supragingival ultrasonic instrument for the efficient removal of heavy, solid calculus deposits in all quadrants.",
+    "standoutFeatures": [
+      "Premium surgical steel with an exclusive EMS alloy.",
+      "Complex manufacturing process of up to 31 production steps.",
+      "Reproducible oscillatory behaviour through high-precision fabrication.",
+      "Supplied with the CombiTorque® key for sterile tip mounting."
+    ],
+    "practitionerBenefits": [
+      "Effective on solid supragingival deposits across all quadrants.",
+      "Improved tactile feedback for controlled scaling.",
+      "Sterile, correctly torqued mounting every time via CombiTorque®."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-001A",
+      "Application": "Supragingival only",
+      "Indication": "Heavy and solid calculus removal",
+      "Quadrants": "All quadrants",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/DS-001A-1-600x600.png",
+        "alt": "PIEZON® Instrument A",
+        "isPrimary": true
+      },
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/DS-001A3-600x600.png",
+        "alt": "PIEZON® Instrument A alternate view",
+        "isPrimary": false
+      },
+      {
+        "url": "https://nationaldentalequipment.com.au/cdn/shop/files/EMSDS-001A.jpg?v=1744323616",
+        "alt": "PIEZON® Instrument A packaging",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "pia-01",
+        "question": "What is the PIEZON® Instrument A used for?",
+        "answer": "It is designed for the removal of heavy, solid supragingival calculus deposits in all quadrants."
+      },
+      {
+        "faqId": "pia-02",
+        "question": "Is the Instrument A suitable for subgingival use?",
+        "answer": "No. The PIEZON® Instrument A is intended for supragingival use only."
+      }
+    ]
+  },
+  {
+    "id": "piezon-instrument-p",
+    "name": "PIEZON® Instrument P",
+    "slug": "piezon-instrument-p",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Swiss-made ultrasonic instrument for scaling away stubborn supragingival calculus and subgingival concretions up to 4 mm deep, in all quadrants.",
+    "standoutFeatures": [
+      "Premium surgical steel with an exclusive EMS alloy.",
+      "Complex manufacturing process of up to 31 production steps.",
+      "Reproducible oscillatory behaviour through high-precision fabrication.",
+      "Supplied with the CombiTorque® key for sterile tip mounting."
+    ],
+    "practitionerBenefits": [
+      "Removes stubborn supra- and subgingival deposits up to 4 mm.",
+      "Versatile use across all quadrants.",
+      "Reliable, consistent vibration for predictable results."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-011A",
+      "Application": "Supragingival and subgingival",
+      "Max depth": "4 mm",
+      "Indication": "Heavy and stubborn calculus and concretion removal",
+      "Quadrants": "All quadrants",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/DS-011A-600x600.png",
+        "alt": "PIEZON® Instrument P",
+        "isPrimary": true
+      },
+      {
+        "url": "https://mcdental.co.uk/wp-content/uploads/DS-011A3-600x600.png",
+        "alt": "PIEZON® Instrument P alternate view",
+        "isPrimary": false
+      },
+      {
+        "url": "https://nationaldentalequipment.com.au/cdn/shop/files/EMSDS-011A.jpg?v=1744323781",
+        "alt": "PIEZON® Instrument P packaging",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "pip-01",
+        "question": "How deep can the PIEZON® Instrument P reach?",
+        "answer": "It scales stubborn supragingival calculus and subgingival concretions up to 4 mm deep."
+      },
+      {
+        "faqId": "pip-02",
+        "question": "What does the PIEZON® Instrument P treat?",
+        "answer": "It is designed for removing heavy, stubborn supragingival calculus and subgingival concretions in all quadrants, reaching up to 4 mm subgingivally."
+      }
+    ]
+  },
+  {
+    "id": "piezon-ps-instrument",
+    "name": "PIEZON® PS Instrument",
+    "slug": "piezon-ps-instrument",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Swiss-made Perio Slim ultrasonic instrument that removes remaining calculus supra- and subgingivally up to 10 mm. Slim as a probe and suitable for 95% of all cases.",
+    "standoutFeatures": [
+      "Covers 95% of all cases with a single instrument.",
+      "Reaches supra- and subgingivally up to 10 mm.",
+      "Slim, probe-like profile — gum-friendly and minimally invasive.",
+      "Linear motion that protects tooth surfaces and soft tissues.",
+      "Over 150,000 hours of testing and 17 clinical publications."
+    ],
+    "practitionerBenefits": [
+      "One instrument for the majority of cases simplifies the workflow.",
+      "Linear movement means no damage to tooth surfaces or soft tissues.",
+      "Secure haptics and tactile feel while working subgingivally.",
+      "Pairs with the original PIEZON® handpiece and NO PAIN® module."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-016A",
+      "Application": "Supragingival and subgingival",
+      "Max depth": "10 mm",
+      "Coverage": "Suitable for 95% of all cases",
+      "Motion": "Linear (tissue-preserving)",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/DS-016A_PS-Instrument.png",
+        "alt": "PIEZON® PS Instrument",
+        "isPrimary": true
+      },
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2024/03/DS-016A-2.png",
+        "alt": "PIEZON® PS Instrument detail",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "ps-01",
+        "question": "Why is the PS Instrument described as a one-for-all instrument?",
+        "answer": "Its slim, probe-like design and 10 mm reach make it suitable for roughly 95% of all cases, simplifying the clinical workflow."
+      },
+      {
+        "faqId": "ps-02",
+        "question": "Does it damage tooth surfaces?",
+        "answer": "No. Its linear motion is designed to avoid damage to tooth surfaces and soft tissues."
+      },
+      {
+        "faqId": "ps-03",
+        "question": "What handpieces is the PS Instrument compatible with?",
+        "answer": "It is compatible with all original PIEZON® handpieces and EMS devices equipped with the NO PAIN® module."
+      }
+    ]
+  },
+  {
+    "id": "piezon-psl-instrument",
+    "name": "PIEZON® PSL Instrument",
+    "slug": "piezon-psl-instrument",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Swiss-made curved Perio Slim Left ultrasonic instrument designed to remove calculus interdentally in mesial and distal areas, supra- and subgingivally up to 8 mm.",
+    "standoutFeatures": [
+      "Left-angled (Perio Slim Left) for hard-to-reach interproximal access.",
+      "Targets mesial and distal interproximal surfaces.",
+      "Reaches supra- and subgingivally up to 8 mm.",
+      "Minimally invasive linear movement."
+    ],
+    "practitionerBenefits": [
+      "Accesses difficult distal and mesial surfaces with superior efficacy.",
+      "Complements the PS Instrument for the remaining 5% of cases.",
+      "Superior efficacy in heavy calculus removal, saving time in initial therapy."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-083A",
+      "Application": "Supragingival and subgingival",
+      "Max depth": "8 mm",
+      "Angulation": "Left",
+      "Indication": "Interdental (mesial and distal) calculus removal",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/DS-083_PSL-Instrument.png",
+        "alt": "PIEZON® PSL Instrument",
+        "isPrimary": true
+      },
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/FS-461_PSL-PSR.png",
+        "alt": "PIEZON® PSL and PSR Instruments pair",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "psl-01",
+        "question": "How does the PSL differ from the PS Instrument?",
+        "answer": "The PSL is left-angled and curved specifically for interproximal mesial and distal access, complementing the straight PS Instrument."
+      },
+      {
+        "faqId": "psl-02",
+        "question": "Is the PSL used with the PSR Instrument?",
+        "answer": "Yes. The PSL (left) and PSR (right) are designed as a curved pair to access mesial and distal interproximal surfaces from both angulations, covering the remaining 5% of cases the PS Instrument does not reach."
+      }
+    ]
+  },
+  {
+    "id": "piezon-psr-instrument",
+    "name": "PIEZON® PSR Instrument",
+    "slug": "piezon-psr-instrument",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "Swiss-made curved Perio Slim Right ultrasonic instrument designed to remove calculus interdentally in mesial and distal areas, supra- and subgingivally up to 8 mm.",
+    "standoutFeatures": [
+      "Right-angled (Perio Slim Right) for hard-to-reach interproximal access.",
+      "Targets mesial and distal interproximal surfaces.",
+      "Reaches supra- and subgingivally up to 8 mm.",
+      "Minimally invasive linear movement."
+    ],
+    "practitionerBenefits": [
+      "Accesses difficult distal and mesial surfaces with superior efficacy.",
+      "Pairs with the PSL to cover the remaining 5% of cases.",
+      "Superior efficacy in heavy calculus removal, saving time in initial therapy."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-084A",
+      "Application": "Supragingival and subgingival",
+      "Max depth": "8 mm",
+      "Angulation": "Right",
+      "Indication": "Interdental (mesial and distal) calculus removal",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2024/05/DS-084A_2.png",
+        "alt": "PIEZON® PSR Instrument",
+        "isPrimary": true
+      },
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/FS-461_PSL-PSR.png",
+        "alt": "PIEZON® PSL and PSR Instruments pair",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "psr-01",
+        "question": "Is the PSR used together with the PSL?",
+        "answer": "Yes. The PSR (right) and PSL (left) are designed as a curved pair to access mesial and distal interproximal surfaces from both angulations."
+      },
+      {
+        "faqId": "psr-02",
+        "question": "What is the PSR Instrument used for?",
+        "answer": "It removes calculus from interdental mesial and distal areas supra- and subgingivally up to 8 mm, with its right angulation providing superior access to surfaces the straight PS Instrument cannot reach."
+      }
+    ]
+  },
+  {
+    "id": "piezon-pi-max-instrument",
+    "name": "PIEZON® PI MAX Instrument",
+    "slug": "piezon-pi-max-instrument",
+    "category": "",
+    "subcategory": "",
+    "shortDescription": "The latest EMS innovation for gentle, effective calculus removal around implants, restorations and orthodontic appliances — supra- and subgingivally up to 3 mm. Its high-tech PEEK tip offers 50% more flexibility and accessibility than the previous generation.",
+    "standoutFeatures": [
+      "Thinnest instrument for peri-implant treatments, as thin as a perio probe.",
+      "High-tech PEEK tip charged with 30% carbon — does not damage implant surfaces.",
+      "50% more flexibility and accessibility than the previous generation.",
+      "Linear movement and optimised power for efficiency and comfort.",
+      "Support reprocessable up to 1,000 times."
+    ],
+    "practitionerBenefits": [
+      "Safely debrides implants, veneers, crowns, restorations and orthodontic appliances.",
+      "Maximum accessibility around implant abutments reduces the risk of pain.",
+      "Reduces the risk of peri-implant disease by protecting sensitive surfaces.",
+      "Compatible with all original PIEZON® handpieces and EMS NO PAIN® devices."
+    ],
+    "isPublished": true,
+    "createdAt": new Date('2025-01-01'),
+    "updatedAt": new Date('2026-06-30'),
+    "relatedBlogIds": [],
+    "technicalSpecs": {
+      "Reference": "DS-010A/A",
+      "Application": "Supragingival and subgingival",
+      "Max depth": "3 mm",
+      "Indication": "Implants, restorations and orthodontic appliances",
+      "Tip material": "Medical-grade PEEK with 30% carbon",
+      "Flexibility": "50% more than previous generation",
+      "Reprocessing": "Support reprocessable up to 1,000 times",
+      "Compatibility": "All original PIEZON® handpieces and EMS NO PAIN® devices",
+      "Includes": "CombiTorque® key"
+    },
+    "images": [
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2023/12/DS-010A-PI-MAX.jpg",
+        "alt": "PIEZON® PI MAX Instrument",
+        "isPrimary": true
+      },
+      {
+        "url": "https://gbt-shop.us/wp-content/uploads/2024/01/DS-010A-2.png",
+        "alt": "PIEZON® PI MAX Instrument detail",
+        "isPrimary": false
+      },
+      {
+        "url": "https://professional-airflowdentalspa.s3.ap-southeast-2.amazonaws.com/media-uploads/PI-Max-Instrument.png",
+        "alt": "PIEZON® PI MAX Instrument overview",
+        "isPrimary": false
+      }
+    ],
+    "documents": [],
+    "faqs": [
+      {
+        "faqId": "pimax-01",
+        "question": "Will the PI MAX damage implant surfaces?",
+        "answer": "No. The PEEK tip charged with 30% carbon is engineered to avoid damaging implant and restoration surfaces, reducing the risk of peri-implant disease."
+      },
+      {
+        "faqId": "pimax-02",
+        "question": "What can the PI MAX be used on?",
+        "answer": "It is suitable for patients with implants, crowns, restorations, veneers or orthodontic appliances, reaching up to 3 mm supra- and subgingivally."
+      },
+      {
+        "faqId": "pimax-03",
+        "question": "How durable is the PI MAX Instrument?",
+        "answer": "The PEEK tip requires replacement after approximately 20 treatments, while the stainless steel support can be reprocessed up to 1,000 times."
+      }
+    ]
   }
 ];
 
@@ -1424,6 +1871,106 @@ const emsTechnicalDefaults = {
 }
 
 const productEnrichment: Record<string, ProductEnrichment> = {
+  'gbt-visigate': {
+    category: 'Accessories',
+    subcategory: 'GBT Accessories',
+    shortDescription: 'A flexible, latex-free cheek retractor that improves visibility, access, and aerosol control during Guided Biofilm Therapy.',
+    standoutFeatures: [
+      'Latex-free flexible silicone adapts to each patient\'s mouth shape for a secure, comfortable fit.',
+      'Holds lips and cheeks away from teeth without manual mirror retraction, freeing both hands.',
+      'Indicator tab guides correct placement for fast, confident insertion.',
+      'Improves aerosol control and treatment field visibility during AIRFLOW® and PIEZON® steps.',
+      'Reduces patient discomfort and strain during longer GBT appointments.',
+    ],
+    practitionerBenefits: [
+      'Eliminates the need to use a mirror to retract cheeks during air polishing.',
+      'Frees both hands, enabling more precise AIRFLOW® and PIEZON® instrument control.',
+      'Speeds up soft tissue retraction at the start of every GBT appointment.',
+      'Safe for all patients, including those with latex allergies or sensitivities.',
+    ],
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      Category: 'Cheek retractor / lip retractor',
+      Material: 'Flexible, latex-free',
+      'Protocol step': 'GBT step 1: Assess',
+      Application: 'Cheek and lip retraction for improved clinical visibility',
+    },
+    imageAltBase: 'GBT Visigate flexible latex-free cheek retractor for Guided Biofilm Therapy',
+  },
+  'gbt-airfoam': {
+    category: 'Accessories',
+    subcategory: 'GBT Accessories',
+    shortDescription: 'A multifunction fluoride foam applied after GBT step 7 to leave teeth smooth, fresh, and protected — while adding fluoride, xylitol, and antiviral CPC.',
+    standoutFeatures: [
+      'Berry and mint flavour leaves a fresh sensation and replaces rubber cups and polishing paste.',
+      'Contains 1450 ppm fluoride with xylitol and erythritol for caries protection and enamel strengthening.',
+      'CPC (Cetylpyridinium Chloride) has demonstrated efficacy against the SARS-CoV-2 virus.',
+      'SLS-free formula reduces the risk of aphthae in sensitive patients.',
+      'One 150 ml bottle delivers 70 to 80 patient applications.',
+    ],
+    practitionerBenefits: [
+      'Gives patients an instant positive sensation at the end of treatment, reinforcing satisfaction.',
+      'Eliminates the need for rubber-cup polishing as part of the GBT step 7 finishing workflow.',
+      'Simplifies post-treatment hygiene with a single foam that combines fluoride, prevention, and comfort.',
+      'Supports infection control messaging with demonstrated antiviral activity.',
+    ],
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      Category: 'Post-GBT fluoride finishing foam',
+      'Protocol step': 'GBT step 7: Airfoam',
+      Fluoride: '1450 ppm',
+      'Key ingredients': 'Erythritol, xylitol, CPC (Cetylpyridinium Chloride)',
+      'Free from': 'SLS (Sodium Lauryl Sulfate)',
+      Packaging: '150 ml bottle',
+      'Applications per bottle': '70 to 80',
+      Flavors: 'Berry and mint',
+    },
+    imageAltBase: 'GBT Airfoam fluoride foam for post-treatment step 7 finishing',
+  },
+  'night-cleaner': {
+    category: 'Accessories',
+    subcategory: 'Maintenance',
+    shortDescription: 'A daily waterline decontamination solution that eliminates biofilm and prevents its reformation inside all EMS AIRFLOW® units, extending device life.',
+    standoutFeatures: [
+      'Designed specifically for EMS AIRFLOW® waterline decontamination.',
+      'Removes biofilm, mineral deposits, and microbial contamination from internal water circuits.',
+      'Prevents biofilm reformation when used as part of the daily Night Cleaner routine.',
+      'Compatible with all EMS AIRFLOW® devices equipped with the Night Cleaner workflow.',
+      'Extends device service life when applied consistently at end of each clinical day.',
+    ],
+    practitionerBenefits: [
+      'Keeps AIRFLOW® waterlines clinically clean and infection-control compliant.',
+      'Reduces the risk of waterline contamination reaching patients during treatment.',
+      'Protects the device investment by preventing internal scale and biofilm buildup.',
+      'Integrates seamlessly into the built-in Night Cleaner workflow of compatible EMS units.',
+    ],
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      Category: 'Waterline decontamination solution',
+      Application: 'Internal waterlines of all EMS AIRFLOW® units',
+      'Key actives': 'Ethylenediaminetetraacetate (EDTA), p-hydroxybenzoic acid ester, polyhexamethylene biguanide (PHMB)',
+      Routine: 'Daily — use at end of each clinical day',
+      'Contains phenylalanine source': 'Yes — check for phenylketonuria relevance',
+    },
+    faqs: [
+      {
+        faqId: '3b7937c3',
+        question: 'What does the Night Cleaner remove?',
+        answer: 'The Night Cleaner removes biofilm, mineral deposits, and microbial contamination that accumulate inside the water circuits of EMS AIRFLOW® units. Used daily at the end of each clinical session, it also prevents biofilm from reforming overnight in the waterlines.',
+      },
+      {
+        faqId: 'd42ddce6',
+        question: 'What is the composition of the Night Cleaner?',
+        answer: 'The Night Cleaner contains Ethylenediaminetetraacetate (EDTA), p-hydroxybenzoic acid ester (parabens as preservatives), and polyhexamethylene biguanide (PHMB) as its active decontamination agents. It also contains a source of phenylalanine — relevant for patients with phenylketonuria (PKU).',
+      },
+      {
+        faqId: 'b1729a15',
+        question: 'What is the intended use of the Night Cleaner?',
+        answer: 'The Night Cleaner is used at the end of each clinical day as part of the built-in Night Cleaner routine in compatible EMS AIRFLOW® units. It decontaminates internal water lines, prevents biofilm formation, and extends the service life of the device.',
+      },
+    ],
+    imageAltBase: 'Night Cleaner waterline decontamination solution for EMS AIRFLOW units',
+  },
   'airflow-station': {
     category: 'Prophylaxis Systems',
     subcategory: 'Mobile Stations',
@@ -1960,6 +2507,76 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     },
     imageAltBase: 'AIRFLOW Prophylaxis Master Swiss GBT system with AIRFLOW PERIOFLOW and PIEZON handpieces',
   },
+  'piezon-250': {
+    category: 'Scalers & Polishers',
+    subcategory: 'Ultrasonic Scalers',
+    shortDescription: 'An ultra-compact, stand-alone ultrasonic scaler that brings the Original Piezon® Method to any operatory without a permanent water line connection.',
+    standoutFeatures: [
+      'Original Piezon® technology delivers absolutely linear tip oscillation and real-time power adjustment for predictable, gentle scaling.',
+      'Finger-tip power control with 35 LED-indicated increments — including On/Off — for simple, precise power setting during treatment.',
+      '20-second light assist timer keeps 6 LED lights illuminated after foot control release, supporting diagnosis and post-treatment inspection.',
+      'Stand-alone bottled water supply (350 ml or 500 ml quick-connect bottle) removes the need for a permanent water line connection.',
+      'Ultra-compact footprint of 150 × 215 mm fits easily on any benchtop or instrument trolley.',
+    ],
+    practitionerBenefits: [
+      'Scales and treats in a single unit without requiring a dedicated water connection.',
+      'Instantaneous tip amplitude adjustment supports smooth, low-noise treatment and reduces patient discomfort.',
+      'Ships complete with Original Piezon® LED handpiece, 2-step 360° foot control, and three EMS Swiss Instruments in CombiTorque®.',
+      'Multifunctional from scaling and perio to safe endo and restorative procedures.',
+    ],
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'SKU': 'FT-224',
+      Category: 'Stand-alone ultrasonic scaler',
+      Method: 'Original Piezon® Method',
+      'Power increments': '35 LED-indicated levels, including On/Off',
+      'Light assist timer': '20 seconds post foot-control release',
+      'Water supply': 'Stand-alone bottled — 350 ml or 500 ml quick-connect bottle',
+      Footprint: '150 mm × 215 mm',
+      Handpiece: 'Original Piezon® LED handpiece',
+      'Foot control': '2-step, 360°',
+      'Included instruments': 'EMS Swiss Instruments A, P, PS in CombiTorque®',
+      'Award': 'Red Dot Design Award',
+    },
+    faqs: [
+      {
+        faqId: 'p250-01',
+        question: 'What is the PIEZON® 250?',
+        answer: 'The PIEZON® 250 is EMS\'s ultra-compact, stand-alone ultrasonic scaler. It uses the Original Piezon® Method — absolutely linear tip oscillation with permanent feedback control and real-time power adjustment — for safe, efficient scaling across a wide range of clinical applications, from routine supragingival scaling to periodontal, endo, and restorative procedures.',
+      },
+      {
+        faqId: 'p250-02',
+        question: 'Does the PIEZON® 250 require a permanent water line connection?',
+        answer: 'No. The PIEZON® 250 is fully stand-alone and uses a quick-connect bottle (350 ml or 500 ml) for its water supply. This makes it easy to place in any operatory or on a mobile trolley without requiring a fixed water plumbing connection.',
+      },
+      {
+        faqId: 'p250-03',
+        question: 'How does the finger-tip power control work?',
+        answer: 'The large ergonomic power regulator on top of the unit gives simple, precise control with 35 LED-indicated power increments, including On/Off. The current level is clearly displayed by the LED power indicator so clinicians can set and adjust power without looking away from the patient.',
+      },
+      {
+        faqId: 'p250-04',
+        question: 'What is the 20-second light assist timer?',
+        answer: 'After releasing the foot control, the 6 LED lights on the Original Piezon® LED handpiece continue to illuminate for 20 seconds without instrument movement or irrigation. This helps clinicians inspect the treated area under strong, daylight-quality LEDs to support diagnosis and confirm treatment quality.',
+      },
+      {
+        faqId: 'p250-05',
+        question: 'What instruments and accessories are included with the PIEZON® 250?',
+        answer: 'The PIEZON® 250 ships complete with the Original Piezon® LED handpiece, a 2-step 360° foot control, and three EMS Swiss Instruments (A, P, PS) each in CombiTorque®. The unit also includes a quick-connect bottle and a peristaltic pump system with an easy-access quick-clip cover.',
+      },
+      {
+        faqId: 'p250-06',
+        question: 'What clinical procedures can the PIEZON® 250 be used for?',
+        answer: 'The PIEZON® 250 is multifunctional. It supports supragingival and subgingival scaling, periodontal treatment, and safe endo and restorative applications — making it a versatile ultrasonic unit suitable for most routine clinical scenarios.',
+      },
+      {
+        faqId: 'p250-07',
+        question: 'How does the Original Piezon® Method differ from other ultrasonic scalers?',
+        answer: 'Unlike magnetostrictive or standard piezoelectric scalers, the Original Piezon® Method produces absolutely linear tip oscillation — the tip moves back and forth in a straight line with no lateral or elliptical deflection. Combined with permanent feedback control and real-time power adjustment, this delivers gentler, more predictable treatment and the premium mirror finish of EMS Swiss Instruments.',
+      },
+    ],
+    imageAltBase: 'EMS PIEZON 250 stand-alone ultrasonic scaler with Original Piezon LED handpiece',
+  },
   'gbt-machine': {
     category: 'Prophylaxis Systems',
     subcategory: 'GBT Devices',
@@ -2011,6 +2628,93 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       },
     ],
     imageAltBase: 'GBT Machine connected Swiss Guided Biofilm Therapy prophylaxis system',
+  },
+  'piezon-instrument-a': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Scaling Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-001A',
+      'Application': 'Supragingival only',
+      'Indication': 'Heavy and solid calculus removal',
+      'Quadrants': 'All quadrants',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON Instrument A supragingival scaling tip',
+  },
+  'piezon-instrument-p': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Scaling Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-011A',
+      'Application': 'Supragingival and subgingival',
+      'Max depth': '4 mm',
+      'Indication': 'Heavy and stubborn calculus and concretion removal',
+      'Quadrants': 'All quadrants',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON Instrument P supra and subgingival scaling tip',
+  },
+  'piezon-ps-instrument': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Perio Slim Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-016A',
+      'Application': 'Supragingival and subgingival',
+      'Max depth': '10 mm',
+      'Coverage': 'Suitable for 95% of all cases',
+      'Motion': 'Linear (tissue-preserving)',
+      'Testing': 'Over 150,000 hours of testing and 17 clinical publications',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON PS Perio Slim ultrasonic scaling instrument',
+  },
+  'piezon-psl-instrument': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Perio Slim Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-083A',
+      'Application': 'Supragingival and subgingival',
+      'Max depth': '8 mm',
+      'Angulation': 'Left',
+      'Indication': 'Interdental (mesial and distal) calculus removal',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON PSL Perio Slim Left curved ultrasonic instrument',
+  },
+  'piezon-psr-instrument': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Perio Slim Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-084A',
+      'Application': 'Supragingival and subgingival',
+      'Max depth': '8 mm',
+      'Angulation': 'Right',
+      'Indication': 'Interdental (mesial and distal) calculus removal',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON PSR Perio Slim Right curved ultrasonic instrument',
+  },
+  'piezon-pi-max-instrument': {
+    category: 'Scalers & Polishers',
+    subcategory: 'PIEZON® Implant and Restoration Instruments',
+    technicalSpecs: {
+      ...emsTechnicalDefaults,
+      'Reference': 'DS-010A/A',
+      'Application': 'Supragingival and subgingival',
+      'Max depth': '3 mm',
+      'Indication': 'Implants, restorations and orthodontic appliances',
+      'Tip material': 'Medical-grade PEEK with 30% carbon',
+      'Flexibility': '50% more than previous generation',
+      'Reprocessing': 'Support reprocessable up to 1,000 times',
+      'Compatibility': 'All original PIEZON® handpieces and EMS NO PAIN® devices',
+      'Includes': 'CombiTorque® key',
+    },
+    imageAltBase: 'EMS PIEZON PI MAX PEEK tip instrument for implants and restorations',
   },
 }
 

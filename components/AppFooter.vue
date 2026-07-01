@@ -13,13 +13,27 @@
     <div class="shell py-14">
       <div class="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr_0.9fr]">
 
-        <!-- Brand blurb column -->
+        <!-- Licences & registrations column -->
         <div>
-          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Official EMS partner</p>
-          <h2 class="mt-4 max-w-sm font-heading text-4xl leading-[0.95]">Malaysia's dedicated EMS clinic product distributor for precision prophylaxis and operatory systems.</h2>
-          <p class="mt-4 max-w-md text-sm leading-7 text-white/68">
-            Wise Heritage helps clinics specify, procure, and maintain premium dental systems with direct access to product guidance, training, and service support.
-          </p>
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Licences &amp; Registrations</p>
+          <dl class="mt-5 space-y-4 text-sm">
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">Co. Registration No.</dt>
+              <dd class="mt-0.5 text-white/80">403909A</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">MOF Registration No.</dt>
+              <dd class="mt-0.5 text-white/80">357-00051429</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">MDA Establishment Licence</dt>
+              <dd class="mt-0.5 text-white/80">MDA-4285-WDP123</dd>
+            </div>
+            <div>
+              <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">GDPMD Certified — BSI</dt>
+              <dd class="mt-0.5 text-white/80">FS608578</dd>
+            </div>
+          </dl>
         </div>
 
         <!-- Navigation links column -->

@@ -11,6 +11,30 @@
       </div>
     </section>
 
+    <section v-if="pending && !loaded" class="shell mt-16">
+      <div class="surface-panel py-12 text-center text-sm text-dental-secondary">
+        Loading products from database...
+      </div>
+    </section>
+
+    <section v-else-if="error" class="shell mt-16">
+      <div class="surface-panel p-10 text-center">
+        <h2 class="font-heading text-4xl">Products could not be loaded.</h2>
+        <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">
+          Please refresh the page or try again later.
+        </p>
+      </div>
+    </section>
+
+    <section v-else-if="loaded && !groupedProducts.length" class="shell mt-16">
+      <div class="surface-panel p-10 text-center">
+        <h2 class="font-heading text-4xl">No published products yet.</h2>
+        <p class="mx-auto mt-4 max-w-md text-sm leading-7 text-dental-secondary">
+          Published products will appear here.
+        </p>
+      </div>
+    </section>
+
     <!-- Category sections -->
     <section
       v-for="group in groupedProducts"
@@ -77,7 +101,7 @@
               {{ product.shortDescription }}
             </p>
 
-            <div class="mt-auto flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-4 mt-5">
+            <div class="flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-4 mt-5">
               <span class="text-xs font-bold uppercase tracking-[0.18em] text-dental-secondary">
                 View details
               </span>
@@ -95,15 +119,16 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
-import { useSeoMeta } from '#imports'
-import { products } from '~/data/products'
+import { computed, onMounted } from 'vue'
+import { useHead, useSeoMeta } from '#imports'
+import { usePublicProducts } from '~/composables/usePublicProducts.js'
 
 const categoryOrder = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+const { products, pending, loaded, error, loadProducts } = usePublicProducts()
 
 const groupedProducts = computed(() => {
   const map = new Map()
-  for (const product of products) {
+  for (const product of products.value) {
     if (!product.isPublished) continue
     if (!map.has(product.category)) map.set(product.category, [])
     map.get(product.category).push(product)
@@ -121,8 +146,28 @@ const groupedProducts = computed(() => {
     .map(([category, prods]) => ({ category, products: prods }))
 })
 
+onMounted(() => {
+  loadProducts()
+})
+
+const BASE = 'https://wiseheritage.com.my'
+const PAGE = `${BASE}/products`
+const DESC = 'Browse Wise Heritage dental equipment by category — prophylaxis systems, handpieces, scalers, and accessories.'
+
 useSeoMeta({
   title: 'Products',
-  description: 'Browse Wise Heritage dental equipment by category — prophylaxis systems, handpieces, scalers, and accessories.',
+  description: DESC,
+  ogUrl: PAGE,
+  ogType: 'website',
+  ogTitle: 'Dental Equipment Catalog | Wise Heritage',
+  ogDescription: DESC,
+  ogImage: `${BASE}/og-image.png`,
+  twitterTitle: 'Dental Equipment Catalog | Wise Heritage',
+  twitterDescription: DESC,
+  twitterImage: `${BASE}/og-image.png`,
+})
+
+useHead({
+  link: [{ rel: 'canonical', href: PAGE }],
 })
 </script>

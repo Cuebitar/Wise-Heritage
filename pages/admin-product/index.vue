@@ -97,10 +97,33 @@
             <table class="min-w-full text-left text-sm">
               <thead class="bg-[rgba(19,54,74,0.05)] text-dental-secondary">
                 <tr>
-                  <th class="px-5 py-3.5 font-bold uppercase tracking-[0.16em]">Product</th>
-                  <th class="hidden px-5 py-3.5 font-bold uppercase tracking-[0.16em] sm:table-cell">Category</th>
-                  <th class="hidden px-5 py-3.5 font-bold uppercase tracking-[0.16em] md:table-cell">Subcategory</th>
-                  <th class="hidden px-5 py-3.5 font-bold uppercase tracking-[0.16em] lg:table-cell">Status</th>
+                  <SortableTableHeader
+                    label="Product"
+                    :is-active="sortColumn === 'name'"
+                    :direction="sortDirection"
+                    @sort="handleSort('name')"
+                  />
+                  <SortableTableHeader
+                    label="Category"
+                    hide-small
+                    :is-active="sortColumn === 'category'"
+                    :direction="sortDirection"
+                    @sort="handleSort('category')"
+                  />
+                  <SortableTableHeader
+                    label="Subcategory"
+                    hide-medium
+                    :is-active="sortColumn === 'subcategory'"
+                    :direction="sortDirection"
+                    @sort="handleSort('subcategory')"
+                  />
+                  <SortableTableHeader
+                    label="Status"
+                    hide-large
+                    :is-active="sortColumn === 'status'"
+                    :direction="sortDirection"
+                    @sort="handleSort('status')"
+                  />
                   <th class="px-5 py-3.5 font-bold uppercase tracking-[0.16em]">Actions</th>
                 </tr>
               </thead>
@@ -166,41 +189,7 @@
 
     <!-- Enquiries tab -->
     <template v-if="tab === 'enquiries'">
-      <section class="shell mt-10">
-        <div v-if="loadingEnquiries" class="surface-panel py-12 text-center text-sm text-dental-secondary">
-          Loading enquiries...
-        </div>
-
-        <div v-else-if="enquiries.length" class="space-y-5">
-          <div v-for="enquiry in enquiries" :key="enquiry.id" class="surface-panel p-6">
-            <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ enquiry.subject }}</p>
-                <h3 class="mt-2 font-heading text-2xl">{{ enquiry.name }}</h3>
-                <p class="mt-1 text-sm text-dental-secondary">
-                  <a :href="`mailto:${enquiry.email}`" class="hover:text-dental-blue-dark">{{ enquiry.email }}</a>
-                  <span v-if="enquiry.phone"> · {{ enquiry.phone }}</span>
-                  <span v-if="enquiry.clinic"> · {{ enquiry.clinic }}</span>
-                </p>
-              </div>
-              <p class="shrink-0 text-sm text-dental-secondary">{{ formatDate(enquiry.submittedAt) }}</p>
-            </div>
-            <p class="mt-4 text-sm leading-7 text-dental-secondary">{{ enquiry.message }}</p>
-            <div class="mt-5">
-              <a
-                :href="`mailto:${enquiry.email}?subject=Re: ${encodeURIComponent(enquiry.subject)}`"
-                class="btn-secondary !px-4 !py-2"
-              >
-                Reply by email
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div v-else class="surface-panel py-12 text-center text-sm text-dental-secondary">
-          No enquiries received yet.
-        </div>
-      </section>
+      <EnquiriesTab :enquiries="enquiries" :loading="loadingEnquiries" />
     </template>
 
     <!-- Floating add button (products tab only) -->
@@ -218,12 +207,24 @@
         <span class="hidden text-sm font-bold uppercase tracking-[0.18em] sm:block">Add product</span>
       </NuxtLink>
     </Transition>
+
+    <!-- Delete confirmation dialog -->
+    <Dialog
+      :is-open="dialog.isOpen"
+      :title="dialog.title"
+      :description="dialog.description"
+      action-label="Delete"
+      :variant="dialog.variant"
+      :is-loading="dialog.isLoading"
+      @confirm="confirmDelete"
+      @cancel="closeDialog"
+    />
   </div>
 </template>
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { addDoc, collection, deleteDoc, doc, getDocs, orderBy, query } from 'firebase/firestore'
+import { collection, deleteDoc, doc, getDocs, orderBy, query, setDoc } from 'firebase/firestore'
 import { useSeoMeta } from '#imports'
 import { products as staticProducts } from '~/data/products'
 
@@ -240,46 +241,151 @@ const loadingEnquiries = ref(false)
 const productsLoaded = ref(false)
 const seeding = ref(false)
 
+// Dialog state
+const dialog = ref({
+  isOpen: false,
+  title: '',
+  description: '',
+  variant: 'info',
+  isLoading: false,
+  actionType: null,
+  pendingData: null,
+})
+
+// Sort state
+const sortColumn = ref(null)
+const sortDirection = ref('asc')
+
 const filteredProducts = computed(() => {
-  if (!searchQuery.value.trim()) return productList.value
-  const q = searchQuery.value.toLowerCase()
-  return productList.value.filter((p) =>
-    [p.name, p.technicalSpecs?.Brand ?? p.brand, p.category].some((v) => v?.toLowerCase().includes(q)),
-  )
+  // Filter by search query
+  let result = productList.value
+  if (searchQuery.value.trim()) {
+    const q = searchQuery.value.trim().toLowerCase()
+    result = result.filter((p) =>
+      [p.name, p.technicalSpecs?.Brand ?? p.brand, p.category].some((v) => String(v ?? '').toLowerCase().includes(q)),
+    )
+  }
+
+  // Sort by selected column
+  if (sortColumn.value) {
+    result = [...result].sort((a, b) => {
+      let aVal, bVal
+
+      switch (sortColumn.value) {
+        case 'name':
+          aVal = a.name?.toLowerCase() || ''
+          bVal = b.name?.toLowerCase() || ''
+          break
+        case 'category':
+          aVal = a.category?.toLowerCase() || ''
+          bVal = b.category?.toLowerCase() || ''
+          break
+        case 'subcategory':
+          aVal = a.subcategory?.toLowerCase() || ''
+          bVal = b.subcategory?.toLowerCase() || ''
+          break
+        case 'status':
+          aVal = a.isPublished ? 1 : 0
+          bVal = b.isPublished ? 1 : 0
+          break
+        default:
+          return 0
+      }
+
+      if (aVal < bVal) return sortDirection.value === 'asc' ? -1 : 1
+      if (aVal > bVal) return sortDirection.value === 'asc' ? 1 : -1
+      return 0
+    })
+  }
+
+  return result
 })
 
 const loadProducts = async () => {
   loadingProducts.value = true
-  const snapshot = await getDocs(query(collection($db, 'products'), orderBy('name')))
-  productList.value = snapshot.docs.map((d) => ({ firestoreId: d.id, ...d.data() }))
-  productsLoaded.value = true
-  loadingProducts.value = false
+  try {
+    const snapshot = await getDocs(query(collection($db, 'products'), orderBy('name')))
+    productList.value = snapshot.docs.map((d) => ({ firestoreId: d.id, ...d.data() }))
+    productsLoaded.value = true
+  } finally {
+    loadingProducts.value = false
+  }
 }
 
-const deleteProduct = async (firestoreId, name) => {
-  if (!confirm(`Delete "${name}"? This cannot be undone.`)) return
-  await deleteDoc(doc($db, 'products', firestoreId))
-  productList.value = productList.value.filter((p) => p.firestoreId !== firestoreId)
+const deleteProduct = (firestoreId, name) => {
+  dialog.value = {
+    isOpen: true,
+    title: 'Delete product?',
+    description: `"${name}" will be permanently deleted. This action cannot be undone.`,
+    variant: 'danger',
+    isLoading: false,
+    actionType: 'delete',
+    pendingData: { firestoreId, name },
+  }
+}
+
+const confirmDelete = async () => {
+  const { firestoreId } = dialog.value.pendingData
+  dialog.value.isLoading = true
+  try {
+    await deleteDoc(doc($db, 'products', firestoreId))
+    productList.value = productList.value.filter((p) => p.firestoreId !== firestoreId)
+    closeDialog()
+  } finally {
+    dialog.value.isLoading = false
+  }
+}
+
+const closeDialog = () => {
+  dialog.value = {
+    isOpen: false,
+    title: '',
+    description: '',
+    variant: 'info',
+    isLoading: false,
+    actionType: null,
+    pendingData: null,
+  }
+}
+
+const handleSort = (column) => {
+  if (sortColumn.value === column) {
+    // Toggle direction if same column clicked
+    sortDirection.value = sortDirection.value === 'asc' ? 'desc' : 'asc'
+  } else {
+    // New column, default to ascending
+    sortColumn.value = column
+    sortDirection.value = 'asc'
+  }
 }
 
 const seedProducts = async () => {
   seeding.value = true
-  for (const product of staticProducts) {
-    const docRef = await addDoc(collection($db, 'products'), {
-      ...product,
-      createdAt: new Date().toISOString(),
-    })
-    productList.value.push({ firestoreId: docRef.id, ...product })
+  try {
+    for (const product of staticProducts) {
+      const id = product.slug || product.id
+      await setDoc(doc($db, 'products', id), {
+        ...product,
+        createdAt: new Date().toISOString(),
+      }, { merge: false })
+      if (!productList.value.find(p => p.firestoreId === id)) {
+        productList.value.push({ firestoreId: id, ...product })
+      }
+    }
+  } finally {
+    seeding.value = false
   }
-  seeding.value = false
 }
 
 const loadEnquiries = async () => {
   if (enquiries.value.length) return
   loadingEnquiries.value = true
-  const snapshot = await getDocs(query(collection($db, 'enquiries'), orderBy('submittedAt', 'desc')))
-  enquiries.value = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
-  loadingEnquiries.value = false
+  try {
+    const snapshot = await getDocs(query(collection($db, 'enquiries'), orderBy('submittedAt', 'desc')))
+    enquiries.value = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+  } finally {
+    loadingEnquiries.value = false
+  }
 }
 
 const switchToEnquiries = () => {
@@ -287,10 +393,6 @@ const switchToEnquiries = () => {
   loadEnquiries()
 }
 
-const formatDate = (iso) => {
-  if (!iso) return ''
-  return new Date(iso).toLocaleString('en-MY', { dateStyle: 'medium', timeStyle: 'short' })
-}
 
 onMounted(loadProducts)
 

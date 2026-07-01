@@ -1,9 +1,52 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { blogPosts } from './data/blog'
 
 export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: process.env.NODE_ENV !== 'production' },
-  modules: ['@nuxtjs/tailwindcss'],
+
+  modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/tailwindcss'],
+
+  // Used by @nuxtjs/sitemap for absolute URLs in sitemap + canonical refs
+  site: {
+    url: 'https://wiseheritage.com.my',
+    name: 'Wise Heritage',
+  },
+
+  sitemap: {
+    // Products are fetched live from Firestore via this endpoint
+    sources: ['/api/sitemap-urls'],
+    // Blog posts derived from data/blog.ts — same source as the public blog pages
+    urls: blogPosts
+      .filter(p => p.isPublished)
+      .map(p => ({
+        loc: `/blog/${p.slug}`,
+        lastmod: p.updatedAt.toISOString().slice(0, 10),
+      })),
+    // Exclude all admin and auth pages from auto-discovery
+    exclude: [
+      '/login',
+      '/admin-password',
+      '/admin-profile',
+      '/admin-product/**',
+      '/admin/**',
+    ],
+  },
+
+  robots: {
+    groups: [
+      {
+        userAgent: ['*'],
+        disallow: [
+          '/login',
+          '/admin-password',
+          '/admin-profile',
+          '/admin-product/',
+          '/admin/',
+        ],
+      },
+    ],
+  },
   css: ['~/assets/main.css'],
 
   runtimeConfig: {
@@ -30,10 +73,25 @@ export default defineNuxtConfig({
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#13364a' },
+        // Default Open Graph fallbacks — overridden per page via useSeoMeta
+        { property: 'og:image', content: 'https://wiseheritage.com.my/og-image.png' },
+        { property: 'og:image:width', content: '1200' },
+        { property: 'og:image:height', content: '630' },
+        { property: 'og:image:alt', content: 'Wise Heritage — EMS Dental distributor in Malaysia' },
+        { property: 'og:locale', content: 'en_MY' },
+        { property: 'og:type', content: 'website' },
+        // Twitter / X Card defaults
+        { name: 'twitter:card', content: 'summary_large_image' },
+        { name: 'twitter:image', content: 'https://wiseheritage.com.my/og-image.png' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        // Favicons — place these files in /public/
+        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
+        { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/site.webmanifest' },
       ],
     },
   },

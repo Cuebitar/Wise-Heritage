@@ -54,6 +54,69 @@ useHead({
     { name: 'description', content: () => siteConfig.value.description },
     { property: 'og:site_name', content: () => siteConfig.value.brand },
   ],
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'global-schema',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Organization',
+            '@id': 'https://wiseheritage.com.my/#organization',
+            name: 'Wise Heritage Sdn Bhd',
+            legalName: 'Wise Heritage Sdn Bhd',
+            url: 'https://wiseheritage.com.my',
+            logo: {
+              '@type': 'ImageObject',
+              url: 'https://wiseheritage.com.my/logo.png',
+              width: 200,
+              height: 60,
+            },
+            telephone: '+60126419856',
+            email: 'whdent3909@yahoo.com',
+            address: {
+              '@type': 'PostalAddress',
+              streetAddress: 'Lot 18, Jalan Astaka U8/82, Bukit Jelutong Business Centre',
+              addressLocality: 'Shah Alam',
+              addressRegion: 'Selangor',
+              postalCode: '40150',
+              addressCountry: 'MY',
+            },
+            contactPoint: {
+              '@type': 'ContactPoint',
+              telephone: '+60126419856',
+              contactType: 'sales',
+              availableLanguage: ['English', 'Malay'],
+              areaServed: 'MY',
+            },
+            sameAs: [
+              'https://www.facebook.com/wiseheritage/?locale=ms_MY',
+            ],
+            description:
+              'Wise Heritage is Malaysia\'s sole authorised distributor for EMS Dental (Switzerland) — supplying AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment to dental clinics nationwide.',
+          },
+          {
+            '@type': 'WebSite',
+            '@id': 'https://wiseheritage.com.my/#website',
+            url: 'https://wiseheritage.com.my',
+            name: 'Wise Heritage',
+            description: 'Malaysia\'s dedicated EMS Dental equipment distributor — prophylaxis systems, scalers, and clinical support.',
+            publisher: { '@id': 'https://wiseheritage.com.my/#organization' },
+            inLanguage: 'en-MY',
+            potentialAction: {
+              '@type': 'SearchAction',
+              target: {
+                '@type': 'EntryPoint',
+                urlTemplate: 'https://wiseheritage.com.my/products?search={search_term_string}',
+              },
+              'query-input': 'required name=search_term_string',
+            },
+          },
+        ],
+      }),
+    },
+  ],
 })
 </script>
 

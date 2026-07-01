@@ -39,3 +39,6 @@ public
 
 .agents
 .claude
+# Emulator exports (generated files, not source)
+scripts/emulator-export.json
+emulator-data/
