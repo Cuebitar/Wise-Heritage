@@ -3,7 +3,7 @@
     <!-- Intro -->
     <section class="shell">
       <p class="section-kicker">About us</p>
-      <h1 class="headline mt-5 max-w-3xl">A leading dental supplies company in Malaysia.</h1>
+      <h1 class="headline mt-5 max-w-3xl">Malaysia's authorised EMS dental equipment distributor.</h1>
       <p class="section-copy mt-6 max-w-2xl">
         Wise Heritage Sdn Bhd is a growing dental supplies company based in Petaling Jaya, Selangor — supporting
         clinics across Malaysia with premium prophylaxis systems and dependable after-sales support.
@@ -81,7 +81,10 @@
     <section class="shell mt-16">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 class="headline max-w-xl">Bring guided biofilm therapy to your clinic.</h2>
-        <NuxtLink to="/contact" class="line-link">Talk to our team →</NuxtLink>
+        <div class="flex flex-col items-end gap-3">
+          <NuxtLink to="/products" class="line-link">Browse EMS products →</NuxtLink>
+          <NuxtLink to="/contact" class="line-link">Talk to our team →</NuxtLink>
+        </div>
       </div>
     </section>
   </div>
@@ -107,14 +110,14 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/about`
-const DESC = 'Wise Heritage Sdn Bhd is the exclusive Malaysian distributor for EMS Switzerland — Piezon scalers, Air-Flow polishers, and Guided Biofilm Therapy.'
+const DESC = 'Wise Heritage Sdn Bhd is Malaysia\'s sole authorised EMS dental equipment distributor — official EMS dealer supplying AIRFLOW® systems, PIEZON® scalers, and Guided Biofilm Therapy equipment since 1996.'
 
 useSeoMeta({
-  title: 'About',
+  title: 'About — Authorised EMS Dental Distributor Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'About Wise Heritage | EMS Dental Distributor Malaysia',
+  ogTitle: 'About Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
   twitterTitle: 'About Wise Heritage | EMS Dental Distributor Malaysia',

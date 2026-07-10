@@ -330,17 +330,17 @@ const BASE = 'https://wiseheritage.com.my'
 
 useSeoMeta({
   title: () => (product.value ? product.value.name : 'Product'),
-  description: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  description: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
   ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
   ogType: 'website',
-  ogTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
-  ogDescription: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  ogTitle: () => (product.value ? `${product.value.name} | EMS Dental Equipment Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage'),
+  ogDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
   ogImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
   },
   twitterTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
-  twitterDescription: () => (product.value ? `${product.value.name} by ${displayBrand.value}. Technical specifications, benefits, and enquiry access.` : 'Dental equipment product detail'),
+  twitterDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
   twitterImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
@@ -381,13 +381,13 @@ useHead({
                 url: `${BASE}/products/${product.value.slug}`,
                 availability: 'https://schema.org/InStock',
                 seller: { '@id': `${BASE}/#organization` },
-                priceSpecification: {
-                  '@type': 'PriceSpecification',
-                  priceCurrency: 'MYR',
-                  description: 'Contact for pricing',
-                },
               },
-              manufacturer: { '@id': `${BASE}/#organization` },
+              manufacturer: {
+                '@type': 'Organization',
+                '@id': 'https://www.ems-dental.com/#organization',
+                name: 'EMS Electro Medical Systems',
+                url: 'https://www.ems-dental.com',
+              },
               isRelatedTo: relatedProducts.value.map(p => ({
                 '@type': 'Product',
                 name: p.name,

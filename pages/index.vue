@@ -1,5 +1,5 @@
 <template>
-  <div ref="pageRoot">
+  <div ref="pageRoot" class="pb-10 sm:pb-12 lg:pb-14">
     <section class="shell pt-6 lg:pt-8">
       <div ref="heroPanel" class="surface-panel-dark hero-panel relative overflow-hidden px-6 py-7 sm:px-8 sm:py-8 lg:min-h-[calc(100svh-8.5rem)] lg:px-10 lg:py-8">
         <div class="hero-ambient absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(159,224,209,0.16),transparent_22%),radial-gradient(circle_at_85%_18%,rgba(207,166,109,0.18),transparent_22%)]"></div>
@@ -61,7 +61,7 @@
 
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0.16" data-depth="24">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">After-sales</p>
-                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">24-hour priority technical response for servising.</h2>
+                <h2 class="mt-3 font-heading text-[1.5rem] leading-[1.02]">24-hour priority technical response for servicing.</h2>
               </div>
             </div>
           </div>
@@ -69,7 +69,7 @@
       </div>
     </section>
 
-    <section class="py-10 sm:py-12 lg:py-14">
+    <section class="pt-10 sm:pt-12 lg:pt-14">
       <div class="shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
         <div class="mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Why practices start here</p>
@@ -85,7 +85,7 @@
       </div>
     </section>
 
-    <section v-if="featuredHero" class="py-10 sm:py-12 lg:py-14">
+    <section v-if="featuredHero" class="pt-10 sm:pt-12 lg:pt-14">
       <div class="shell grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
         <NuxtLink
           :to="`/products/${featuredHero.slug}`"
@@ -120,7 +120,7 @@
       </div>
     </section>
 
-    <section class="py-10 sm:py-12 lg:py-14">
+    <section class="pt-10 sm:pt-12 lg:pt-14">
       <div class="shell">
         <div class="mb-8 max-w-2xl mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Our values</p>
@@ -137,7 +137,7 @@
       </div>
     </section>
 
-    <section class="py-10 sm:py-12 lg:py-14">
+    <section class="pt-10 sm:pt-12 lg:pt-14">
       <div class="shell grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
         <div class="surface-panel-dark mobile-parallax scroll-reveal p-8 sm:p-10" data-reveal-delay="0" data-depth="18">
           <p class="section-kicker !text-[#9fe0d1]">Contact pathways</p>
@@ -321,16 +321,18 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
+const HOME_DESC = 'Wise Heritage is Malaysia\'s authorised EMS dental equipment distributor — AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment for dental clinics across Malaysia.'
+
 useSeoMeta({
-  title: 'Dental Equipment Distributor',
-  description: () => siteConfig.value.description,
-  ogTitle: 'Wise Heritage | Dental Equipment Distributor',
-  ogDescription: () => siteConfig.value.description,
+  title: 'Authorised EMS Dental Equipment Distributor Malaysia',
+  description: () => siteConfig.value.description || HOME_DESC,
+  ogTitle: 'Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
+  ogDescription: () => siteConfig.value.description || HOME_DESC,
   ogUrl: BASE,
   ogType: 'website',
   ogImage: `${BASE}/og-image.png`,
-  twitterTitle: 'Wise Heritage | Dental Equipment Distributor',
-  twitterDescription: () => siteConfig.value.description,
+  twitterTitle: 'Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
+  twitterDescription: () => siteConfig.value.description || HOME_DESC,
   twitterImage: `${BASE}/og-image.png`,
 })
 

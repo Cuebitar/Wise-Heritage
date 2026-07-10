@@ -2,6 +2,7 @@
   <div class="section-pad">
     <!-- ─── Hero Row: Latest Post + Editor's Picks ─── -->
     <section class="shell">
+      <h1 class="headline mb-8 max-w-2xl">EMS dental equipment insights &amp; clinic guides.</h1>
       <div class="grid gap-8 lg:grid-cols-[1.1fr_0.9fr]">
         <!-- Latest Post -->
         <div>
@@ -14,6 +15,8 @@
               <img
                 :src="featured.coverImageUrl"
                 :alt="featured.title"
+                width="800"
+                height="448"
                 class="blog-card-img"
               />
             </div>
@@ -50,6 +53,9 @@
                 <img
                   :src="post.coverImageUrl"
                   :alt="post.title"
+                  width="120"
+                  height="120"
+                  loading="lazy"
                   class="blog-side-img"
                 />
               </div>
@@ -133,7 +139,7 @@
           class="blog-card group block overflow-hidden"
         >
           <div class="blog-card-img-wrap">
-            <img :src="post.coverImageUrl" :alt="post.title" class="blog-card-img" />
+            <img :src="post.coverImageUrl" :alt="post.title" width="800" height="448" loading="lazy" class="blog-card-img" />
           </div>
           <div class="p-5">
             <p

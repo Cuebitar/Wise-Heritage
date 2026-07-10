@@ -40,6 +40,13 @@
       </div>
     </section>
 
+    <section class="shell mt-12">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="section-copy max-w-xl">Ready to explore the EMS equipment range we support?</p>
+        <NuxtLink to="/products" class="line-link shrink-0">Browse EMS products →</NuxtLink>
+      </div>
+    </section>
+
     <section class="shell mt-16 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
       <div>
         <p class="section-kicker">Delivery flow</p>
@@ -129,14 +136,14 @@ const malaysiaStates = [
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/services`
-const DESC = 'Maintenance, training, clinic planning, and support services for Wise Heritage dental equipment customers.'
+const DESC = 'EMS dental equipment installation, operator training, preventive maintenance, and after-sales support from Malaysia\'s authorised dental prophylaxis equipment supplier.'
 
 useSeoMeta({
-  title: 'Services',
+  title: 'Services — EMS Dental Equipment Support Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'Services | Wise Heritage',
+  ogTitle: 'Services | EMS Dental Equipment Support — Wise Heritage Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
   twitterTitle: 'Services | Wise Heritage',

@@ -45,6 +45,10 @@ export default defineNuxtConfig({
           '/admin/',
         ],
       },
+      // Block AI training crawlers — allow ClaudeBot + PerplexityBot for AI search citations
+      { userAgent: ['GPTBot'], disallow: ['/'] },
+      { userAgent: ['Google-Extended'], disallow: ['/'] },
+      { userAgent: ['Bytespider'], disallow: ['/'] },
     ],
   },
   css: ['~/assets/main.css'],
@@ -87,6 +91,15 @@ export default defineNuxtConfig({
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
+        {
+          rel: 'preload',
+          as: 'style',
+          href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
+        },
+        {
+          rel: 'stylesheet',
+          href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
+        },
         // Favicons — place these files in /public/
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
@@ -104,6 +117,7 @@ export default defineNuxtConfig({
         'X-Content-Type-Options': 'nosniff',
         'Referrer-Policy': 'strict-origin-when-cross-origin',
         'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+        'Strict-Transport-Security': 'max-age=31536000; includeSubDomains',
       },
     },
   },

@@ -87,7 +87,7 @@ useHead({
               '@type': 'ContactPoint',
               telephone: '+60126419856',
               contactType: 'sales',
-              availableLanguage: ['English', 'Malay'],
+              availableLanguage: ['English', 'Malay', 'Chinese'],
               areaServed: 'MY',
             },
             sameAs: [
@@ -108,7 +108,7 @@ useHead({
               '@type': 'SearchAction',
               target: {
                 '@type': 'EntryPoint',
-                urlTemplate: 'https://wiseheritage.com.my/products?search={search_term_string}',
+                urlTemplate: 'https://wiseheritage.com.my/products?q={search_term_string}',
               },
               'query-input': 'required name=search_term_string',
             },

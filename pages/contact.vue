@@ -132,14 +132,14 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/contact`
-const DESC = 'Contact Wise Heritage by WhatsApp, email, or enquiry form for dental equipment quotes, support, and product guidance.'
+const DESC = 'Contact Wise Heritage — Malaysia\'s authorised EMS dental equipment distributor — for AIRFLOW® and PIEZON® pricing, Guided Biofilm Therapy equipment enquiries, and after-sales support.'
 
 useSeoMeta({
-  title: 'Contact',
+  title: 'Contact — EMS Dental Equipment Enquiries Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'Contact Wise Heritage | Dental Equipment Enquiries',
+  ogTitle: 'Contact Wise Heritage | EMS Dental Equipment Distributor Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
   twitterTitle: 'Contact Wise Heritage | Dental Equipment Enquiries',
