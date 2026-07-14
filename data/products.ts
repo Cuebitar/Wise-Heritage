@@ -17,12 +17,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJKZ96SY7MRXNVJCT23R7KW.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-visigate%2Fimages%2F01JZJKZ96SY7MRXNVJCT23R7KW.png?alt=media&token=1f923de9-f3fb-4689-b155-4854e0c5b5f0",
         "alt": "GBT Visigate®",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ3SDT8VCJPRFKC9QPT572BA.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-visigate%2Fimages%2F01JZ3SDT8VCJPRFKC9QPT572BA.png?alt=media&token=1dbcc7b1-9af3-4d49-a05d-4a73a5597741",
         "alt": "GBT Visigate®",
         "isPrimary": false
       }
@@ -132,12 +132,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJM0P9CEMT73269ZFPY99EP.jpg",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fnight-cleaner%2Fimages%2F01JZJM0P9CEMT73269ZFPY99EP.jpg?alt=media&token=4c116960-3e35-487b-aded-bb76ef75adf4",
         "alt": "Night Cleaner",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ3WHYMFCCDJYCHX37766JJQ.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fnight-cleaner%2Fimages%2F01JZ3WHYMFCCDJYCHX37766JJQ.png?alt=media&token=457b61e8-78c3-4555-b97e-1848225416b4",
         "alt": "Night Cleaner",
         "isPrimary": false
       }
@@ -182,17 +182,17 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJM1H74BC4KE3X0C44FFD13.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-station%2Fimages%2F01JZJM1H74BC4KE3X0C44FFD13.png?alt=media&token=526dd8e8-b702-4225-af88-b5bd73df0290",
         "alt": "Airflow® Station +",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ2F1JGXW6G472KTDADCZ4W2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-station%2Fimages%2F01JZ2F1JGXW6G472KTDADCZ4W2.png?alt=media&token=1315a6d1-f8e8-4218-b603-43df0138b691",
         "alt": "Airflow® Station +",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ2FMWQQV2E4D09TGBXKSTC2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-station%2Fimages%2F01JZ2FMWQQV2E4D09TGBXKSTC2.png?alt=media&token=68bd9bbc-4656-453f-abba-556ae8ac7d30",
         "alt": "Airflow® Station +",
         "isPrimary": false
       }
@@ -221,12 +221,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJM4BZFCDX0KXZQTEZET90X.jpg",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fstation-gbt-machine%2Fimages%2F01JZJM4BZFCDX0KXZQTEZET90X.jpg?alt=media&token=2a067b54-fe43-4278-94d6-015d866a3db5",
         "alt": "Station GBT Machine®",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ17SWHGQE1V3KRQ3AY6FNCH.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fstation-gbt-machine%2Fimages%2F01JZ17SWHGQE1V3KRQ3AY6FNCH.png?alt=media&token=30338043-23be-4d8b-8944-b6ef106a0fad",
         "alt": "Station GBT Machine®",
         "isPrimary": false
       }
@@ -250,7 +250,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJKR3WMZN0YSSQQXA42S65C.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-perio%2Fimages%2F01JZJKR3WMZN0YSSQQXA42S65C.png?alt=media&token=1d9e0c95-613f-47bd-afbc-a310d915d0ff",
         "alt": "AIRFLOW® PERIO",
         "isPrimary": true
       },
@@ -315,22 +315,22 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/Arflow-confort_1759220355.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2FArflow-confort_1759220355.webp?alt=media&token=eac5b0ec-00de-47c8-953b-b7b0f6843188",
         "alt": "AIRFLOW® Comfort",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ30688RKN3A83JDEGK98MAA.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2F01JZ30688RKN3A83JDEGK98MAA.png?alt=media&token=aa735462-af84-4f44-9e47-75532ea48890",
         "alt": "AIRFLOW® Comfort",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/Group 2147257062_1753876647.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2FGroup-2147257062_1753876647.webp?alt=media&token=6eafb085-6015-4240-a592-6aed9fff32e7",
         "alt": "AIRFLOW® Comfort",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/Group 2147257059_1753876648.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2FGroup-2147257059_1753876648.webp?alt=media&token=d1b65f02-fe80-4ef2-9bae-fba248dc1883",
         "alt": "AIRFLOW® Comfort",
         "isPrimary": false
       }
@@ -383,12 +383,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJKVNHNN0JMPDF46S8NN2XS.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fbiofilm-discloser%2Fimages%2F01JZJKVNHNN0JMPDF46S8NN2XS.png?alt=media&token=cf5e76dd-d2bc-4673-9271-7479fb361c7f",
         "alt": "Biofilm Discloser",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ31Z1VX1G5DR8YCSGJDCA2G.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fbiofilm-discloser%2Fimages%2F01JZ31Z1VX1G5DR8YCSGJDCA2G.png?alt=media&token=47f7a75b-89b4-4bc4-b001-fb49a554b98b",
         "alt": "Biofilm Discloser",
         "isPrimary": false
       }
@@ -458,12 +458,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01K0PJCBYJ4XYAGB9J4ASF87H3.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-max%2Fimages%2F01K0PJCBYJ4XYAGB9J4ASF87H3.png?alt=media&token=c0dbb7f4-befe-4a8e-a082-187deea77a34",
         "alt": "AIRFLOW® MAX",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/Group 2147257061_1753872715.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-max%2Fimages%2FGroup-2147257061_1753872715.webp?alt=media&token=3a051e7a-bbf9-4471-aca6-3ba395705286",
         "alt": "AIRFLOW® MAX",
         "isPrimary": false
       },
@@ -541,12 +541,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/CP_EMS_12666_1764258721.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fperioflow-max%2Fimages%2FCP_EMS_12666_1764258721.webp?alt=media&token=ad24efd6-42e9-4f5f-ad1c-a4dde1d768da",
         "alt": "PERIOFLOW® MAX",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/Group 2147257062_1753875507.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fperioflow-max%2Fimages%2FGroup-2147257062_1753875507.webp?alt=media&token=fd85303e-b236-42e5-b030-522ed7e4f2ac",
         "alt": "PERIOFLOW® MAX",
         "isPrimary": false
       },
@@ -689,12 +689,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JYK8P56EM59YRFH4QPNWYG2T.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-no-pain1%2Fimages%2F01JYK8P56EM59YRFH4QPNWYG2T.png?alt=media&token=5bb27a5b-83fb-491b-b221-a9861731c8e8",
         "alt": "PIEZON® NO PAIN¹",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JYNM2TWHYVBSD69ZF9DNM64X.jpg",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-no-pain1%2Fimages%2F01JYNM2TWHYVBSD69ZF9DNM64X.jpg?alt=media&token=f458694d-024b-46fe-b897-318880359ad3",
         "alt": "PIEZON® NO PAIN¹",
         "isPrimary": false
       },
@@ -778,12 +778,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJKQ0WVJCH8GJM6Z0890Y4R.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-plus%2Fimages%2F01JZJKQ0WVJCH8GJM6Z0890Y4R.png?alt=media&token=bc68abd1-430f-42c1-a53e-5f5d6ccdf9a7",
         "alt": "AIRFLOW® PLUS",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JZ0ESCMC8M1BVYP01CDCDARD.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-plus%2Fimages%2F01JZ0ESCMC8M1BVYP01CDCDARD.png?alt=media&token=7901219b-5a04-4a12-beb5-3c682cb67a3b",
         "alt": "AIRFLOW® PLUS",
         "isPrimary": false
       },
@@ -871,12 +871,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01JZJHQ7WCDP35VQ4BMYEYPNA5.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-one%2Fimages%2F01JZJHQ7WCDP35VQ4BMYEYPNA5.png?alt=media&token=d8c50a05-ec49-4e30-88b6-32a2f9d3ca2f",
         "alt": "AIRFLOW® One",
         "isPrimary": true
       },
       {
-        "url": "https://admin.ems-dental.com/files/CP_EMS_12296-min_1753709702.webp",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-one%2Fimages%2FCP_EMS_12296-min_1753709702.webp?alt=media&token=e017ab76-6985-4eed-9dfa-7286775b3e3e",
         "alt": "AIRFLOW® One",
         "isPrimary": false
       },
@@ -1059,12 +1059,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/01K10D0RCY11EP951D7BCFZRVS.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-prophylaxis-master%2Fimages%2F01K10D0RCY11EP951D7BCFZRVS.png?alt=media&token=ba0d7c24-3910-4751-98af-30af83a11623",
         "alt": "AIRFLOW®Prophylaxis Master",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/01JY4AYT42QS8CVBX7JKS6FC2T.jpg",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-prophylaxis-master%2Fimages%2F01JY4AYT42QS8CVBX7JKS6FC2T.jpg?alt=media&token=3ddd30a4-626b-4470-a396-e91f4b05a0ff",
         "alt": "AIRFLOW®Prophylaxis Master",
         "isPrimary": false
       },
@@ -1264,22 +1264,22 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://www.skydentalsupply.com/picts/products/tn850x700-ft-224.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-250%2Fimages%2Ftn850x700-ft-224.png?alt=media&token=b37e5c25-6831-41f0-b0a4-d5901a87f24f",
         "alt": "PIEZON® 250",
         "isPrimary": true
       },
       {
-        "url": "https://mcdental.co.uk/wp-content/uploads/2019/08/EMS-Piezon-250-600x600.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-250%2Fimages%2FEMS-Piezon-250-600x600.png?alt=media&token=1193b83e-0b47-4939-ac48-69b0ff1b6c34",
         "alt": "PIEZON® 250",
         "isPrimary": false
       },
       {
-        "url": "https://www.mcdental.co.uk/wp-content/uploads/2019/08/EMS-Piezon-250-2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-250%2Fimages%2FEMS-Piezon-250-2.png?alt=media&token=f8fd59e6-8027-4f7c-a1a4-5e137b5430c2",
         "alt": "PIEZON® 250",
         "isPrimary": false
       },
       {
-        "url": "https://www.skydentalsupply.com/picts/products/91_20230802185859FA-433_EN_ed_2014-11_Piezon250_HR-2newest.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-250%2Fimages%2F91_20230802185859FA-433_EN_ed_2014-11_Piezon250_HR-2newest.png?alt=media&token=627d9466-f2e7-4523-be60-cfd78493e5cb",
         "alt": "PIEZON® 250",
         "isPrimary": false
       }
@@ -1339,12 +1339,12 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://admin.ems-dental.com/files/equipements/01JZQB8W4SNP86JP9R43S9HWSR.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-machine%2Fimages%2F01JZQB8W4SNP86JP9R43S9HWSR.png?alt=media&token=8c281d51-d763-4cd3-92fe-5a8950c1a796",
         "alt": "GBT Machine",
         "isPrimary": false
       },
       {
-        "url": "https://admin.ems-dental.com/files/equipements/01JZQAT8CTJ95G3YZSSHD4K69F.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-machine%2Fimages%2F01JZQAT8CTJ95G3YZSSHD4K69F.png?alt=media&token=5d1836e7-a5af-4374-a308-8be4abac0874",
         "alt": "GBT Machine",
         "isPrimary": false
       },
@@ -1533,7 +1533,7 @@ const productsBase: Product[] = [
         "isPrimary": false
       },
       {
-        "url": "https://nationaldentalequipment.com.au/cdn/shop/files/EMSDS-001A.jpg?v=1744323616",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-instrument-a%2Fimages%2FEMSDS-001A.jpg?alt=media&token=b6d42363-ac62-4a62-8889-cbcada674617",
         "alt": "PIEZON® Instrument A packaging",
         "isPrimary": false
       }
@@ -1594,7 +1594,7 @@ const productsBase: Product[] = [
         "isPrimary": false
       },
       {
-        "url": "https://nationaldentalequipment.com.au/cdn/shop/files/EMSDS-011A.jpg?v=1744323781",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-instrument-p%2Fimages%2FEMSDS-011A.jpg?alt=media&token=f4a5ca3d-9aed-4631-9221-f7514cb06e29",
         "alt": "PIEZON® Instrument P packaging",
         "isPrimary": false
       }
@@ -1647,12 +1647,12 @@ const productsBase: Product[] = [
     },
     "images": [
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/DS-016A_PS-Instrument.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-ps-instrument%2Fimages%2FDS-016A_PS-Instrument.png?alt=media&token=1bc4c1b7-e874-4a1c-ac5f-ff8f14a31006",
         "alt": "PIEZON® PS Instrument",
         "isPrimary": true
       },
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2024/03/DS-016A-2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-ps-instrument%2Fimages%2FDS-016A-2.png?alt=media&token=0d50c3de-b91f-48d3-86c4-f87923996768",
         "alt": "PIEZON® PS Instrument detail",
         "isPrimary": false
       }
@@ -1708,12 +1708,12 @@ const productsBase: Product[] = [
     },
     "images": [
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/DS-083_PSL-Instrument.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-psl-instrument%2Fimages%2FDS-083_PSL-Instrument.png?alt=media&token=ddb8342e-4959-4b0a-bb94-3f05f7165496",
         "alt": "PIEZON® PSL Instrument",
         "isPrimary": true
       },
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/FS-461_PSL-PSR.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-psr-instrument%2Fimages%2FFS-461_PSL-PSR.png?alt=media&token=c09b4271-b0e9-48b4-9a70-7853d5ad8a11",
         "alt": "PIEZON® PSL and PSR Instruments pair",
         "isPrimary": false
       }
@@ -1764,12 +1764,12 @@ const productsBase: Product[] = [
     },
     "images": [
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2024/05/DS-084A_2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-psr-instrument%2Fimages%2FDS-084A_2.png?alt=media&token=a2fa6e1a-a3a6-4dfe-94d1-69eb8c6f25fb",
         "alt": "PIEZON® PSR Instrument",
         "isPrimary": true
       },
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2021/02/FS-461_PSL-PSR.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-psr-instrument%2Fimages%2FFS-461_PSL-PSR.png?alt=media&token=c09b4271-b0e9-48b4-9a70-7853d5ad8a11",
         "alt": "PIEZON® PSL and PSR Instruments pair",
         "isPrimary": false
       }
@@ -1825,17 +1825,17 @@ const productsBase: Product[] = [
     },
     "images": [
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2023/12/DS-010A-PI-MAX.jpg",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-pi-max-instrument%2Fimages%2FDS-010A-PI-MAX.jpg?alt=media&token=70a71144-6246-490e-908a-48014426d4c6",
         "alt": "PIEZON® PI MAX Instrument",
         "isPrimary": true
       },
       {
-        "url": "https://gbt-shop.us/wp-content/uploads/2024/01/DS-010A-2.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-pi-max-instrument%2Fimages%2FDS-010A-2.png?alt=media&token=9c755147-1a45-4259-a39c-b1053346f2d0",
         "alt": "PIEZON® PI MAX Instrument detail",
         "isPrimary": false
       },
       {
-        "url": "https://professional-airflowdentalspa.s3.ap-southeast-2.amazonaws.com/media-uploads/PI-Max-Instrument.png",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-pi-max-instrument%2Fimages%2FPI-Max-Instrument.png?alt=media&token=88d25a6d-0ca8-48ec-ba18-d5f3b2287261",
         "alt": "PIEZON® PI MAX Instrument overview",
         "isPrimary": false
       }
