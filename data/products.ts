@@ -17,7 +17,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-visigate%2Fimages%2F01JZJKZ96SY7MRXNVJCT23R7KW.png?alt=media&token=1f923de9-f3fb-4689-b155-4854e0c5b5f0",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-visigate%2Fimages%2F01JZJKZ96SY7MRXNVJCT23R7KW-transparent.png?alt=media&token=5497d066-c236-4683-a2c9-d4a97ba73296",
         "alt": "GBT Visigate®",
         "isPrimary": true
       },
@@ -132,7 +132,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fnight-cleaner%2Fimages%2F01JZJM0P9CEMT73269ZFPY99EP.jpg?alt=media&token=4c116960-3e35-487b-aded-bb76ef75adf4",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fnight-cleaner%2Fimages%2F01JZJM0P9CEMT73269ZFPY99EP-transparent.png?alt=media&token=835dc96e-2acf-4a98-a851-23eff395a0c9",
         "alt": "Night Cleaner",
         "isPrimary": true
       },
@@ -182,7 +182,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-station%2Fimages%2F01JZJM1H74BC4KE3X0C44FFD13.png?alt=media&token=526dd8e8-b702-4225-af88-b5bd73df0290",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-station%2Fimages%2F01JZJM1H74BC4KE3X0C44FFD13-transparent.png?alt=media&token=e6fc6590-232b-48a1-9f03-790274b02585",
         "alt": "Airflow® Station +",
         "isPrimary": true
       },
@@ -221,7 +221,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fstation-gbt-machine%2Fimages%2F01JZJM4BZFCDX0KXZQTEZET90X.jpg?alt=media&token=2a067b54-fe43-4278-94d6-015d866a3db5",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fstation-gbt-machine%2Fimages%2F01JZJM4BZFCDX0KXZQTEZET90X-transparent.png?alt=media&token=1b41cd77-d9d8-4e7d-a57f-996f272d8a1c",
         "alt": "Station GBT Machine®",
         "isPrimary": true
       },
@@ -250,7 +250,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-perio%2Fimages%2F01JZJKR3WMZN0YSSQQXA42S65C.png?alt=media&token=1d9e0c95-613f-47bd-afbc-a310d915d0ff",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-perio%2Fimages%2F01JZJKR3WMZN0YSSQQXA42S65C-transparent.png?alt=media&token=e7815f36-c65f-4e11-a468-ba61bc92443f",
         "alt": "AIRFLOW® PERIO",
         "isPrimary": true
       },
@@ -315,7 +315,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2FArflow-confort_1759220355.webp?alt=media&token=eac5b0ec-00de-47c8-953b-b7b0f6843188",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-comfort%2Fimages%2FArflow-confort_1759220355-transparent.png?alt=media&token=a7f1ff18-9c44-49d1-a0eb-cf367d8120c2",
         "alt": "AIRFLOW® Comfort",
         "isPrimary": true
       },
@@ -383,7 +383,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fbiofilm-discloser%2Fimages%2F01JZJKVNHNN0JMPDF46S8NN2XS.png?alt=media&token=cf5e76dd-d2bc-4673-9271-7479fb361c7f",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fbiofilm-discloser%2Fimages%2F01JZJKVNHNN0JMPDF46S8NN2XS-transparent.png?alt=media&token=858263cd-26e9-4ed3-8436-62a577cdf214",
         "alt": "Biofilm Discloser",
         "isPrimary": true
       },
@@ -778,7 +778,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-plus%2Fimages%2F01JZJKQ0WVJCH8GJM6Z0890Y4R.png?alt=media&token=bc68abd1-430f-42c1-a53e-5f5d6ccdf9a7",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-plus%2Fimages%2F01JZJKQ0WVJCH8GJM6Z0890Y4R-transparent.png?alt=media&token=93cd373f-6a35-4ff2-9d67-eeba93cb3c4d",
         "alt": "AIRFLOW® PLUS",
         "isPrimary": true
       },
@@ -871,7 +871,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-one%2Fimages%2F01JZJHQ7WCDP35VQ4BMYEYPNA5.png?alt=media&token=d8c50a05-ec49-4e30-88b6-32a2f9d3ca2f",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fairflow-one%2Fimages%2F01JZJHQ7WCDP35VQ4BMYEYPNA5-transparent.png?alt=media&token=a8631a04-1d77-416b-be26-e3186ac57ae4",
         "alt": "AIRFLOW® One",
         "isPrimary": true
       },
@@ -1339,7 +1339,7 @@ const productsBase: Product[] = [
     "technicalSpecs": {},
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-machine%2Fimages%2F01JZQB8W4SNP86JP9R43S9HWSR.png?alt=media&token=8c281d51-d763-4cd3-92fe-5a8950c1a796",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fgbt-machine%2Fimages%2F01JZQB8W4SNP86JP9R43S9HWSR-transparent.png?alt=media&token=fe4dfbb3-823d-4a55-9204-a9950c520680",
         "alt": "GBT Machine",
         "isPrimary": false
       },
@@ -1533,7 +1533,7 @@ const productsBase: Product[] = [
         "isPrimary": false
       },
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-instrument-a%2Fimages%2FEMSDS-001A.jpg?alt=media&token=b6d42363-ac62-4a62-8889-cbcada674617",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-instrument-a%2Fimages%2FEMSDS-001A-transparent.png?alt=media&token=dad25638-46ab-4c3e-8c4f-017ebc492c3e",
         "alt": "PIEZON® Instrument A packaging",
         "isPrimary": false
       }
@@ -1825,7 +1825,7 @@ const productsBase: Product[] = [
     },
     "images": [
       {
-        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-pi-max-instrument%2Fimages%2FDS-010A-PI-MAX.jpg?alt=media&token=70a71144-6246-490e-908a-48014426d4c6",
+        "url": "https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/products%2Fpiezon-pi-max-instrument%2Fimages%2FDS-010A-PI-MAX-transparent.png?alt=media&token=135624ec-2cca-46ff-b234-323051105f9a",
         "alt": "PIEZON® PI MAX Instrument",
         "isPrimary": true
       },
