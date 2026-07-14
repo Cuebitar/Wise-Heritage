@@ -9,11 +9,15 @@ import { useFirebaseUpload } from '~/composables/useFirebaseUpload'
 
 // ─── Static catalogue data ───────────────────────────────────────────────────
 
-export const CATEGORIES = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+export const CATEGORIES = ['Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 
 export const SUBCATEGORIES = {
   'Prophylaxis Systems': ['AIRFLOW® Devices', 'GBT Devices', 'Mobile Stations'],
-  'Handpieces': ['AIRFLOW® Handpieces', 'PERIOFLOW® Nozzles', 'Portable Air Polishing'],
+  'AIRFLOW® Handpieces': ['AIRFLOW® Handpieces', 'PERIOFLOW® Nozzles', 'Portable Air Polishing'],
+  'AIRFLOW® POWDER': ['Powders'],
+  'PIEZON®': ['Ultrasonic Scalers', 'PIEZON® Scaling Instruments'],
+  'PIEZON® Handpieces': ['Ultrasonic Scaling'],
+  'PIEZON® Instrument': ['PIEZON® Scaling Instruments', 'PIEZON® Perio Slim Instruments', 'PIEZON® Implant and Restoration Instruments'],
   'Scalers & Polishers': ['Powders', 'Ultrasonic Scaling'],
   'Accessories': [
     'Aerosol Control', 'Disclosing', 'Maintenance', 'Patient Experience',
@@ -33,11 +37,43 @@ const SPEC_TEMPLATES = {
     { label: 'Dimensions', value: '—' },
     { label: 'Warranty', value: '—' },
   ],
-  'Handpieces': [
+  'AIRFLOW® Handpieces': [
     { label: 'Compatible System', value: '—' },
     { label: 'Connection Type', value: '—' },
     { label: 'Spray Pattern', value: '—' },
     { label: 'Compatible Powders', value: '—' },
+    { label: 'Weight', value: '—' },
+    { label: 'Warranty', value: '—' },
+  ],
+  'AIRFLOW® POWDER': [
+    { label: 'Composition', value: '—' },
+    { label: 'Particle Size', value: '—' },
+    { label: 'Applications', value: '—' },
+    { label: 'Flavours', value: '—' },
+    { label: 'Packaging', value: '—' },
+    { label: 'Compatible Devices', value: '—' },
+  ],
+  'PIEZON®': [
+    { label: 'Frequency', value: '—' },
+    { label: 'Power Output', value: '—' },
+    { label: 'Operating Modes', value: '—' },
+    { label: 'Handpiece Connection', value: '—' },
+    { label: 'Voltage', value: '—' },
+    { label: 'Weight', value: '—' },
+    { label: 'Warranty', value: '—' },
+  ],
+  'PIEZON® Instrument': [
+    { label: 'Application', value: '—' },
+    { label: 'Compatible Handpieces', value: '—' },
+    { label: 'Material', value: '—' },
+    { label: 'Sterilization', value: '—' },
+    { label: 'Warranty', value: '—' },
+  ],
+  'PIEZON® Handpieces': [
+    { label: 'Compatible System', value: '—' },
+    { label: 'Connection Type', value: '—' },
+    { label: 'Frequency', value: '—' },
+    { label: 'Compatible Instruments', value: '—' },
     { label: 'Weight', value: '—' },
     { label: 'Warranty', value: '—' },
   ],
@@ -69,9 +105,33 @@ const FAQ_TEMPLATES = {
     { question: 'Is this system suitable for subgingival treatment?', answer: '[Describe PERIOFLOW® nozzle compatibility and clinical indications]' },
     { question: 'What is the warranty period?', answer: '[Specify warranty terms and coverage]' },
   ],
-  'Handpieces': [
+  'AIRFLOW® Handpieces': [
     { question: 'Which system is this handpiece designed for?', answer: '[Specify compatible unit or platform]' },
     { question: 'What powders can be used with this handpiece?', answer: '[List compatible powder types and particle sizes]' },
+    { question: 'How do I clean and sterilize this handpiece?', answer: '[Describe reprocessing instructions]' },
+    { question: 'What is the warranty period?', answer: '[Specify warranty terms and coverage]' },
+  ],
+  'AIRFLOW® POWDER': [
+    { question: 'What is this powder made of?', answer: '[Specify composition and particle size]' },
+    { question: 'Is this powder for supragingival or subgingival use?', answer: '[Describe clinical application areas]' },
+    { question: 'What flavours are available?', answer: '[List available flavours]' },
+    { question: 'Which AIRFLOW® devices is this powder compatible with?', answer: '[List compatible devices and handpieces]' },
+  ],
+  'PIEZON®': [
+    { question: 'What is the working frequency of this scaler?', answer: '[Specify frequency, e.g. 28,000–36,000 Hz depending on mode]' },
+    { question: 'Which PIEZON® instruments are compatible?', answer: '[Specify compatible instrument tips]' },
+    { question: 'Can this unit be used for both supragingival and subgingival scaling?', answer: '[Describe clinical range and tip recommendations]' },
+    { question: 'What is the warranty period?', answer: '[Specify warranty terms and coverage]' },
+  ],
+  'PIEZON® Instrument': [
+    { question: 'What is this instrument used for?', answer: '[Describe primary clinical application]' },
+    { question: 'Which handpieces is this instrument compatible with?', answer: '[Specify compatible PIEZON® handpieces and devices]' },
+    { question: 'How do I clean and sterilize this instrument?', answer: '[Describe reprocessing instructions]' },
+    { question: 'How many uses can I expect?', answer: '[Specify expected lifespan or reprocessing cycles]' },
+  ],
+  'PIEZON® Handpieces': [
+    { question: 'Which system is this handpiece designed for?', answer: '[Specify compatible unit or platform]' },
+    { question: 'Which PIEZON® instruments are compatible?', answer: '[Specify compatible instrument tips]' },
     { question: 'How do I clean and sterilize this handpiece?', answer: '[Describe reprocessing instructions]' },
     { question: 'What is the warranty period?', answer: '[Specify warranty terms and coverage]' },
   ],

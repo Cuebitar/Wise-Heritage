@@ -2026,7 +2026,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'Station GBT Machine mobile cart for room-to-room prophylaxis workflow',
   },
   'airflow-perio': {
-    category: 'Scalers & Polishers',
+    category: 'AIRFLOW® POWDER',
     subcategory: 'Powders',
     shortDescription: 'A fine 25 micron glycine powder for delicate supra- and subgingival biofilm management around soft tissue, natural teeth, and implants.',
     standoutFeatures: [
@@ -2204,7 +2204,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'Biofilm Discloser two-tone pellets showing new and mature plaque',
   },
   'airflow-max': {
-    category: 'Handpieces',
+    category: 'AIRFLOW® Handpieces',
     subcategory: 'AIRFLOW® Handpieces',
     shortDescription: 'EMS air-polishing handpiece with Guided Laminar AIRFLOW® Technology for a calmer spray, better visibility, and efficient biofilm removal.',
     standoutFeatures: [
@@ -2232,7 +2232,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW MAX handpiece with laminar spray for Guided Biofilm Therapy',
   },
   'perioflow-max': {
-    category: 'Handpieces',
+    category: 'AIRFLOW® Handpieces',
     subcategory: 'PERIOFLOW® Nozzles',
     shortDescription: 'A slimmer, flexible single-use nozzle for subgingival GBT in periodontal and peri-implant pockets up to 9 mm.',
     standoutFeatures: [
@@ -2261,7 +2261,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'PERIOFLOW MAX flexible nozzle with depth markings for subgingival GBT',
   },
   'piezon-no-pain1': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Handpieces',
     subcategory: 'Ultrasonic Scaling',
     shortDescription: 'EMS ultrasonic scaling technology that pairs linear 32,000 Hz oscillation with adaptive power control for precise calculus removal and high patient comfort.',
     standoutFeatures: [
@@ -2332,7 +2332,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'PIEZON NO PAIN ultrasonic scaler handpiece and PS instrument',
   },
   'airflow-plus': {
-    category: 'Scalers & Polishers',
+    category: 'AIRFLOW® POWDER',
     subcategory: 'Powders',
     shortDescription: 'The flagship 14 micron erythritol AIRFLOW® powder for minimally invasive biofilm and early calculus removal across about 90% of GBT cases.',
     standoutFeatures: [
@@ -2398,7 +2398,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW PLUS 14 micron erythritol powder for Guided Biofilm Therapy',
   },
   'airflow-handy-30': {
-    category: 'Handpieces',
+    category: 'AIRFLOW® Handpieces',
     subcategory: 'Portable Air Polishing',
     shortDescription: 'A plug-and-play AIRFLOW® handpiece that brings Swiss air-polishing performance to common turbine connections without a dedicated standalone unit.',
     standoutFeatures: [
@@ -2508,7 +2508,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW Prophylaxis Master Swiss GBT system with AIRFLOW PERIOFLOW and PIEZON handpieces',
   },
   'piezon-250': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON®',
     subcategory: 'Ultrasonic Scalers',
     shortDescription: 'An ultra-compact, stand-alone ultrasonic scaler that brings the Original Piezon® Method to any operatory without a permanent water line connection.',
     standoutFeatures: [
@@ -2630,7 +2630,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'GBT Machine connected Swiss Guided Biofilm Therapy prophylaxis system',
   },
   'piezon-instrument-a': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Scaling Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2643,7 +2643,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON Instrument A supragingival scaling tip',
   },
   'piezon-instrument-p': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Scaling Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2657,7 +2657,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON Instrument P supra and subgingival scaling tip',
   },
   'piezon-ps-instrument': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Perio Slim Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2672,7 +2672,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON PS Perio Slim ultrasonic scaling instrument',
   },
   'piezon-psl-instrument': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Perio Slim Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2686,7 +2686,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON PSL Perio Slim Left curved ultrasonic instrument',
   },
   'piezon-psr-instrument': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Perio Slim Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2700,7 +2700,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON PSR Perio Slim Right curved ultrasonic instrument',
   },
   'piezon-pi-max-instrument': {
-    category: 'Scalers & Polishers',
+    category: 'PIEZON® Instrument',
     subcategory: 'PIEZON® Implant and Restoration Instruments',
     technicalSpecs: {
       ...emsTechnicalDefaults,
@@ -2752,7 +2752,11 @@ export const products: Product[] = productsBase.map((product) => {
 export const categories: string[] = [
   'All',
   'Prophylaxis Systems',
-  'Handpieces',
+  'AIRFLOW® Handpieces',
+  'AIRFLOW® POWDER',
+  'PIEZON®',
+  'PIEZON® Handpieces',
+  'PIEZON® Instrument',
   'Scalers & Polishers',
   'Accessories',
 ]

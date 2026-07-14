@@ -181,11 +181,11 @@
             <h3 class="font-heading text-[1.65rem] font-semibold leading-tight tracking-[-0.02em]">
               {{ product.name }}
             </h3>
-            <p class="mt-3 line-clamp-3 text-sm leading-[1.75] text-dental-secondary">
+            <p class="mt-3 mb-5 line-clamp-3 text-sm leading-[1.75] text-dental-secondary">
               {{ product.shortDescription }}
             </p>
 
-            <div class="mt-5 flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-4">
+            <div class="mt-auto flex items-center justify-between border-t border-[rgba(19,54,74,0.08)] pt-4">
               <span class="text-xs font-bold uppercase tracking-[0.18em] text-dental-secondary">
                 View details
               </span>
@@ -207,7 +207,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 
-const categoryOrder = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+const categoryOrder = ['Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()
 
 const route = useRoute()
