@@ -19,7 +19,7 @@
           <dl class="mt-5 space-y-4 text-sm">
             <div>
               <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">Co. Registration No.</dt>
-              <dd class="mt-0.5 text-white/80">403909A</dd>
+              <dd class="mt-0.5 text-white/80">199601031557</dd>
             </div>
             <div>
               <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">MOF Registration No.</dt>
@@ -81,7 +81,10 @@
     <!-- Copyright bar -->
     <div class="border-t border-white/10">
       <div class="shell flex flex-col gap-2 py-5 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</p>
+        <p class="flex items-center gap-2.5">
+          <img src="/favicon.svg" alt="Wise Heritage logo" class="h-7 w-7 shrink-0" width="28" height="28" />
+          <span>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</span>
+        </p>
         <p>EMS-focused dental equipment distributor for Malaysian clinics.</p>
       </div>
     </div>

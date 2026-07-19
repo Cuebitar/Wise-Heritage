@@ -11,11 +11,13 @@
       >
         <div class="flex items-center justify-between gap-4">
           <NuxtLink to="/" class="flex min-w-0 items-center gap-3">
-            <div
-              class="flex h-11 w-11 items-center justify-center rounded-full border border-current/15 text-sm font-extrabold uppercase tracking-[0.15em]"
-            >
-              WH
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="Wise Heritage logo"
+              class="h-11 w-11 shrink-0"
+              width="44"
+              height="44"
+            />
             <div class="min-w-0">
               <span class="block truncate font-heading leading-none text-2xl"
                 >{{ siteConfig.brand }}</span

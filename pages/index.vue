@@ -180,6 +180,9 @@ import { useSiteContent } from '~/composables/useSiteContent.js'
 const { contactChannels, loadCompanyProfile, primaryStats, siteConfig } = useSiteContent()
 const { products, loadProducts } = usePublicProducts()
 
+// Fetch during SSR so the featured product section is in the initial HTML
+await loadProducts()
+
 const featuredHero = computed(() => products.value.find((product) => product.technicalSpecs.Brand === 'EMS') ?? products.value[0] ?? null)
 const featureGrid = computed(() => products.value.filter((product) => product.slug !== featuredHero.value?.slug).slice(0, 3))
 const pageRoot = ref(null)
@@ -267,7 +270,6 @@ const FilteredblogPosts = computed(() => {
 
 onMounted(() => {
   loadCompanyProfile()
-  loadProducts()
   if (!process.client || !pageRoot.value) return
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -321,12 +323,12 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
-const HOME_DESC = 'Wise Heritage is Malaysia\'s authorised EMS dental equipment distributor — AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment for dental clinics across Malaysia.'
+const HOME_DESC = 'Wise Heritage is Malaysia\'s authorised EMS dental equipment distributor — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) teeth cleaning equipment, and prophylaxis accessories for dental clinics nationwide.'
 
 useSeoMeta({
-  title: 'Authorised EMS Dental Equipment Distributor Malaysia',
+  title: 'EMS Dental Equipment Distributor Malaysia — AIRFLOW® & PIEZON®',
   description: () => siteConfig.value.description || HOME_DESC,
-  ogTitle: 'Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
+  ogTitle: 'Wise Heritage | EMS Dental Equipment Distributor Malaysia — AIRFLOW® & PIEZON®',
   ogDescription: () => siteConfig.value.description || HOME_DESC,
   ogUrl: BASE,
   ogType: 'website',

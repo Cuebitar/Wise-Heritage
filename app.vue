@@ -70,14 +70,14 @@ useHead({
             logo: {
               '@type': 'ImageObject',
               url: 'https://wiseheritage.com.my/logo.png',
-              width: 200,
-              height: 60,
+              width: 600,
+              height: 440,
             },
             telephone: '+60126419856',
             email: 'whdent3909@yahoo.com',
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'Lot 18, Jalan Astaka U8/82, Bukit Jelutong Business Centre',
+              streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara, 47301 Petaling Jaya, Selangor',
               addressLocality: 'Shah Alam',
               addressRegion: 'Selangor',
               postalCode: '40150',

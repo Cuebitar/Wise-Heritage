@@ -1,68 +1,28 @@
-import { collection, getDocs, query, where } from 'firebase/firestore'
+import { computed } from 'vue'
 
-const normalizeArray = (value) => Array.isArray(value) ? value : []
-const normalizeObject = (value) => value && typeof value === 'object' && !Array.isArray(value) ? value : {}
-
-const normalizeProduct = (docSnap) => {
-  const data = docSnap.data()
-  const technicalSpecs = normalizeObject(data.technicalSpecs)
-  const brand = data.brand || technicalSpecs.Brand || ''
-
-  return {
-    firestoreId: docSnap.id,
-    id: data.id || docSnap.id,
-    ...data,
-    brand,
-    category: data.category || 'Uncategorized',
-    subcategory: data.subcategory || '',
-    shortDescription: data.shortDescription || '',
-    standoutFeatures: normalizeArray(data.standoutFeatures),
-    practitionerBenefits: normalizeArray(data.practitionerBenefits),
-    images: normalizeArray(data.images),
-    documents: normalizeArray(data.documents),
-    faqs: normalizeArray(data.faqs),
-    relatedBlogIds: normalizeArray(data.relatedBlogIds),
-    technicalSpecs: {
-      ...technicalSpecs,
-      ...(brand ? { Brand: brand } : {}),
-    },
-  }
-}
-
+// Products are fetched from /api/products (server-rendered for SEO).
+// The fetch runs during SSR, gets inlined into the payload, and is reused
+// across client-side navigations — no per-page Firestore reads in the browser.
 export const usePublicProducts = () => {
-  const products = useState('public_products', () => [])
-  const pending = useState('public_products_pending', () => false)
-  const loaded = useState('public_products_loaded', () => false)
-  const error = useState('public_products_error', () => null)
+  const asyncData = useAsyncData(
+    'public_products',
+    () => $fetch('/api/products'),
+    { default: () => [] },
+  )
 
+  const { data: products, pending, error, status, refresh } = asyncData
+
+  const loaded = computed(() => status.value === 'success')
+
+  // Awaitable in <script setup> so SSR waits for products before rendering.
+  // { force: true } refetches (previous behavior kept for compatibility).
   const loadProducts = async ({ force = false } = {}) => {
-    if (!process.client || pending.value || (loaded.value && !force)) return products.value
-
-    pending.value = true
-    error.value = null
-
-    try {
-      const { $db } = useNuxtApp()
-      const snapshot = await getDocs(query(
-        collection($db, 'products'),
-        where('isPublished', '==', true),
-      ))
-
-      products.value = snapshot.docs
-        .map(normalizeProduct)
-        .sort((a, b) => {
-          const categorySort = a.category.localeCompare(b.category)
-          return categorySort || a.name.localeCompare(b.name)
-        })
-      loaded.value = true
-      return products.value
-    } catch (err) {
-      console.error('[usePublicProducts] Failed to load products:', err)
-      error.value = err
-      return products.value
-    } finally {
-      pending.value = false
+    if (force) {
+      await refresh()
+    } else {
+      await asyncData
     }
+    return products.value
   }
 
   const productBySlug = (slug) => products.value.find((product) => product.slug === slug)

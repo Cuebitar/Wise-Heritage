@@ -3,11 +3,9 @@
     <section class="shell">
       <div class="grid gap-8 lg:grid-cols-[0.92fr_1.08fr]">
         <div>
-          <h1 class="headline mt-6 max-w-3xl">Services</h1>
+          <h1 class="headline mt-6 max-w-3xl">EMS dental equipment — installation, training &amp; after-sales support.</h1>
           <p class="section-copy mt-3">
-            We support specification, deployment, team onboarding, service
-            contracts, and maintenance planning so equipment choices continue to
-            make sense long after purchase.
+            We support AIRFLOW® and PIEZON® system specification, deployment, team onboarding, service contracts, and maintenance planning so your EMS dental equipment continues to perform long after purchase.
           </p>
         </div>
       </div>
@@ -136,17 +134,17 @@ const malaysiaStates = [
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/services`
-const DESC = 'EMS dental equipment installation, operator training, preventive maintenance, and after-sales support from Malaysia\'s authorised dental prophylaxis equipment supplier.'
+const DESC = 'Full-service EMS dental equipment support in Malaysia — AIRFLOW® air polisher installation, PIEZON® ultrasonic scaler maintenance, Guided Biofilm Therapy operator training, and after-sales coordination from Wise Heritage.'
 
 useSeoMeta({
-  title: 'Services — EMS Dental Equipment Support Malaysia',
+  title: 'EMS Dental Equipment Services — Installation, Training & Support Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'Services | EMS Dental Equipment Support — Wise Heritage Malaysia',
+  ogTitle: 'EMS Dental Equipment Services | AIRFLOW® & PIEZON® Support — Wise Heritage Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
-  twitterTitle: 'Services | Wise Heritage',
+  twitterTitle: 'Dental Equipment Services | Wise Heritage Malaysia',
   twitterDescription: DESC,
   twitterImage: `${BASE}/og-image.png`,
 })

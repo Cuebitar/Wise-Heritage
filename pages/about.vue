@@ -5,8 +5,7 @@
       <p class="section-kicker">About us</p>
       <h1 class="headline mt-5 max-w-3xl">Malaysia's authorised EMS dental equipment distributor.</h1>
       <p class="section-copy mt-6 max-w-2xl">
-        Wise Heritage Sdn Bhd is a growing dental supplies company based in Petaling Jaya, Selangor — supporting
-        clinics across Malaysia with premium prophylaxis systems and dependable after-sales support.
+        Wise Heritage Sdn Bhd is Malaysia's sole authorised importer and distributor for EMS dental equipment — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, and Guided Biofilm Therapy accessories — supporting dental clinics nationwide with technical service and after-sales support.
       </p>
     </section>
 
@@ -110,17 +109,17 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/about`
-const DESC = 'Wise Heritage Sdn Bhd is Malaysia\'s sole authorised EMS dental equipment distributor — official EMS dealer supplying AIRFLOW® systems, PIEZON® scalers, and Guided Biofilm Therapy equipment since 1996.'
+const DESC = 'Wise Heritage Sdn Bhd is Malaysia\'s sole authorised EMS dental equipment distributor — supplying AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, and teeth cleaning equipment to dental clinics across Malaysia.'
 
 useSeoMeta({
-  title: 'About — Authorised EMS Dental Distributor Malaysia',
+  title: 'About — Authorised EMS Dental Equipment Distributor Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'About Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
+  ogTitle: 'About Wise Heritage | Authorised EMS AIRFLOW® & PIEZON® Distributor Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
-  twitterTitle: 'About Wise Heritage | EMS Dental Distributor Malaysia',
+  twitterTitle: 'About Wise Heritage | EMS Dental Equipment Distributor Malaysia',
   twitterDescription: DESC,
   twitterImage: `${BASE}/og-image.png`,
 })

@@ -170,6 +170,28 @@
         </div>
       </section>
 
+      <section v-if="product.faqs?.length" class="shell hidden">
+        <p class="section-kicker">Frequently asked questions</p>
+        <h2 class="mt-3 font-heading text-4xl">{{ product.name }} — questions answered</h2>
+        <div class="mt-8 space-y-3">
+          <details
+            v-for="faq in product.faqs"
+            :key="faq.faqId"
+            class="faq-item surface-panel overflow-hidden"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left select-none">
+              <span class="text-lg font-semibold leading-snug">{{ faq.question }}</span>
+              <span class="faq-chevron shrink-0 transition-transform duration-300">
+                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-sm leading-7 text-dental-secondary whitespace-pre-line">{{ faq.answer }}</p>
+          </details>
+        </div>
+      </section>
+
       <section v-if="relatedProducts.length" class="shell">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
@@ -222,7 +244,17 @@ import { useSiteContent } from '~/composables/useSiteContent.js'
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
 const { products, pending, loaded, error, loadProducts, productBySlug } = usePublicProducts()
+
+// Fetch during SSR so product content, meta tags, and JSON-LD are in the initial HTML
+await loadProducts()
+
 const product = computed(() => productBySlug(String(route.params.id)))
+
+// Unknown slug → real 404 status for crawlers, while keeping the friendly not-found UI
+if (import.meta.server && loaded.value && !product.value) {
+  setResponseStatus(useRequestEvent(), 404)
+}
+
 const selectedImageIndex = ref(0)
 const isCarouselPaused = ref(false)
 let carouselTimer
@@ -292,14 +324,14 @@ watch(
 
 onMounted(() => {
   loadCompanyProfile()
-  loadProducts()
   startCarousel()
 })
 onBeforeUnmount(stopCarousel)
 
 const heroSummary = computed(() => {
   if (!product.value) return ''
-  return `${product.value.shortDescription} Built for clinics that want cleaner workflow, stronger patient confidence, and dependable daily performance.`
+  const desc = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  return `${desc} Available from Wise Heritage — Malaysia's authorised EMS dental equipment distributor — with installation support, operator training, and after-sales service.`
 })
 
 const displayBrand = computed(() => product.value?.brand || product.value?.technicalSpecs?.Brand || 'Brand available on request')
@@ -328,19 +360,52 @@ const relatedProducts = computed(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
+const productDesc = computed(() => {
+  if (!product.value) return 'EMS dental equipment — Wise Heritage Malaysia'
+  const short = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  const cat = product.value.category ? `${product.value.category} ` : ''
+  return `${product.value.name} — EMS ${cat}dental equipment. ${short} Available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Contact for pricing and support.`
+})
+
+// Main keyword: product name + category + EMS, followed by sub keywords
+// covering dentist equipment, EMS equipment, and Malaysia-distributor terms.
+const productKeywords = computed(() => {
+  const subKeywords = [
+    'EMS dental equipment',
+    'EMS equipment Malaysia',
+    'dentist equipment',
+    'dental equipment Malaysia',
+    'dental clinic equipment',
+    'dental equipment supplier Malaysia',
+    'Guided Biofilm Therapy',
+    'Wise Heritage',
+  ]
+  if (!product.value) return subKeywords.join(', ')
+  const cleanName = product.value.name.replace(/[®™]/g, '')
+  const mainKeywords = [
+    `EMS ${cleanName}`,
+    product.value.category ? `${cleanName} ${product.value.category}` : '',
+    `${cleanName} Malaysia`,
+    product.value.category ? `EMS ${product.value.category}` : '',
+    product.value.subcategory ? product.value.subcategory.replace(/[®™]/g, '') : '',
+  ]
+  return [...new Set([...mainKeywords, ...subKeywords].filter(Boolean))].join(', ')
+})
+
 useSeoMeta({
-  title: () => (product.value ? product.value.name : 'Product'),
-  description: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  title: () => product.value ? `${product.value.name} | EMS Dental Equipment Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  description: () => productDesc.value,
+  keywords: () => productKeywords.value,
   ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
   ogType: 'website',
-  ogTitle: () => (product.value ? `${product.value.name} | EMS Dental Equipment Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage'),
-  ogDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  ogTitle: () => product.value ? `${product.value.name} | EMS ${product.value.category || 'Dental Equipment'} Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage Malaysia',
+  ogDescription: () => productDesc.value,
   ogImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
   },
-  twitterTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
-  twitterDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  twitterTitle: () => product.value ? `${product.value.name} | Wise Heritage Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  twitterDescription: () => productDesc.value,
   twitterImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
@@ -354,14 +419,28 @@ useHead({
       href: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
     },
   ],
-  script: [
-    {
+  // Getter so schema blocks are omitted entirely (no empty {} scripts) when absent
+  script: () => {
+    const primaryImage = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
+    return [
+    ...(product.value?.faqs?.length ? [{
+      type: 'application/ld+json',
+      key: 'faq-schema',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${BASE}/products/${product.value.slug}#faq`,
+        mainEntity: product.value.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }),
+    }] : []),
+    ...(product.value ? [{
       type: 'application/ld+json',
       key: 'product-schema',
-      innerHTML: () => {
-        if (!product.value) return '{}'
-        const primaryImage = product.value.images?.find(i => i.isPrimary) ?? product.value.images?.[0]
-        return JSON.stringify({
+      innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
             {
@@ -404,9 +483,18 @@ useHead({
               ],
             },
           ],
-        })
-      },
-    },
-  ],
+        }),
+      }] : []),
+    ]
+  },
 })
 </script>
+
+<style scoped>
+/* Remove native browser disclosure triangle */
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::marker { display: none; }
+
+/* Rotate chevron when FAQ is open */
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+</style>
