@@ -9,10 +9,10 @@ import { useFirebaseUpload } from '~/composables/useFirebaseUpload'
 
 // ─── Static catalogue data ───────────────────────────────────────────────────
 
-export const CATEGORIES = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+export const CATEGORIES = ['AIRFLOW® Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
 
 export const SUBCATEGORIES = {
-  'Prophylaxis Systems': ['AIRFLOW® Devices', 'GBT Devices', 'Mobile Stations'],
+  'AIRFLOW® Prophylaxis Systems': ['AIRFLOW® Devices', 'GBT Devices', 'Mobile Stations'],
   'Handpieces': ['AIRFLOW® Handpieces', 'PERIOFLOW® Nozzles', 'Portable Air Polishing'],
   'Scalers & Polishers': ['Powders', 'Ultrasonic Scaling'],
   'Accessories': [
@@ -23,7 +23,7 @@ export const SUBCATEGORIES = {
 
 // "—" placeholder signals admin to fill in; blocked on submit
 const SPEC_TEMPLATES = {
-  'Prophylaxis Systems': [
+  'AIRFLOW® Prophylaxis Systems': [
     { label: 'Water Tank Capacity', value: '—' },
     { label: 'Powder Capacity', value: '—' },
     { label: 'Compatible Handpieces', value: '—' },
@@ -63,7 +63,7 @@ const SPEC_TEMPLATES = {
 
 // Template Q&A pairs — answers are scaffolding for the admin to amend
 const FAQ_TEMPLATES = {
-  'Prophylaxis Systems': [
+  'AIRFLOW® Prophylaxis Systems': [
     { question: 'What powder types are compatible with this system?', answer: '[List compatible powders and applications]' },
     { question: 'How often does the water tank need to be refilled?', answer: '[Describe capacity and typical session duration]' },
     { question: 'Is this system suitable for subgingival treatment?', answer: '[Describe PERIOFLOW® nozzle compatibility and clinical indications]' },

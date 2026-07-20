@@ -207,7 +207,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 
-const categoryOrder = ['Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()
 
 // Fetch during SSR so the full catalog is in the initial HTML for crawlers

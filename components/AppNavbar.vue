@@ -34,7 +34,7 @@
               class="text-sm font-bold uppercase tracking-[0.18em] transition duration-300"
               :class="
                 isActive(link.to)
-                  ? 'text-[#9fe0d1]'
+                  ? (scrolled ? 'text-[#9fe0d1]' : 'text-dental-blue-dark')
                   : 'opacity-75 hover:opacity-100'
               "
             >
@@ -107,8 +107,8 @@
               class="block rounded-[1.2rem] px-4 py-3 text-sm font-bold uppercase tracking-[0.16em]"
               :class="
                 isActive(link.to)
-                  ? 'bg-white/10 text-[#9fe0d1]'
-                  : 'hover:bg-white/10'
+                  ? (scrolled ? 'bg-white/10 text-[#9fe0d1]' : 'bg-[rgba(19,54,74,0.08)] text-dental-blue-dark')
+                  : (scrolled ? 'hover:bg-white/10' : 'hover:bg-[rgba(19,54,74,0.06)]')
               "
               @click="menuOpen = false"
             >
@@ -145,7 +145,8 @@
  * Behaviour:
  *  - Starts with a light frosted-glass appearance; transitions to deep navy
  *    when the user scrolls past 20px (via the `scrolled` ref + passive scroll listener).
- *  - Active route detection: the active link is highlighted in teal (#9fe0d1).
+ *  - Active route detection: the active link is highlighted in dark navy on the
+ *    light navbar and teal (#9fe0d1) once scrolled into the dark navbar.
  *    `isActive()` matches exact paths for '/' and prefix matches for all other routes.
  *  - Mobile menu: toggled via `menuOpen` ref; collapses automatically when
  *    a nav link is tapped or the user navigates away.
