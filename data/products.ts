@@ -1972,7 +1972,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'Night Cleaner waterline decontamination solution for EMS AIRFLOW units',
   },
   'airflow-station': {
-    category: 'Prophylaxis Systems',
+    category: 'AIRFLOW® Prophylaxis Systems',
     subcategory: 'Mobile Stations',
     shortDescription: 'An ultra-compact mobile prophylaxis station that turns compatible AIRFLOW® devices into a tidy, 360-degree treatment companion.',
     standoutFeatures: [
@@ -2000,7 +2000,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW Station mobile prophylaxis cart with compact clinical storage',
   },
   'station-gbt-machine': {
-    category: 'Prophylaxis Systems',
+    category: 'AIRFLOW® Prophylaxis Systems',
     subcategory: 'Mobile Stations',
     shortDescription: 'A dedicated mobile station for the GBT Machine®, designed to improve ergonomics and make room-to-room movement feel effortless.',
     standoutFeatures: [
@@ -2448,7 +2448,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW Handy 3.0 portable plug-and-play air polishing handpiece',
   },
   'airflow-one': {
-    category: 'Prophylaxis Systems',
+    category: 'AIRFLOW® Prophylaxis Systems',
     subcategory: 'AIRFLOW® Devices',
     shortDescription: 'A streamlined EMS AIRFLOW® device for clinics that want high-precision biofilm and stain removal with intuitive controls and GBT-ready ergonomics.',
     standoutFeatures: [
@@ -2476,7 +2476,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'AIRFLOW One prophylaxis device with touch controls for GBT workflows',
   },
   'airflow-prophylaxis-master': {
-    category: 'Prophylaxis Systems',
+    category: 'AIRFLOW® Prophylaxis Systems',
     subcategory: 'GBT Devices',
     shortDescription: 'The original Swiss-made master platform for Guided Biofilm Therapy, combining AIRFLOW® MAX, PERIOFLOW® MAX, and PIEZON® NO PAIN technologies in one premium system.',
     standoutFeatures: [
@@ -2578,7 +2578,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     imageAltBase: 'EMS PIEZON 250 stand-alone ultrasonic scaler with Original Piezon LED handpiece',
   },
   'gbt-machine': {
-    category: 'Prophylaxis Systems',
+    category: 'AIRFLOW® Prophylaxis Systems',
     subcategory: 'GBT Devices',
     shortDescription: 'The new Swiss original for Guided Biofilm Therapy, built for a more connected, efficient, reliable, and patient-friendly prophylaxis experience.',
     standoutFeatures: [
@@ -2751,7 +2751,7 @@ export const products: Product[] = productsBase.map((product) => {
 
 export const categories: string[] = [
   'All',
-  'Prophylaxis Systems',
+  'AIRFLOW® Prophylaxis Systems',
   'Handpieces',
   'Scalers & Polishers',
   'Accessories',
