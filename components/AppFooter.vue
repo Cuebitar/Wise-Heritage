@@ -70,7 +70,7 @@
             <div class="mt-6 space-y-3">
               <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-primary !flex !w-full !justify-center !px-4 !py-3">Open WhatsApp</a>
               <!-- Secondary button with explicit white text for dark footer context -->
-              <NuxtLink to="/contact" class="btn-secondary !flex !w-full !justify-center !px-4 !py-3 !text-white !border-white/20 !bg-white/10">Use contact form</NuxtLink>
+              <NuxtLink to="/contact#contact-form" class="btn-secondary !flex !w-full !justify-center !px-4 !py-3 !text-white !border-white/20 !bg-white/10">Use contact form</NuxtLink>
             </div>
           </div>
         </div>

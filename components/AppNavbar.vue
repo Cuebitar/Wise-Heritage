@@ -1,6 +1,6 @@
 <template>
   <header class="fixed left-0 right-0 top-0 z-50">
-    <div class="shell pt-4">
+    <div class="shell pt-6 sm:pt-4">
       <div
         class="overflow-hidden border px-4 py-3 transition-all duration-300 sm:px-6 rounded-[2rem]"
         :class="[
@@ -50,7 +50,7 @@
               class="btn-secondary !px-5 !py-2.5"
               >WhatsApp</a
             >
-            <NuxtLink to="/contact" class="btn-primary !px-5 !py-2.5"
+            <NuxtLink to="/contact#contact-form" class="btn-primary !px-5 !py-2.5"
               >Enquire</NuxtLink
             >
           </div>
@@ -123,7 +123,7 @@
                 >WhatsApp</a
               >
               <NuxtLink
-                to="/contact"
+                to="/contact#contact-form"
                 class="btn-primary !px-4 !py-3 text-center"
                 @click="menuOpen = false"
                 >Enquire</NuxtLink
@@ -174,11 +174,11 @@ const navLinks = [
   { to: "/products", label: "Catalog" },
   { to: "/services", label: "Service" },
   { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/contact#contact-form", label: "Contact" },
 ];
 
 const isActive = (target) =>
-  route.path === target || (target !== "/" && route.path.startsWith(target));
+  route.path === target.split("#")[0] || (target !== "/" && route.path.startsWith(target.split("#")[0]));
 
 const onScroll = () => {
   scrolled.value = window.scrollY > 20;

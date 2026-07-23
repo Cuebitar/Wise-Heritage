@@ -7,6 +7,10 @@
           <p class="section-copy mt-3">
             We support AIRFLOW® and PIEZON® system specification, deployment, team onboarding, service contracts, and maintenance planning so your EMS dental equipment continues to perform long after purchase.
           </p>
+          <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+            <NuxtLink to="/contact#contact-form" class="btn-primary">Contact us</NuxtLink>
+            <NuxtLink to="/products" class="btn-secondary">Browse EMS products</NuxtLink>
+          </div>
         </div>
       </div>
     </section>
@@ -40,8 +44,11 @@
 
     <section class="shell mt-12">
       <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p class="section-copy max-w-xl">Ready to explore the EMS equipment range we support?</p>
-        <NuxtLink to="/products" class="line-link shrink-0">Browse EMS products →</NuxtLink>
+        <p class="section-copy max-w-xl">Ready to explore the EMS equipment range we support, or need help choosing the right setup?</p>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
+          <NuxtLink to="/products" class="line-link shrink-0">Browse EMS products →</NuxtLink>
+          <NuxtLink to="/contact#contact-form" class="line-link shrink-0">Contact us →</NuxtLink>
+        </div>
       </div>
     </section>
 
@@ -81,6 +88,7 @@
             <h2 class="mt-4 font-heading text-5xl">
               Supporting practices across Peninsular and East Malaysia.
             </h2>
+            <NuxtLink to="/contact#contact-form" class="btn-primary mt-8">Plan service support</NuxtLink>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 sm:grid-cols-2">
             <div

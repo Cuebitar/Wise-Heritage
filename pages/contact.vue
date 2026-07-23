@@ -19,7 +19,7 @@
         </div>
       </div>
 
-      <div class="surface-panel p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
+      <div id="contact-form" class="surface-panel scroll-mt-[calc(var(--nav-offset)+1.5rem)] p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
         <div>
           <h2 class="font-heading text-4xl">Enquiry form</h2>
           <Transition name="fade" mode="out-in">

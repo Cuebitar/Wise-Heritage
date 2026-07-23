@@ -10,6 +10,8 @@ export default defineCachedEventHandler(
         .where('isPublished', '==', true)
         .get()
 
+      // Comparison pages (pages/compare/) are intentionally left out of the sitemap for now —
+      // they're live for direct/preview access but not yet ready to be publicly discoverable.
       return snap.docs.map((doc) => {
         const data = doc.data()
         const slug = data.slug || doc.id

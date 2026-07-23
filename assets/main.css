@@ -18,8 +18,8 @@
   --whatsapp: #1fa866;
   --shadow-soft: 0 25px 70px rgba(16, 37, 50, 0.12);
   --shadow-hard: 0 35px 80px rgba(10, 33, 49, 0.18);
-  /* Fixed navbar: shell pt-4 + bar py-3 + h-11 row */
-  --nav-offset: calc(5rem + env(safe-area-inset-top, 0px));
+  /* Fixed navbar: shell pt-6 (mobile) + bar py-3 + h-11 row */
+  --nav-offset: calc(5.5rem + env(safe-area-inset-top, 0px));
 }
 
 @layer base {
@@ -29,6 +29,16 @@
 
   html {
     background: var(--bg);
+  }
+
+  /* Past 1440px the .shell container grows with the viewport (see .shell below),
+     so scale the root font-size up too — otherwise rem-based text stays fixed
+     while the layout around it widens, making everything read as too small on
+     large/4K monitors. Clamp keeps 16px below 1440px and grows smoothly to ~20px by 4K. */
+  @media (min-width: 1440px) {
+    html {
+      font-size: clamp(16px, 0.167vw + 13.6px, 20px);
+    }
   }
 
   body {
@@ -83,6 +93,25 @@
 @layer components {
   .shell {
     @apply mx-auto w-full max-w-7xl px-2 sm:px-4 lg:px-6;
+  }
+
+  /* Above 1440px, let content grow with the viewport instead of staying pinned
+     at the 1280px cap — keeps at least 80% of very wide screens filled. */
+  @media (min-width: 1440px) {
+    .shell {
+      max-width: 80vw;
+    }
+  }
+
+  /* Shared FAQ disclosure styling — used on product pages and comparison pages */
+  .faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-item summary::marker {
+    display: none;
+  }
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
   }
 
   .section-pad {
