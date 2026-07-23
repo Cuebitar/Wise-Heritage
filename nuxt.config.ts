@@ -80,7 +80,7 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#13364a' },
         // Default Open Graph fallbacks — overridden per page via useSeoMeta
-        { property: 'og:image', content: 'https://wiseheritage.com.my/og-image.png' },
+        { property: 'og:image', content: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
         { property: 'og:image:alt', content: 'Wise Heritage — EMS Dental distributor in Malaysia' },
@@ -88,7 +88,7 @@ export default defineNuxtConfig({
         { property: 'og:type', content: 'website' },
         // Twitter / X Card defaults
         { name: 'twitter:card', content: 'summary_large_image' },
-        { name: 'twitter:image', content: 'https://wiseheritage.com.my/og-image.png' },
+        { name: 'twitter:image', content: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },

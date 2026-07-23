@@ -147,10 +147,10 @@ useSeoMeta({
   ogType: 'website',
   ogTitle: 'About Wise Heritage | Authorised EMS AIRFLOW® & PIEZON® Distributor Malaysia',
   ogDescription: DESC,
-  ogImage: `${BASE}/og-image.png`,
+  ogImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
   twitterTitle: 'About Wise Heritage | EMS Dental Equipment Distributor Malaysia',
   twitterDescription: DESC,
-  twitterImage: `${BASE}/og-image.png`,
+  twitterImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
 })
 
 useHead({

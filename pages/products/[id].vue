@@ -363,13 +363,13 @@ useSeoMeta({
   ogDescription: () => productDesc.value,
   ogImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
-    return img?.url ?? `${BASE}/og-image.png`
+    return img?.url ?? 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015'
   },
   twitterTitle: () => product.value ? `${product.value.name} | Wise Heritage Malaysia` : 'EMS Dental Equipment | Wise Heritage',
   twitterDescription: () => productDesc.value,
   twitterImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
-    return img?.url ?? `${BASE}/og-image.png`
+    return img?.url ?? 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015'
   },
 })
 

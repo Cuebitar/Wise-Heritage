@@ -35,10 +35,12 @@ dist-ssr
 .env
 .env.*
 !.env.example
-public
 
 .agents
 .claude
 # Emulator exports (generated files, not source)
 scripts/emulator-export.json
 emulator-data/
+
+# Product PDFs are hosted on Firebase Storage, not served from /public
+public/documents/**/*.pdf

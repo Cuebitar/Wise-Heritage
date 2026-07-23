@@ -1,0 +1,31 @@
+{
+  "name": "Wise Heritage",
+  "short_name": "Wise Heritage",
+  "description": "Malaysia's authorised EMS dental equipment distributor — AIRFLOW® and PIEZON® systems",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#07151f",
+  "theme_color": "#13364a",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
