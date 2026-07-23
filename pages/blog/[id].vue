@@ -22,7 +22,7 @@
 
         <div class="mt-10 flex flex-col gap-4 sm:flex-row">
           <NuxtLink to="/blog" class="btn-secondary">Back to Blog Listing</NuxtLink>
-          <NuxtLink to="/contact" class="btn-primary">Talk to the team</NuxtLink>
+          <NuxtLink to="/contact#contact-form" class="btn-primary">Talk to the team</NuxtLink>
         </div>
       </div>
     </section>

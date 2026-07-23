@@ -1,6 +1,6 @@
 <template>
   <header class="fixed left-0 right-0 top-0 z-50">
-    <div class="shell pt-4">
+    <div class="shell pt-6 sm:pt-4">
       <div
         class="overflow-hidden border px-4 py-3 transition-all duration-300 sm:px-6 rounded-[2rem]"
         :class="[
@@ -11,11 +11,13 @@
       >
         <div class="flex items-center justify-between gap-4">
           <NuxtLink to="/" class="flex min-w-0 items-center gap-3">
-            <div
-              class="flex h-11 w-11 items-center justify-center rounded-full border border-current/15 text-sm font-extrabold uppercase tracking-[0.15em]"
-            >
-              WH
-            </div>
+            <img
+              src="/favicon.svg"
+              alt="Wise Heritage logo"
+              class="h-11 w-11 shrink-0"
+              width="44"
+              height="44"
+            />
             <div class="min-w-0">
               <span class="block truncate font-heading leading-none text-2xl"
                 >{{ siteConfig.brand }}</span
@@ -32,7 +34,7 @@
               class="text-sm font-bold uppercase tracking-[0.18em] transition duration-300"
               :class="
                 isActive(link.to)
-                  ? 'text-[#9fe0d1]'
+                  ? (scrolled ? 'text-[#9fe0d1]' : 'text-dental-blue-dark')
                   : 'opacity-75 hover:opacity-100'
               "
             >
@@ -48,7 +50,7 @@
               class="btn-secondary !px-5 !py-2.5"
               >WhatsApp</a
             >
-            <NuxtLink to="/contact" class="btn-primary !px-5 !py-2.5"
+            <NuxtLink to="/contact#contact-form" class="btn-primary !px-5 !py-2.5"
               >Enquire</NuxtLink
             >
           </div>
@@ -105,8 +107,8 @@
               class="block rounded-[1.2rem] px-4 py-3 text-sm font-bold uppercase tracking-[0.16em]"
               :class="
                 isActive(link.to)
-                  ? 'bg-white/10 text-[#9fe0d1]'
-                  : 'hover:bg-white/10'
+                  ? (scrolled ? 'bg-white/10 text-[#9fe0d1]' : 'bg-[rgba(19,54,74,0.08)] text-dental-blue-dark')
+                  : (scrolled ? 'hover:bg-white/10' : 'hover:bg-[rgba(19,54,74,0.06)]')
               "
               @click="menuOpen = false"
             >
@@ -121,7 +123,7 @@
                 >WhatsApp</a
               >
               <NuxtLink
-                to="/contact"
+                to="/contact#contact-form"
                 class="btn-primary !px-4 !py-3 text-center"
                 @click="menuOpen = false"
                 >Enquire</NuxtLink
@@ -143,7 +145,8 @@
  * Behaviour:
  *  - Starts with a light frosted-glass appearance; transitions to deep navy
  *    when the user scrolls past 20px (via the `scrolled` ref + passive scroll listener).
- *  - Active route detection: the active link is highlighted in teal (#9fe0d1).
+ *  - Active route detection: the active link is highlighted in dark navy on the
+ *    light navbar and teal (#9fe0d1) once scrolled into the dark navbar.
  *    `isActive()` matches exact paths for '/' and prefix matches for all other routes.
  *  - Mobile menu: toggled via `menuOpen` ref; collapses automatically when
  *    a nav link is tapped or the user navigates away.
@@ -171,11 +174,11 @@ const navLinks = [
   { to: "/products", label: "Catalog" },
   { to: "/services", label: "Service" },
   { to: "/blog", label: "Blog" },
-  { to: "/contact", label: "Contact" },
+  { to: "/contact#contact-form", label: "Contact" },
 ];
 
 const isActive = (target) =>
-  route.path === target || (target !== "/" && route.path.startsWith(target));
+  route.path === target.split("#")[0] || (target !== "/" && route.path.startsWith(target.split("#")[0]));
 
 const onScroll = () => {
   scrolled.value = window.scrollY > 20;

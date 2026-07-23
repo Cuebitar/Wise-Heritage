@@ -41,7 +41,7 @@ export const siteConfig = {
   subbrand: 'EMS Clinical Systems',
   legalName: 'Wise Heritage Sdn Bhd',
   description:
-    'Wise Heritage is a Malaysia-based dental equipment distributor and EMS-focused clinical partner, connecting practices with premium prophylaxis systems, service support, and procurement guidance.',
+    'Wise Heritage is Malaysia\'s authorised EMS dental equipment distributor — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, and prophylaxis accessories for dental clinics across Malaysia.',
   aboutDescription:
     'Wise Heritage positions itself as the specialist layer between ambitious clinics and high-performance equipment. We focus on EMS systems, clinical planning, and after-sales service that stays close to the realities of treatment-room operations.',
   domain: 'https://wiseheritage.com.my',
@@ -52,9 +52,9 @@ export const siteConfig = {
   mobile: '+6012-6419856',
   whatsappPrefillMessage: 'Hello Wise Heritage, I would like to enquire about your EMS dental equipment.',
   addressLines: [
-    'Lot 18, Jalan Astaka U8/82',
-    'Bukit Jelutong Business Centre',
-    '40150 Shah Alam, Selangor',
+    'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX',
+    'Ara Damansara',
+    '47301 Petaling Jaya, Selangor',
   ],
   businessHours: [
     'Monday to Friday, 9:00am to 6:00pm',

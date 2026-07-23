@@ -20,7 +20,7 @@
       :href="siteConfig.whatsappLink"
       target="_blank"
       rel="noopener"
-      class="fixed bottom-5 right-5 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_20px_40px_rgba(31,168,102,0.35)] transition duration-300 hover:-translate-y-1"
+      class="fixed bottom-7 right-6 z-50 inline-flex h-14 w-14 items-center justify-center rounded-full text-white shadow-[0_20px_40px_rgba(31,168,102,0.35)] transition duration-300 hover:-translate-y-1 sm:bottom-5 sm:right-5"
       style="background: linear-gradient(135deg, #1fa866, #138a54)"
       title="Enquire on WhatsApp"
       aria-label="Enquire on WhatsApp"
@@ -70,14 +70,14 @@ useHead({
             logo: {
               '@type': 'ImageObject',
               url: 'https://wiseheritage.com.my/logo.png',
-              width: 200,
-              height: 60,
+              width: 600,
+              height: 440,
             },
             telephone: '+60126419856',
             email: 'whdent3909@yahoo.com',
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'Lot 18, Jalan Astaka U8/82, Bukit Jelutong Business Centre',
+              streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara, 47301 Petaling Jaya, Selangor',
               addressLocality: 'Shah Alam',
               addressRegion: 'Selangor',
               postalCode: '40150',

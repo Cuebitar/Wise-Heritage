@@ -37,20 +37,22 @@ export default defineNuxtConfig({
     groups: [
       {
         userAgent: ['*'],
-        disallow: [
-          '/login',
-          '/admin-password',
-          '/admin-profile',
-          '/admin-product/',
-          '/admin/',
-        ],
+        disallow: ['/login', '/admin-password', '/admin-profile', '/admin-product', '/admin/'],
       },
-      // Block AI training crawlers — allow ClaudeBot + PerplexityBot for AI search citations
-      { userAgent: ['GPTBot'], disallow: ['/'] },
-      { userAgent: ['Google-Extended'], disallow: ['/'] },
+      { userAgent: ['GPTBot'], allow: ['/'] },
+      { userAgent: ['OAI-SearchBot'], allow: ['/'] },
+      { userAgent: ['Google-Extended'], allow: ['/'] },
+      { userAgent: ['ClaudeBot'], allow: ['/'] },
+      { userAgent: ['PerplexityBot'], allow: ['/'] },
+      // Training-only crawlers — no citation value
+      { userAgent: ['CCBot'], disallow: ['/'] },
       { userAgent: ['Bytespider'], disallow: ['/'] },
+      { userAgent: ['cohere-ai'], disallow: ['/'] },
+      { userAgent: ['anthropic-ai'], disallow: ['/'] },
     ],
+    sitemap: 'https://wiseheritage.com.my/sitemap.xml',
   },
+
   css: ['~/assets/main.css'],
 
   runtimeConfig: {
@@ -101,6 +103,7 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
         },
         // Favicons — place these files in /public/
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },

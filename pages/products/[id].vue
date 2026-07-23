@@ -2,133 +2,98 @@
   <div class="section-pad">
     <div v-if="product" class="space-y-5">
       <section class="shell">
-        <nav class="flex flex-wrap items-center gap-2 text-sm font-bold uppercase tracking-[0.16em] text-dental-secondary">
+        <nav class="flex flex-wrap items-center gap-1.5 text-[0.65rem] font-bold uppercase tracking-[0.1em] text-dental-secondary sm:gap-2 sm:text-sm sm:tracking-[0.16em]">
           <NuxtLink to="/" class="transition hover:text-dental-blue-dark">Home</NuxtLink>
           <span>/</span>
           <NuxtLink to="/products" class="transition hover:text-dental-blue-dark">Catalog</NuxtLink>
           <span>/</span>
-          <NuxtLink :to="`/products?category=${encodeURIComponent(product.category)}`" class="transition hover:text-dental-blue-dark">{{ product.category }}</NuxtLink>
+          <NuxtLink :to="`/products#${categoryId(product.category)}`" class="transition hover:text-dental-blue-dark">{{ product.category }}</NuxtLink>
           <span>/</span>
           <span class="text-dental-blue-dark">{{ product.name }}</span>
         </nav>
       </section>
 
       <section class="shell">
-        <div class="hero-grid items-stretch">
-          <div class="surface-panel-dark relative overflow-hidden p-8 sm:p-10">
-            <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(159,224,209,0.16),transparent_38%)]"></div>
-            <div class="relative flex h-full min-h-[28rem] flex-col justify-between">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">{{ product.subcategory || 'Clinical Series' }}</p>
-                <h1 class="mt-5 max-w-xl font-heading text-6xl leading-[0.92]">{{ product.name }}</h1>
-                <p class="mt-5 max-w-lg text-sm leading-7 text-white/70">{{ heroSummary }}</p>
+        <div class="product-hero-grid overflow-hidden rounded-[2rem] border border-[rgba(19,54,74,0.1)] bg-white/70 shadow-card backdrop-blur">
+          <!-- Title first in visual order so the product name is always visible without scrolling past the image — especially on tablet, where the grid stacks to one column.
+               The description sits in its own block placed after the image on mobile/tablet, but rejoins the title visually on desktop where both columns are visible at once. -->
+          <div class="hero-title-block flex flex-col p-5 pb-0 sm:p-7 sm:pb-0 lg:p-9 lg:pb-0">
+            <div class="flex flex-wrap gap-2">
+              <span class="rounded-full bg-[rgba(46,140,139,0.1)] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-dental-blue-dark">{{ product.category }}</span>
+              <span v-if="product.subcategory" class="rounded-full bg-[rgba(207,166,109,0.16)] px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-dental-blue-dark">{{ product.subcategory }}</span>
+            </div>
+
+            <h1 class="mt-4 font-heading text-3xl leading-[0.98] tracking-[-0.03em] text-dental-blue-dark sm:text-4xl lg:text-6xl">{{ product.name }}</h1>
+            <p class="mt-4 hidden max-w-2xl text-sm leading-7 text-dental-secondary sm:text-base lg:block">{{ heroSummary }}</p>
+          </div>
+
+          <div class="hero-media-block bg-white p-4 pt-3 sm:p-6 sm:pt-4 lg:p-7">
+            <div class="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-[rgba(19,54,74,0.08)] bg-[#f8f5ef] sm:aspect-square">
+              <img
+                :src="selectedProductImage?.url || '/logo.svg'"
+                :alt="selectedProductImage?.alt || product.name"
+                class="h-full w-full object-contain p-5 sm:p-7"
+                loading="eager"
+              />
+              <div class="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-bold uppercase tracking-[0.14em] text-dental-blue-dark shadow-card">
+                {{ productImages.length ? `${selectedImageIndex + 1} / ${productImages.length}` : 'Preview' }}
               </div>
-              <div class="mt-10 grid gap-4 sm:grid-cols-2">
-                <div class="rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
-                  <p class="text-sm font-bold uppercase tracking-[0.16em] text-white/48">Pricing</p>
-                  <p class="mt-4 font-heading text-4xl">Contact for pricing</p>
-                </div>
-                <div class="rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
-                  <p class="text-sm font-bold uppercase tracking-[0.16em] text-white/48">Brand</p>
-                  <p class="mt-4 font-heading text-4xl">{{ displayBrand }}</p>
-                </div>
+              <div v-if="productImages.length > 1" class="absolute inset-x-3 top-1/2 flex -translate-y-1/2 items-center justify-between">
+                <button type="button" class="product-gallery-control" aria-label="Show previous product image" @click="showPreviousImage">‹</button>
+                <button type="button" class="product-gallery-control" aria-label="Show next product image" @click="showNextImage">›</button>
               </div>
+            </div>
+
+            <div v-if="productImages.length > 1" class="mt-4 flex gap-3 overflow-x-auto pb-1">
+              <button
+                v-for="(image, index) in productImages"
+                :key="`${image.url}-${index}`"
+                type="button"
+                class="h-16 w-16 shrink-0 overflow-hidden rounded-[1rem] border bg-white p-2 transition duration-300 hover:border-dental-blue sm:h-24 sm:w-24"
+                :class="selectedImageIndex === index ? 'border-dental-blue shadow-[0_0_0_2px_rgba(46,140,139,0.18)]' : 'border-[rgba(19,54,74,0.1)]'"
+                :aria-label="`Show product image ${index + 1}`"
+                @click="selectedImageIndex = index"
+              >
+                <img :src="image.url" :alt="image.alt" class="h-full w-full object-contain" loading="lazy" />
+              </button>
             </div>
           </div>
 
-          <div class="surface-panel relative overflow-hidden p-8 sm:p-10">
-            <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">Direct enquiry</p>
-            <h2 class="mt-5 font-heading text-5xl">Speak with our sales team when this product moves from interest to shortlist.</h2>
-            <div class="mt-8 space-y-4">
-              <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-primary !flex !w-full">Enquire on WhatsApp</a>
-              <a :href="`mailto:${siteConfig.contactEmail || siteConfig.email}?subject=${encodeURIComponent(`Enquiry for ${product.name}`)}`" class="btn-secondary !flex !w-full">Send by email</a>
-              <NuxtLink to="/contact" class="btn-secondary !flex !w-full">Use contact form</NuxtLink>
+          <!-- Description repeats here for mobile/tablet, appearing after the image; hidden on desktop where it already reads under the title -->
+          <p class="hero-description-block px-5 text-sm leading-7 text-dental-secondary sm:px-7 sm:text-base lg:hidden">{{ heroSummary }}</p>
+
+          <div class="hero-details-block flex flex-col p-5 pt-4 sm:p-7 sm:pt-4 lg:p-9 lg:pt-0">
+            <div class="mt-6 border-y border-[rgba(19,54,74,0.1)] py-5">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-dental-secondary">Pricing</p>
+              <p class="mt-2 font-heading text-4xl leading-none text-dental-blue-dark sm:text-5xl">Contact for pricing</p>
+              <p class="mt-2 text-sm leading-6 text-dental-secondary">Request a quote with product guidance, delivery planning, training, and after-sales support.</p>
             </div>
-            <div class="mt-8 grid gap-4 sm:grid-cols-2">
-              <div class="rounded-[1.4rem] border border-[rgba(19,54,74,0.1)] bg-white/70 p-4">
-                <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-secondary">Trust</p>
-                <p class="mt-2 text-sm leading-6 text-dental-secondary">Official sourcing guidance and after-sales coordination.</p>
-              </div>
-              <div class="rounded-[1.4rem] border border-[rgba(19,54,74,0.1)] bg-white/70 p-4">
-                <p class="text-sm font-bold uppercase tracking-[0.16em] text-dental-secondary">Support</p>
-                <p class="mt-2 text-sm leading-6 text-dental-secondary">Training, and service contract options.</p>
+
+            <div class="mt-5 grid gap-3 sm:grid-cols-2">
+              <div v-for="item in heroInfoRows" :key="item.label" class="rounded-[1.2rem] border border-[rgba(19,54,74,0.09)] bg-white/72 px-4 py-3">
+                <p class="text-xs font-bold uppercase tracking-[0.14em] text-dental-secondary">{{ item.label }}</p>
+                <p class="mt-1.5 text-sm font-bold text-dental-blue-dark">{{ item.value }}</p>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      <section v-if="productImages.length" class="shell">
-        <div class="dashboard-carousel overflow-hidden">
-          <div
-            class="grid min-h-[34rem] gap-0 lg:grid-cols-[1.22fr_0.78fr]"
-            @mouseenter="pauseCarousel"
-            @mouseleave="resumeCarousel"
-            @focusin="pauseCarousel"
-            @focusout="resumeCarousel"
-          >
-            <figure class="dashboard-carousel-stage">
-              <div class="dashboard-grid-glow"></div>
-              <div class="dashboard-orb dashboard-orb-one"></div>
-              <div class="dashboard-orb dashboard-orb-two"></div>
+            <div class="mt-6 grid gap-3 sm:grid-cols-3">
+              <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-primary !flex !justify-center">WhatsApp</a>
+              <NuxtLink to="/contact#contact-form" class="btn-secondary !flex !justify-center">Contact form</NuxtLink>
+              <a :href="`mailto:${siteConfig.contactEmail || siteConfig.email}?subject=${encodeURIComponent(`Enquiry for ${product.name}`)}`" class="btn-secondary !flex !justify-center">Email</a>
+            </div>
 
-              <div class="dashboard-slide-row">
-                <div
-                  v-for="(image, index) in carouselShowcaseImages"
-                  :key="`${image.url}-dashboard-slide-${index}-${selectedImageIndex}`"
-                  class="dashboard-slide"
-                  :class="[
-                    index === 1 ? 'dashboard-slide-main' : 'dashboard-slide-side',
-                    index === 0 ? 'dashboard-slide-left' : '',
-                    index === 2 ? 'dashboard-slide-right' : '',
-                  ]"
-                >
-                  <div class="dashboard-slide-shine"></div>
-                  <div class="dashboard-slide-media">
-                    <img :src="image.url" :alt="image.alt" class="dashboard-product-image" :loading="index === 1 ? 'eager' : 'lazy'" />
-                  </div>
-                </div>
+            <div class="mt-6 grid gap-3 text-sm leading-6 text-dental-secondary sm:grid-cols-3">
+              <div class="flex items-start gap-2">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-dental-blue"></span>
+                <span>Official sourcing guidance</span>
               </div>
-
-              <div v-if="productImages.length > 1" class="absolute inset-x-5 top-1/2 z-20 flex -translate-y-1/2 items-center justify-between">
-                <button type="button" class="carousel-control" aria-label="Show previous product image" @click="showPreviousImage">‹</button>
-                <button type="button" class="carousel-control" aria-label="Show next product image" @click="showNextImage">›</button>
+              <div class="flex items-start gap-2">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-dental-blue"></span>
+                <span>Installation and onboarding</span>
               </div>
-            </figure>
-
-            <div class="flex flex-col justify-between p-7 sm:p-9">
-              <div>
-                <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#8fe8ff]">{{ product.category }}</p>
-                <h2 class="mt-4 font-heading text-5xl leading-[0.95] text-white">{{ product.name }}</h2>
-                <p class="mt-4 text-sm leading-7 text-white/70">
-                  {{ product.shortDescription }}
-                </p>
-              </div>
-
-              <div class="mt-8">
-                <div v-if="productImages.length > 1" class="mt-4 flex flex-wrap gap-2">
-                  <button
-                    v-for="(_, index) in productImages"
-                    :key="`image-dot-${index}`"
-                    type="button"
-                    class="h-2.5 rounded-full transition-all duration-300"
-                    :class="selectedImageIndex === index ? 'w-9 bg-[#8fe8ff] shadow-[0_0_18px_rgba(143,232,255,0.75)]' : 'w-2.5 hover:w-5 bg-white/70 hover:bg-white/45'"
-                    :aria-label="`Show product image ${index + 1}`"
-                    @click="selectedImageIndex = index"
-                  />
-                </div>
-                <div class="mt-5 grid max-h-[18rem] grid-cols-3 gap-3 overflow-y-auto pr-1 sm:grid-cols-4 lg:grid-cols-3">
-                  <button
-                    v-for="(image, index) in productImages"
-                    :key="`${image.url}-${index}`"
-                    type="button"
-                    class="group aspect-square overflow-hidden rounded-[1.15rem] border bg-white/8 p-2 transition duration-300 hover:border-[#8fe8ff]"
-                    :class="selectedImageIndex === index ? 'border-[#8fe8ff] shadow-[0_0_30px_rgba(143,232,255,0.22)]' : 'border-white/10'"
-                    @click="selectedImageIndex = index"
-                  >
-                    <img :src="image.url" :alt="image.alt" class="h-full w-full object-contain transition duration-300" loading="lazy" />
-                  </button>
-                </div>
+              <div class="flex items-start gap-2">
+                <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-dental-blue"></span>
+                <span>Local after-sales support</span>
               </div>
             </div>
           </div>
@@ -145,8 +110,8 @@
         </div>
       </section>
 
-      <section class="shell">
-        <div class="grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
+      <section class="shell mt-10 sm:mt-0">
+        <div class="grid gap-6 sm:gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <div class="surface-panel p-7">
             <p class="section-kicker">Technical specifications</p>
             <div class="mt-6 space-y-4">
@@ -170,21 +135,61 @@
         </div>
       </section>
 
-      <section v-if="relatedProducts.length" class="shell">
+      <section v-if="product.faqs?.length" class="shell hidden">
+        <p class="section-kicker">Frequently asked questions</p>
+        <h2 class="mt-3 font-heading text-4xl">{{ product.name }} — questions answered</h2>
+        <div class="mt-8 space-y-3">
+          <details
+            v-for="faq in product.faqs"
+            :key="faq.faqId"
+            class="faq-item surface-panel overflow-hidden"
+          >
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left select-none">
+              <span class="text-lg font-semibold leading-snug">{{ faq.question }}</span>
+              <span class="faq-chevron shrink-0 transition-transform duration-300">
+                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <polyline points="6 9 12 15 18 9" />
+                </svg>
+              </span>
+            </summary>
+            <p class="px-6 pb-6 text-sm leading-7 text-dental-secondary whitespace-pre-line">{{ faq.answer }}</p>
+          </details>
+        </div>
+      </section>
+
+      <section v-if="relatedProducts.length" class="shell pt-8 sm:mt-0">
         <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
             <p class="section-kicker">Related products</p>
             <h2 class="mt-3 font-heading text-4xl">Explore adjacent systems</h2>
           </div>
-          <NuxtLink :to="`/products?category=${encodeURIComponent(product.category)}`" class="line-link">View category →</NuxtLink>
+          <NuxtLink :to="`/products#${categoryId(product.category)}`" class="line-link">View category →</NuxtLink>
         </div>
-        <div class="mt-8 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div class="mt-8 grid gap-6 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
           <NuxtLink v-for="related in relatedProducts" :key="related.slug" :to="`/products/${related.slug}`" class="surface-panel p-6">
             <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ related.category }}</p>
             <h3 class="mt-5 text-3xl">{{ related.name }}</h3>
             <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ related.shortDescription }}</p>
             <p class="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-dark">Contact for pricing</p>
           </NuxtLink>
+        </div>
+      </section>
+
+      <!-- CTA -->
+      <section class="shell mt-16">
+        <div class="surface-panel-dark p-8 text-center sm:p-12">
+          <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-light">Excellence beyond equipment</p>
+          <h2 class="headline mx-auto mt-4 max-w-3xl text-white">We don't simply supply dental technology — we build lasting partnerships.</h2>
+          <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
+            Ready to bring modern prophylaxis to your practice? Explore the EMS range, or talk to our team about consultation, training, and support.
+          </p>
+          <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+            <NuxtLink to="/products" class="btn-primary">Browse EMS Catalog</NuxtLink>
+            <NuxtLink to="/contact#contact-form" class="btn-secondary !border-white/15 !bg-white/10 !text-white">Contact Us</NuxtLink>
+          </div>
+          <p class="mt-8 text-sm font-bold uppercase tracking-[0.18em] text-white/50">
+            Empowering modern dental prophylaxis. Elevating every smile.
+          </p>
         </div>
       </section>
     </div>
@@ -214,7 +219,7 @@
 </template>
 
 <script setup>
-import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useHead, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
@@ -222,23 +227,25 @@ import { useSiteContent } from '~/composables/useSiteContent.js'
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
 const { products, pending, loaded, error, loadProducts, productBySlug } = usePublicProducts()
+
+// Fetch during SSR so product content, meta tags, and JSON-LD are in the initial HTML
+await loadProducts()
+
 const product = computed(() => productBySlug(String(route.params.id)))
+
+// Unknown slug → real 404 status for crawlers, while keeping the friendly not-found UI
+if (import.meta.server && loaded.value && !product.value) {
+  setResponseStatus(useRequestEvent(), 404)
+}
+
 const selectedImageIndex = ref(0)
-const isCarouselPaused = ref(false)
-let carouselTimer
 
 const productImages = computed(() => {
   if (!product.value) return []
-  return product.value.images.filter((image) => image.url && !image.url.endsWith('/null'))
+  return (product.value.images ?? []).filter((image) => image.url && !image.url.endsWith('/null'))
 })
 
-const carouselShowcaseImages = computed(() => {
-  if (!productImages.value.length) return []
-  return [-1, 0, 1].map((offset) => {
-    const imageIndex = (selectedImageIndex.value + offset + productImages.value.length) % productImages.value.length
-    return productImages.value[imageIndex]
-  })
-})
+const selectedProductImage = computed(() => productImages.value[selectedImageIndex.value] ?? null)
 
 const showPreviousImage = () => {
   if (!productImages.value.length) return
@@ -250,59 +257,45 @@ const showNextImage = () => {
   selectedImageIndex.value = (selectedImageIndex.value + 1) % productImages.value.length
 }
 
-const startCarousel = () => {
-  if (carouselTimer || productImages.value.length < 2) return
-  carouselTimer = setInterval(() => {
-    if (!isCarouselPaused.value) {
-      showNextImage()
-    }
-  }, 4500)
-}
-
-const stopCarousel = () => {
-  if (!carouselTimer) return
-  clearInterval(carouselTimer)
-  carouselTimer = undefined
-}
-
-const pauseCarousel = () => {
-  isCarouselPaused.value = true
-}
-
-const resumeCarousel = () => {
-  isCarouselPaused.value = false
-}
+const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
 watch(
   () => product.value?.slug,
   () => {
     selectedImageIndex.value = 0
-    stopCarousel()
-    startCarousel()
   },
 )
 
 watch(
   () => productImages.value.length,
-  () => {
-    stopCarousel()
-    startCarousel()
+  (length) => {
+    if (selectedImageIndex.value >= length) {
+      selectedImageIndex.value = 0
+    }
   },
 )
 
 onMounted(() => {
   loadCompanyProfile()
-  loadProducts()
-  startCarousel()
 })
-onBeforeUnmount(stopCarousel)
 
 const heroSummary = computed(() => {
   if (!product.value) return ''
-  return `${product.value.shortDescription} Built for clinics that want cleaner workflow, stronger patient confidence, and dependable daily performance.`
+  const desc = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  return `${desc} Available from Wise Heritage — Malaysia's authorised EMS dental equipment distributor — with installation support, operator training, and after-sales service.`
 })
 
 const displayBrand = computed(() => product.value?.brand || product.value?.technicalSpecs?.Brand || 'Brand available on request')
+
+const heroInfoRows = computed(() => {
+  if (!product.value) return []
+  return [
+    { label: 'Brand', value: displayBrand.value },
+    { label: 'Category', value: product.value.category || 'Dental equipment' },
+    { label: 'Availability', value: 'Quote and support by request' },
+    { label: 'Support', value: 'Training, service, and guidance' },
+  ]
+})
 
 const combinedFeatures = computed(() => {
   if (!product.value) return []
@@ -328,19 +321,52 @@ const relatedProducts = computed(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
+const productDesc = computed(() => {
+  if (!product.value) return 'EMS dental equipment — Wise Heritage Malaysia'
+  const short = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  const cat = product.value.category ? `${product.value.category} ` : ''
+  return `${product.value.name} — EMS ${cat}dental equipment. ${short} Available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Contact for pricing and support.`
+})
+
+// Main keyword: product name + category + EMS, followed by sub keywords
+// covering dentist equipment, EMS equipment, and Malaysia-distributor terms.
+const productKeywords = computed(() => {
+  const subKeywords = [
+    'EMS dental equipment',
+    'EMS equipment Malaysia',
+    'dentist equipment',
+    'dental equipment Malaysia',
+    'dental clinic equipment',
+    'dental equipment supplier Malaysia',
+    'Guided Biofilm Therapy',
+    'Wise Heritage',
+  ]
+  if (!product.value) return subKeywords.join(', ')
+  const cleanName = product.value.name.replace(/[®™]/g, '')
+  const mainKeywords = [
+    `EMS ${cleanName}`,
+    product.value.category ? `${cleanName} ${product.value.category}` : '',
+    `${cleanName} Malaysia`,
+    product.value.category ? `EMS ${product.value.category}` : '',
+    product.value.subcategory ? product.value.subcategory.replace(/[®™]/g, '') : '',
+  ]
+  return [...new Set([...mainKeywords, ...subKeywords].filter(Boolean))].join(', ')
+})
+
 useSeoMeta({
-  title: () => (product.value ? product.value.name : 'Product'),
-  description: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  title: () => product.value ? `${product.value.name} | EMS Dental Equipment Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  description: () => productDesc.value,
+  keywords: () => productKeywords.value,
   ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
   ogType: 'website',
-  ogTitle: () => (product.value ? `${product.value.name} | EMS Dental Equipment Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage'),
-  ogDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  ogTitle: () => product.value ? `${product.value.name} | EMS ${product.value.category || 'Dental Equipment'} Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage Malaysia',
+  ogDescription: () => productDesc.value,
   ogImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
   },
-  twitterTitle: () => (product.value ? `${product.value.name} | Wise Heritage` : 'Product | Wise Heritage'),
-  twitterDescription: () => (product.value ? `${product.value.name} — ${displayBrand.value} dental equipment available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Enquire for pricing.` : 'EMS dental equipment product detail'),
+  twitterTitle: () => product.value ? `${product.value.name} | Wise Heritage Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  twitterDescription: () => productDesc.value,
   twitterImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
     return img?.url ?? `${BASE}/og-image.png`
@@ -354,14 +380,28 @@ useHead({
       href: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
     },
   ],
-  script: [
-    {
+  // Getter so schema blocks are omitted entirely (no empty {} scripts) when absent
+  script: () => {
+    const primaryImage = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
+    return [
+    ...(product.value?.faqs?.length ? [{
+      type: 'application/ld+json',
+      key: 'faq-schema',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        '@id': `${BASE}/products/${product.value.slug}#faq`,
+        mainEntity: product.value.faqs.map(faq => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }),
+    }] : []),
+    ...(product.value ? [{
       type: 'application/ld+json',
       key: 'product-schema',
-      innerHTML: () => {
-        if (!product.value) return '{}'
-        const primaryImage = product.value.images?.find(i => i.isPrimary) ?? product.value.images?.[0]
-        return JSON.stringify({
+      innerHTML: JSON.stringify({
           '@context': 'https://schema.org',
           '@graph': [
             {
@@ -399,14 +439,68 @@ useHead({
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
                 { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${BASE}/products` },
-                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products?category=${encodeURIComponent(product.value.category)}` },
+                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products#${categoryId(product.value.category)}` },
                 { '@type': 'ListItem', position: 4, name: product.value.name, item: `${BASE}/products/${product.value.slug}` },
               ],
             },
           ],
-        })
-      },
-    },
-  ],
+        }),
+      }] : []),
+    ]
+  },
 })
 </script>
+
+<style scoped>
+/* Mobile/tablet (below 1024px): single column — title above image above description above details —
+   keeps the product name visible immediately, without scrolling past a full-height gallery. */
+.product-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    'title'
+    'media'
+    'description'
+    'details';
+}
+
+.hero-title-block { grid-area: title; }
+.hero-media-block { grid-area: media; }
+.hero-description-block { grid-area: description; }
+.hero-details-block { grid-area: details; }
+
+.product-gallery-control {
+  display: inline-flex;
+  height: 2.75rem;
+  width: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border: 1px solid rgba(19, 54, 74, 0.14);
+  background: rgba(255, 250, 243, 0.92);
+  color: var(--navy);
+  font-size: 1.75rem;
+  line-height: 1;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.24s ease, background 0.24s ease, color 0.24s ease;
+}
+
+.product-gallery-control:hover {
+  transform: translateY(-1px);
+  background: var(--navy);
+  color: #fff;
+}
+
+/* Desktop: image on the left, title + details stacked in the right column */
+@media (min-width: 1024px) {
+  .product-hero-grid {
+    grid-template-columns: minmax(25rem, 0.9fr) minmax(0, 1.1fr);
+    grid-template-areas:
+      'media title'
+      'media details';
+  }
+}
+
+/* .faq-item / .faq-chevron disclosure-triangle styling lives globally in assets/main.css
+   since multiple pages (product detail, comparison pages) share this FAQ pattern. */
+</style>

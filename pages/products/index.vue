@@ -4,9 +4,9 @@
     <section class="shell">
       <div class="max-w-2xl">
         <p class="section-kicker mb-3">Product Catalog</p>
-        <h1 class="headline">Our Products</h1>
+        <h1 class="headline">EMS AIRFLOW®, PIEZON® &amp; GBT equipment catalog.</h1>
         <p class="section-copy mt-4">
-          Browse our full range of professional dental equipment by EMS Dental.
+          Browse our full range of EMS dental equipment — air polishing systems, ultrasonic scalers, prophylaxis powders, and Guided Biofilm Therapy accessories.
         </p>
       </div>
     </section>
@@ -207,8 +207,11 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 
-const categoryOrder = ['Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
+const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()
+
+// Fetch during SSR so the full catalog is in the initial HTML for crawlers
+await loadProducts()
 
 const route = useRoute()
 const router = useRouter()
@@ -219,7 +222,7 @@ const resultIndex = ref(0)
 
 watch(searchQuery, (val) => {
   resultIndex.value = 0
-  router.replace({ query: { ...(val ? { q: val } : {}), ...(route.query.category ? { category: route.query.category } : {}) } })
+  router.replace({ query: val ? { q: val } : {} })
 })
 
 const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
@@ -296,14 +299,7 @@ const updateVisibleCategory = () => {
   visibleCategory.value = found
 }
 
-// Scroll to ?category= param once products are loaded into the DOM
-watch(loaded, (val) => {
-  if (!val || !route.query.category) return
-  scrollToCategory(route.query.category)
-}, { immediate: true })
-
 onMounted(() => {
-  loadProducts()
   window.addEventListener('scroll', updateVisibleCategory, { passive: true })
 })
 
@@ -313,17 +309,18 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/products`
-const DESC = 'Browse EMS AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment from Wise Heritage — Malaysia\'s authorised EMS dental equipment distributor.'
+const DESC = 'Shop EMS dental equipment in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, teeth cleaning accessories, and more from Wise Heritage, Malaysia\'s authorised EMS distributor.'
 
 useSeoMeta({
-  title: 'EMS Dental Equipment Catalog — AIRFLOW & PIEZON Malaysia',
+  title: 'EMS AIRFLOW® & PIEZON® Dental Equipment Catalog Malaysia',
   description: DESC,
+  keywords: 'EMS dental equipment, EMS AIRFLOW, EMS PIEZON, EMS equipment Malaysia, dentist equipment, dental equipment Malaysia, dental clinic equipment, dental equipment supplier Malaysia, ultrasonic scaler, air polishing, Guided Biofilm Therapy, Wise Heritage',
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'EMS Dental Equipment Catalog | Wise Heritage Malaysia',
+  ogTitle: 'EMS Dental Equipment Catalog — AIRFLOW® & PIEZON® | Wise Heritage Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
-  twitterTitle: 'Dental Equipment Catalog | Wise Heritage',
+  twitterTitle: 'EMS AIRFLOW® & PIEZON® Equipment Catalog | Wise Heritage',
   twitterDescription: DESC,
   twitterImage: `${BASE}/og-image.png`,
 })

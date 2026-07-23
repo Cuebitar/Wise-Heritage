@@ -19,7 +19,7 @@
         </div>
       </div>
 
-      <div class="surface-panel p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
+      <div id="contact-form" class="surface-panel scroll-mt-[calc(var(--nav-offset)+1.5rem)] p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
         <div>
           <h2 class="font-heading text-4xl">Enquiry form</h2>
           <Transition name="fade" mode="out-in">
@@ -132,17 +132,17 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/contact`
-const DESC = 'Contact Wise Heritage — Malaysia\'s authorised EMS dental equipment distributor — for AIRFLOW® and PIEZON® pricing, Guided Biofilm Therapy equipment enquiries, and after-sales support.'
+const DESC = 'Contact Wise Heritage — Malaysia\'s authorised EMS dental equipment distributor — for AIRFLOW® air polisher pricing, PIEZON® ultrasonic scaler enquiries, GBT equipment quotes, and after-sales technical support.'
 
 useSeoMeta({
-  title: 'Contact — EMS Dental Equipment Enquiries Malaysia',
+  title: 'Contact — EMS AIRFLOW® & PIEZON® Dental Equipment Enquiries Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'Contact Wise Heritage | EMS Dental Equipment Distributor Malaysia',
+  ogTitle: 'Contact Wise Heritage | EMS Dental Equipment Enquiries Malaysia',
   ogDescription: DESC,
   ogImage: `${BASE}/og-image.png`,
-  twitterTitle: 'Contact Wise Heritage | Dental Equipment Enquiries',
+  twitterTitle: 'Contact Wise Heritage | EMS Dental Equipment Malaysia',
   twitterDescription: DESC,
   twitterImage: `${BASE}/og-image.png`,
 })
