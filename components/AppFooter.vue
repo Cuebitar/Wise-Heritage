@@ -82,7 +82,7 @@
     <div class="border-t border-white/10">
       <div class="shell flex flex-col gap-2 py-5 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
         <p class="flex items-center gap-2.5">
-          <img src="/favicon.svg" alt="Wise Heritage logo" class="h-7 w-7 shrink-0" width="28" height="28" />
+          <!-- <img src="/favicon.svg" alt="Wise Heritage logo" class="h-7 w-7 shrink-0" width="28" height="28" /> -->
           <span>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</span>
         </p>
         <p>EMS-focused dental equipment distributor for Malaysian clinics.</p>
