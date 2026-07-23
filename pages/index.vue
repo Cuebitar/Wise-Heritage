@@ -8,13 +8,17 @@
             <div>
               <span class="eyebrow stagger-in text-xs sm:text-sm">Sole distributor for EMS Dental in Malaysia</span>
               <h1 class="mt-4 max-w-3xl font-heading text-4xl leading-[1.02] tracking-[-0.04em] text-balance text-shadow-soft stagger-in animate-delay-100 sm:text-5xl">
-                Malaysia's dedicated EMS Dental clinic product distributor — precision prophylaxis and operatory systems.
+                Advancing modern dental prophylaxis with Swiss-made EMS precision.
               </h1>
               <p class="mt-4 max-w-xl text-base leading-7 text-white/74 stagger-in animate-delay-200">
-                Wise Heritage curates EMS-led prophylaxis systems and technical support so practices can move from shortlist to deployment with clarity.
+                Wise Heritage brings Swiss-made EMS prophylaxis systems to dental practices across Malaysia — and stays with you from consultation and installation to clinical training and after-sales service.
+                <br>
+                <br>
+                Trusted by clinics, specialists, and institutions nationwide, we make modern preventive workflows easy to adopt: smoother appointments, more comfortable patients, better long-term outcomes.
               </p>
               <div class="mt-5 flex flex-col gap-3 sm:flex-row stagger-in animate-delay-300">
                 <NuxtLink to="/products" class="btn-primary">Explore Catalog</NuxtLink>
+                <NuxtLink to="/contact#contact-form" class="btn-secondary !text-white !border-white/15 !bg-white/10">Contact us</NuxtLink>
                 <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-secondary !text-white !border-white/15 !bg-white/10">Ask on WhatsApp</a>
               </div>
             </div>
@@ -70,12 +74,15 @@
     </section>
 
     <section class="pt-10 sm:pt-12 lg:pt-14">
-      <div class="shell grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <div class="mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
+      <div class="shell">
+        <div class="mobile-parallax scroll-reveal max-w-2xl" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Why practices start here</p>
-          <h2 class="mt-4 max-w-xl font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">A quieter, more premium route from shortlist to clinical launch.</h2>
+          <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Six reasons clinics choose Wise Heritage.</h2>
+          <p class="mt-4 text-base leading-7 text-dental-secondary">
+            From the equipment itself to the people behind it — everything a practice needs to adopt modern prophylaxis with confidence.
+          </p>
         </div>
-        <div class="editorial-grid">
+        <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           <div v-for="(reason, index) in reasons" :key="reason.title" class="surface-panel mobile-parallax scroll-reveal p-6" :data-reveal-delay="0.08 * (index + 1)" :data-depth="14 + (index * 4)">
             <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ reason.label }}</p>
             <h3 class="mt-5 font-heading text-3xl leading-[1.05]">{{ reason.title }}</h3>
@@ -85,38 +92,87 @@
       </div>
     </section>
 
-    <section v-if="featuredHero" class="pt-10 sm:pt-12 lg:pt-14">
-      <div class="shell grid gap-8 lg:grid-cols-[1.05fr_0.95fr]">
-        <NuxtLink
-          :to="`/products/${featuredHero.slug}`"
-          class="surface-panel-dark mobile-parallax scroll-reveal group relative overflow-hidden p-8 sm:p-10"
-          data-reveal-delay="0"
-          data-depth="18"
-        >
-          <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">Featured system</p>
-          <h2 class="mt-4 max-w-lg font-heading text-5xl leading-[0.94]">{{ featuredHero.name }}</h2>
-          <p class="mt-4 max-w-md text-sm leading-7 text-white/70">{{ featuredHero.shortDescription }}</p>
-          <div class="mt-8 inline-flex items-center gap-3 text-sm font-bold uppercase tracking-[0.18em] text-white/80">
-            View product
-            <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 transition duration-300 group-hover:translate-x-1">→</span>
+    <section v-if="centerProduct" class="pt-10 sm:pt-12 lg:pt-14">
+      <div class="shell">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div class="max-w-2xl">
+            <p class="section-kicker">Featured systems</p>
+            <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Explore the EMS range.</h2>
           </div>
-        </NuxtLink>
-
-        <div class="grid gap-6 sm:grid-cols-2">
-          <NuxtLink
-            v-for="(item, index) in featureGrid"
-            :key="item.slug"
-            :to="`/products/${item.slug}`"
-            class="surface-panel mobile-parallax scroll-reveal group p-6 transition duration-300 hover:-translate-y-1"
-            :data-reveal-delay="0.08 * (index + 1)"
-            :data-depth="14 + (index * 3)"
-          >
-            <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue">{{ item.category }}</p>
-            <h3 class="mt-6 text-3xl">{{ item.name }}</h3>
-            <p class="mt-3 text-sm leading-7 text-dental-secondary">{{ item.shortDescription }}</p>
-            <p class="mt-6 text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-dark">Contact for pricing</p>
-          </NuxtLink>
+          <NuxtLink to="/products" class="line-link">Browse full catalog →</NuxtLink>
         </div>
+      </div>
+
+      <!-- Full-bleed carousel: spans the whole viewport width, not capped by the shell -->
+      <div class="relative mt-8 w-full px-4 sm:px-6 lg:px-10">
+        <div class="grid items-center gap-4 sm:gap-5" :class="carouselProducts.length >= 5 ? 'md:grid-cols-3 lg:grid-cols-5' : 'md:grid-cols-3'">
+          <!-- Left previews (outer shows on lg only) — promote to featured on click -->
+          <button
+            v-for="slot in leftSlots"
+            :key="`left-${slot.offset}-${slot.product.slug}`"
+            type="button"
+            class="surface-panel group flex-col self-center p-4 text-left opacity-75 transition duration-300 hover:-translate-y-1 hover:opacity-100"
+            :class="slot.visibility"
+            :aria-label="`Feature ${slot.product.name}`"
+            @click="rotateFeatured(slot.offset)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-[1.2rem] bg-white">
+              <img :src="productImage(slot.product)" :alt="slot.product.name" class="h-full w-full object-contain" loading="lazy" />
+            </div>
+            <p class="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-dental-blue">{{ slot.product.category }}</p>
+            <h3 class="mt-1.5 text-lg leading-snug">{{ slot.product.name }}</h3>
+          </button>
+
+          <!-- Featured (center) card — slightly enlarged, links to the product -->
+          <NuxtLink
+            :key="centerProduct.slug"
+            :to="`/products/${centerProduct.slug}`"
+            class="surface-panel group relative z-10 flex flex-col p-5 shadow-card-hover transition duration-300 lg:scale-105"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-[1.4rem] bg-white">
+              <img :src="productImage(centerProduct)" :alt="centerProduct.name" class="h-full w-full object-contain transition duration-500 group-hover:scale-105" />
+            </div>
+            <p class="mt-4 text-xs font-bold uppercase tracking-[0.18em] text-dental-blue">{{ centerProduct.category }}</p>
+            <h3 class="mt-2 font-heading text-2xl leading-tight">{{ centerProduct.name }}</h3>
+            <div class="mt-4 flex items-center justify-between">
+              <p class="text-xs font-bold uppercase tracking-[0.16em] text-dental-blue-dark">Contact for pricing</p>
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[rgba(19,54,74,0.16)] text-dental-blue-dark transition duration-300 group-hover:translate-x-1">→</span>
+            </div>
+          </NuxtLink>
+
+          <!-- Right previews (outer shows on lg only) — promote to featured on click -->
+          <button
+            v-for="slot in rightSlots"
+            :key="`right-${slot.offset}-${slot.product.slug}`"
+            type="button"
+            class="surface-panel group flex-col self-center p-4 text-left opacity-75 transition duration-300 hover:-translate-y-1 hover:opacity-100"
+            :class="slot.visibility"
+            :aria-label="`Feature ${slot.product.name}`"
+            @click="rotateFeatured(slot.offset)"
+          >
+            <div class="aspect-[4/3] w-full overflow-hidden rounded-[1.2rem] bg-white">
+              <img :src="productImage(slot.product)" :alt="slot.product.name" class="h-full w-full object-contain" loading="lazy" />
+            </div>
+            <p class="mt-3 text-xs font-bold uppercase tracking-[0.18em] text-dental-blue">{{ slot.product.category }}</p>
+            <h3 class="mt-1.5 text-lg leading-snug">{{ slot.product.name }}</h3>
+          </button>
+        </div>
+
+        <!-- Prev / next controls -->
+        <template v-if="hasSideProducts">
+          <button
+            type="button"
+            class="absolute left-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(19,54,74,0.16)] bg-white/90 text-2xl text-dental-blue-dark shadow-card backdrop-blur transition duration-300 hover:bg-dental-blue-dark hover:text-white sm:left-2"
+            aria-label="Show previous featured product"
+            @click="rotateFeatured(-1)"
+          >‹</button>
+          <button
+            type="button"
+            class="absolute right-1 top-1/2 z-20 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-[rgba(19,54,74,0.16)] bg-white/90 text-2xl text-dental-blue-dark shadow-card backdrop-blur transition duration-300 hover:bg-dental-blue-dark hover:text-white sm:right-2"
+            aria-label="Show next featured product"
+            @click="rotateFeatured(1)"
+          >›</button>
+        </template>
       </div>
     </section>
 
@@ -149,6 +205,7 @@
               <p class="mt-2 text-sm leading-6 text-white/58">{{ channel.note }}</p>
             </a>
           </div>
+          <NuxtLink to="/contact#contact-form" class="btn-primary mt-6 !flex !w-full !justify-center">Use contact form</NuxtLink>
         </div>
 
         <div class="grid gap-6">
@@ -183,8 +240,40 @@ const { products, loadProducts } = usePublicProducts()
 // Fetch during SSR so the featured product section is in the initial HTML
 await loadProducts()
 
-const featuredHero = computed(() => products.value.find((product) => product.technicalSpecs.Brand === 'EMS') ?? products.value[0] ?? null)
-const featureGrid = computed(() => products.value.filter((product) => product.slug !== featuredHero.value?.slug).slice(0, 3))
+// Featured carousel — flagship EMS product first, arrows rotate the centered card
+const carouselProducts = computed(() => {
+  const list = products.value
+  const heroIndex = list.findIndex((product) => product.technicalSpecs?.Brand === 'EMS')
+  return heroIndex > 0 ? [...list.slice(heroIndex), ...list.slice(0, heroIndex)] : list
+})
+const featuredIndex = ref(0)
+const wrapIndex = (index) => (index + carouselProducts.value.length) % carouselProducts.value.length
+const centerProduct = computed(() => carouselProducts.value[wrapIndex(featuredIndex.value)] ?? null)
+const productAt = (offset) => carouselProducts.value[wrapIndex(featuredIndex.value + offset)]
+const hasSideProducts = computed(() => carouselProducts.value.length >= 3)
+// ±1 previews show from md up; ±2 only on lg screens (5-up layout).
+// Slots are rendered in natural DOM order around the center card.
+const makeSlot = (offset, visibility) => ({ offset, visibility, product: productAt(offset) })
+const leftSlots = computed(() => {
+  const count = carouselProducts.value.length
+  const slots = []
+  if (count >= 5) slots.push(makeSlot(-2, 'hidden lg:flex'))
+  if (count >= 3) slots.push(makeSlot(-1, 'hidden md:flex'))
+  return slots
+})
+const rightSlots = computed(() => {
+  const count = carouselProducts.value.length
+  const slots = []
+  if (count >= 3) slots.push(makeSlot(1, 'hidden md:flex'))
+  if (count >= 5) slots.push(makeSlot(2, 'hidden lg:flex'))
+  return slots
+})
+const rotateFeatured = (offset) => { featuredIndex.value = wrapIndex(featuredIndex.value + offset) }
+const productImage = (product) => {
+  const image = product?.images?.find((i) => i.isPrimary && i.url && !i.url.endsWith('/null'))
+    ?? product?.images?.find((i) => i.url && !i.url.endsWith('/null'))
+  return image?.url ?? '/logo.svg'
+}
 const pageRoot = ref(null)
 const heroPanel = ref(null)
 
@@ -239,19 +328,34 @@ const onScroll = () => {
 
 const reasons = [
   {
+    label: 'Swiss quality',
+    title: 'Premium Swiss-made EMS solutions',
+    copy: 'Original EMS equipment, instruments, and consumables — sourced directly as Malaysia\'s sole authorised distributor.',
+  },
+  {
+    label: 'Expertise',
+    title: 'Expert clinical & technical support',
+    copy: 'Specification guidance, installation planning, and responsive technical service from a team that knows the systems inside out.',
+  },
+  {
+    label: 'GBT',
+    title: 'Guided Biofilm Therapy implementation',
+    copy: 'Hands-on help adopting the GBT protocol so your team applies it confidently from the very first appointment.',
+  },
+  {
+    label: 'Training',
+    title: 'Comprehensive training & education',
+    copy: 'Structured clinical training for dentists, hygienists, and assistants — at handover and as your team grows.',
+  },
+  {
+    label: 'Service',
+    title: 'Reliable after-sales service',
+    copy: 'Preventive maintenance, genuine parts, and priority servicing that keep your equipment performing like day one.',
+  },
+  {
     label: 'Partnership',
-    title: 'Support for the life of the system',
-    copy: 'Preventive maintenance, priority technical response, and upgrade guidance keep equipment performing well long after the initial handover.',
-  },
-  {
-    label: 'Coverage',
-    title: 'End-to-end from specification to service',
-    copy: 'We handle sourcing, delivery logistics, and after-sales coordination so practices have one reliable contact at every stage.',
-  },
-  {
-    label: 'Showcase',
-    title: 'Real clinics using EMS, visible online',
-    copy: 'Browse our website and social channels to see practices already running EMS equipment — documented installations, practitioner recommendations, and real patient environments that build confidence before you commit.',
+    title: 'A long-term partner for practice growth',
+    copy: 'An ongoing relationship focused on your practice\'s clinical outcomes, efficiency, and patient experience.',
   },
 ];
 

@@ -207,7 +207,7 @@ import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 
-const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'Handpieces', 'Scalers & Polishers', 'Accessories']
+const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()
 
 // Fetch during SSR so the full catalog is in the initial HTML for crawlers
@@ -222,7 +222,7 @@ const resultIndex = ref(0)
 
 watch(searchQuery, (val) => {
   resultIndex.value = 0
-  router.replace({ query: { ...(val ? { q: val } : {}), ...(route.query.category ? { category: route.query.category } : {}) } })
+  router.replace({ query: val ? { q: val } : {} })
 })
 
 const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
@@ -300,8 +300,6 @@ const updateVisibleCategory = () => {
 }
 
 onMounted(() => {
-  // Products are already loaded (SSR) — scroll to ?category= once the DOM is up
-  if (route.query.category) scrollToCategory(route.query.category)
   window.addEventListener('scroll', updateVisibleCategory, { passive: true })
 })
 
