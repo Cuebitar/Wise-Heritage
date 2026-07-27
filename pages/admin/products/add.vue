@@ -1029,7 +1029,7 @@
 import { computed, defineComponent, h, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import draggable from 'vuedraggable'
-import { collection, getDocs, orderBy, query, where } from 'firebase/firestore'
+import { blogPosts } from '~/data/blog'
 import {
   DocumentIcon,
   ExclamationCircleIcon,
@@ -1401,11 +1401,11 @@ onMounted(async () => {
 
   await loadBrands()
 
-  // Load all published blogs for client-side search (avoids composite index requirement)
-  try {
-    const snap = await getDocs(query(collection($db, 'blogs'), where('isPublished', '==', true), orderBy('title')))
-    allBlogs.value = snap.docs.map(d => ({ id: d.id, title: d.data().title }))
-  } catch (_) {}
+  // Blogs are static content (data/blog.ts), not a Firestore collection
+  allBlogs.value = blogPosts
+    .filter(b => b.isPublished)
+    .map(b => ({ id: b.id, title: b.title }))
+    .sort((a, b) => a.title.localeCompare(b.title))
 
   autoSaveTimer = setInterval(saveDraft, 30000)
   window.addEventListener('scroll', updateActiveSection, { passive: true })
