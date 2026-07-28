@@ -1029,7 +1029,7 @@
 import { computed, defineComponent, h, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import draggable from 'vuedraggable'
-import { blogPosts } from '~/data/blog'
+import { useBlogsStore } from '~/stores/blogs'
 import {
   DocumentIcon,
   ExclamationCircleIcon,
@@ -1063,6 +1063,8 @@ const {
   addSpec, removeSpec, addFaq, removeFaq,
   loadBrands, saveDraft, restoreDraft, discardDraft, markDirty, submit,
 } = useProductForm()
+
+const blogsStore = useBlogsStore()
 
 // ─── Section nav ──────────────────────────────────────────────────────────────
 
@@ -1402,8 +1404,8 @@ onMounted(async () => {
   await loadBrands()
 
   // Blogs are static content (data/blog.ts), not a Firestore collection
-  allBlogs.value = blogPosts
-    .filter(b => b.isPublished)
+  blogsStore.fetchList()
+  allBlogs.value = blogsStore.published
     .map(b => ({ id: b.id, title: b.title }))
     .sort((a, b) => a.title.localeCompare(b.title))
 

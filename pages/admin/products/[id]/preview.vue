@@ -270,22 +270,19 @@
 
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { doc, getDoc } from 'firebase/firestore'
 import { useRoute, useSeoMeta } from '#imports'
+import { useProductsStore } from '~/stores/products'
 
 definePageMeta({ middleware: ['auth', 'password-update'] })
 
-const { $db } = useNuxtApp()
 const route = useRoute()
+const productsStore = useProductsStore()
 
 const product = ref(null)
 const loading = ref(true)
 
 onMounted(async () => {
-  const snap = await getDoc(doc($db, 'products', route.params.id))
-  if (snap.exists()) {
-    product.value = { firestoreId: snap.id, ...snap.data() }
-  }
+  product.value = await productsStore.fetchById(route.params.id)
   loading.value = false
 })
 

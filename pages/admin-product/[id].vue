@@ -937,7 +937,6 @@
 import { computed, defineComponent, h, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import draggable from 'vuedraggable'
-import { collection, doc, getDoc, getDocs, orderBy, query, where } from 'firebase/firestore'
 import {
   DocumentIcon,
   ExclamationCircleIcon,
@@ -953,12 +952,15 @@ import {
   getVideoThumbnail,
   useProductForm,
 } from '~/composables/useProductForm'
+import { useProductsStore } from '~/stores/products'
+import { useBlogsStore } from '~/stores/blogs'
 
 definePageMeta({ middleware: ['auth', 'password-update'] })
 useSeoMeta({ title: 'Edit Product', robots: 'noindex, nofollow' })
 
-const { $db } = useNuxtApp()
 const route = useRoute()
+const productsStore = useProductsStore()
+const blogsStore = useBlogsStore()
 
 // ─── Form composable ──────────────────────────────────────────────────────────
 
@@ -1222,19 +1224,18 @@ const handleCancel = () => {
 // ─── Lifecycle ────────────────────────────────────────────────────────────────
 
 onMounted(async () => {
-  const snap = await getDoc(doc($db, 'products', route.params.id))
-  if (snap.exists()) {
+  const product = await productsStore.fetchById(route.params.id)
+  if (product) {
     productExists.value = true
-    loadProduct(snap.data(), snap.id)
+    loadProduct(product, product.firestoreId)
   }
   loading.value = false
 
   await loadBrands()
 
-  try {
-    const snap2 = await getDocs(query(collection($db, 'blogs'), where('isPublished', '==', true), orderBy('title')))
-    allBlogs.value = snap2.docs.map(d => ({ id: d.id, title: d.data().title }))
-  } catch (_) {}
+  // Blogs are static content (data/blog.ts), not a Firestore collection
+  blogsStore.fetchList()
+  allBlogs.value = blogsStore.published.map(b => ({ id: b.id, title: b.title }))
 
   window.addEventListener('scroll', updateActiveSection, { passive: true })
   window.addEventListener('beforeunload', handleBeforeUnload)

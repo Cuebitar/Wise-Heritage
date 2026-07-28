@@ -196,7 +196,11 @@
 <script setup>
 import { computed, ref } from "vue";
 import { useHead, useSeoMeta } from "#imports";
-import { blogPosts } from "~/data/blog";
+import { useBlogsStore } from "~/stores/blogs";
+
+const blogsStore = useBlogsStore();
+blogsStore.fetchList();
+const blogPosts = blogsStore.list;
 
 // ── Data ──────────────────────────────────────────────
 const [featured, ...rest] = blogPosts;

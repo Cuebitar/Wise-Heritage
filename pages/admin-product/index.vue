@@ -64,7 +64,7 @@
 
         <!-- Seed banner — only when empty -->
         <div
-          v-if="productsLoaded && !productList.length"
+          v-if="productsLoaded && !productsStore.adminList.length"
           class="surface-panel mb-6 flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between"
         >
           <div>
@@ -223,17 +223,18 @@
 </template>
 
 <script setup>
+import { collection, getDocs, orderBy, query } from 'firebase/firestore'
 import { computed, onMounted, ref } from 'vue'
-import { collection, deleteDoc, doc, getDocs, orderBy, query, setDoc } from 'firebase/firestore'
 import { useSeoMeta } from '#imports'
 import { products as staticProducts } from '~/data/products'
+import { useProductsStore } from '~/stores/products'
 
 definePageMeta({ middleware: ['auth', 'password-update'] })
 
 const { $db } = useNuxtApp()
+const productsStore = useProductsStore()
 
 const tab = ref('products')
-const productList = ref([])
 const enquiries = ref([])
 const searchQuery = ref('')
 const loadingProducts = ref(true)
@@ -258,7 +259,7 @@ const sortDirection = ref('asc')
 
 const filteredProducts = computed(() => {
   // Filter by search query
-  let result = productList.value
+  let result = productsStore.adminList
   if (searchQuery.value.trim()) {
     const q = searchQuery.value.trim().toLowerCase()
     result = result.filter((p) =>
@@ -304,8 +305,7 @@ const filteredProducts = computed(() => {
 const loadProducts = async () => {
   loadingProducts.value = true
   try {
-    const snapshot = await getDocs(query(collection($db, 'products'), orderBy('name')))
-    productList.value = snapshot.docs.map((d) => ({ firestoreId: d.id, ...d.data() }))
+    await productsStore.fetchAllForAdmin()
     productsLoaded.value = true
   } finally {
     loadingProducts.value = false
@@ -328,8 +328,7 @@ const confirmDelete = async () => {
   const { firestoreId } = dialog.value.pendingData
   dialog.value.isLoading = true
   try {
-    await deleteDoc(doc($db, 'products', firestoreId))
-    productList.value = productList.value.filter((p) => p.firestoreId !== firestoreId)
+    await productsStore.deleteProduct(firestoreId)
     closeDialog()
   } finally {
     dialog.value.isLoading = false
@@ -362,16 +361,7 @@ const handleSort = (column) => {
 const seedProducts = async () => {
   seeding.value = true
   try {
-    for (const product of staticProducts) {
-      const id = product.slug || product.id
-      await setDoc(doc($db, 'products', id), {
-        ...product,
-        createdAt: new Date().toISOString(),
-      }, { merge: false })
-      if (!productList.value.find(p => p.firestoreId === id)) {
-        productList.value.push({ firestoreId: id, ...product })
-      }
-    }
+    await productsStore.seedProducts(staticProducts)
   } finally {
     seeding.value = false
   }

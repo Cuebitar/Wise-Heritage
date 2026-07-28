@@ -69,7 +69,7 @@ useHead({
             url: 'https://wiseheritage.com.my',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=00e10b0e-671a-4850-82b3-9ef903a20f49',
+              url: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
               width: 600,
               height: 440,
             },

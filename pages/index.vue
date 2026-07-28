@@ -230,12 +230,14 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useSeoMeta } from '#imports'
 import heroVideo from '~/assets/main_video.mp4'
-import { blogPosts } from '~/data/blog'
+import { useBlogsStore } from '~/stores/blogs'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
 const { contactChannels, loadCompanyProfile, primaryStats, siteConfig } = useSiteContent()
 const { products, loadProducts } = usePublicProducts()
+const blogsStore = useBlogsStore()
+blogsStore.fetchList()
 
 // Fetch during SSR so the featured product section is in the initial HTML
 await loadProducts()
@@ -369,7 +371,7 @@ const companyValues = [
 ]
 
 const FilteredblogPosts = computed(() => {
-  return blogPosts.slice(0, 3)
+  return blogsStore.list.slice(0, 3)
 })
 
 onMounted(() => {

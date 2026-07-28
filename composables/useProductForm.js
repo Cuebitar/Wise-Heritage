@@ -4,8 +4,8 @@
  * for the Add Product admin page.
  */
 import { computed, reactive, ref, watch } from 'vue'
-import { addDoc, collection, doc, getDocs, query, updateDoc, where } from 'firebase/firestore'
 import { useFirebaseUpload } from '~/composables/useFirebaseUpload'
+import { useProductsStore } from '~/stores/products'
 
 // ─── Static catalogue data ───────────────────────────────────────────────────
 
@@ -169,7 +169,7 @@ export const getVideoThumbnail = (url) => {
 // ─── Composable ──────────────────────────────────────────────────────────────
 
 export const useProductForm = () => {
-  const { $db } = useNuxtApp()
+  const productsStore = useProductsStore()
   const { uploadFile } = useFirebaseUpload()
 
   let _editingDocId = null
@@ -247,9 +247,8 @@ export const useProductForm = () => {
     slugChecking.value = true
     slugTaken.value = false
     try {
-      const snap = await getDocs(query(collection($db, 'products'), where('slug', '==', basic.slug)))
       // In edit mode, the slug already exists for the current doc — don't count it as taken
-      const taken = snap.docs.some(d => d.id !== _editingDocId)
+      const taken = await productsStore.isSlugTaken(basic.slug, _editingDocId)
       slugTaken.value = taken
       if (taken) errors.value['basic.slug'] = 'This slug is already taken'
       else delete errors.value['basic.slug']
@@ -386,13 +385,7 @@ export const useProductForm = () => {
 
   const loadBrands = async () => {
     try {
-      const snap = await getDocs(collection($db, 'products'))
-      const seen = new Set()
-      for (const d of snap.docs) {
-        const b = d.data().technicalSpecs?.Brand || d.data().brand
-        if (b) seen.add(b)
-      }
-      availableBrands.value = [...seen].sort()
+      availableBrands.value = await productsStore.fetchBrands()
     } catch (_) {}
   }
 
@@ -627,14 +620,13 @@ export const useProductForm = () => {
       let docId
       if (_editingDocId) {
         const { createdAt: _omit, ...updateFields } = productDoc
-        await updateDoc(doc($db, 'products', _editingDocId), {
+        await productsStore.updateProduct(_editingDocId, {
           ...updateFields,
           updatedAt: new Date().toISOString(),
         })
         docId = _editingDocId
       } else {
-        const docRef = await addDoc(collection($db, 'products'), productDoc)
-        docId = docRef.id
+        docId = await productsStore.createProduct(productDoc)
       }
 
       localStorage.removeItem(DRAFT_KEY)

@@ -16,6 +16,7 @@
  */
 
 import { getApp, getApps, initializeApp } from "firebase/app";
+import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
 import { connectAuthEmulator, getAuth, onIdTokenChanged } from "firebase/auth";
 import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
 
@@ -42,9 +43,31 @@ export default defineNuxtPlugin(async () => {
   }
 
   const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const useEmulators = Boolean(config.public.firebaseUseEmulators || false);
+  const appCheckSiteKey = config.public.firebaseAppCheckSiteKey;
+
+  // App Check attests that requests come from this real web app, not a script.
+  // Skipped entirely until a site key is registered — see .env.example. Also
+  // skipped against emulators, which aren't wired up for App Check locally.
+  if (appCheckSiteKey && !useEmulators) {
+    if (import.meta.dev) {
+      // Bypasses live reCAPTCHA verification in local dev. The first run logs a
+      // debug token to the console — register it once in Firebase Console →
+      // App Check → Apps → this app → Manage debug tokens.
+      self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
+    }
+    initializeAppCheck(app, {
+      provider: new ReCaptchaV3Provider(appCheckSiteKey),
+      isTokenAutoRefreshEnabled: true,
+    });
+  } else if (!appCheckSiteKey && !useEmulators) {
+    console.warn(
+      "[Firebase] App Check site key not configured — requests aren't attested. Set FIREBASE_APPCHECK_SITE_KEY once registered in the Firebase console.",
+    );
+  }
+
   const auth = getAuth(app);
   const db = getFirestore(app);
-  const useEmulators = Boolean(config.public.firebaseUseEmulators);
 
   if (useEmulators) {
     connectAuthEmulator(

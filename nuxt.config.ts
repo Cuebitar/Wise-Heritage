@@ -5,7 +5,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
   devtools: { enabled: process.env.NODE_ENV !== 'production' },
 
-  modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/tailwindcss'],
+  modules: ['@nuxtjs/sitemap', '@nuxtjs/robots', '@nuxtjs/tailwindcss', '@pinia/nuxt'],
 
   // Used by @nuxtjs/sitemap for absolute URLs in sitemap + canonical refs
   site: {
@@ -68,6 +68,9 @@ export default defineNuxtConfig({
       firebaseAuthEmulatorPort: Number(process.env.FIREBASE_AUTH_EMULATOR_PORT || 9099),
       firebaseFirestoreEmulatorHost: process.env.FIREBASE_FIRESTORE_EMULATOR_HOST || '127.0.0.1',
       firebaseFirestoreEmulatorPort: Number(process.env.FIREBASE_FIRESTORE_EMULATOR_PORT || 8080),
+      // reCAPTCHA v3 site key for Firebase App Check — see plugins/firebase.client.js.
+      // Left empty until registered in the Firebase console; App Check stays off until then.
+      firebaseAppCheckSiteKey: process.env.FIREBASE_APPCHECK_SITE_KEY || '',
     },
   },
 

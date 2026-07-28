@@ -4,7 +4,11 @@ import { getFirebaseAdminApp } from '~/lib/firebaseAdmin'
 export default defineCachedEventHandler(
   async () => {
     try {
-      const db = getFirestore(getFirebaseAdminApp())
+      const adminApp = getFirebaseAdminApp()
+      // `getApps()[0]` can be typed as `FirebaseApp | undefined`, so we guard for TS.
+      if (!adminApp) throw new Error('Firebase Admin app is not initialized')
+
+      const db = getFirestore(adminApp)
       const snap = await db
         .collection('products')
         .where('isPublished', '==', true)

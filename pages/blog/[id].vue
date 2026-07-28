@@ -39,10 +39,12 @@
 <script setup>
 import { computed } from 'vue'
 import { useHead, useRoute, useSeoMeta } from '#imports'
-import { blogPosts } from '~/data/blog'
+import { useBlogsStore } from '~/stores/blogs'
 
 const route = useRoute()
-const post = computed(() => blogPosts.find((entry) => entry.slug === route.params.id))
+const blogsStore = useBlogsStore()
+blogsStore.fetchList()
+const post = computed(() => blogsStore.list.find((entry) => entry.slug === route.params.id))
 
 const formattedDate = computed(() => {
   if (!post.value) return ''

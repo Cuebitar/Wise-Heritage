@@ -34,6 +34,7 @@ const normalizeProduct = (doc: FirebaseFirestore.QueryDocumentSnapshot) => {
     documents: normalizeArray(data.documents),
     faqs: normalizeArray(data.faqs),
     relatedBlogIds: normalizeArray(data.relatedBlogIds),
+    name: data.name || '',
     technicalSpecs: {
       ...technicalSpecs,
       ...(brand ? { Brand: brand } : {}),
@@ -43,7 +44,11 @@ const normalizeProduct = (doc: FirebaseFirestore.QueryDocumentSnapshot) => {
 
 export default defineCachedEventHandler(
   async () => {
-    const db = getFirestore(getFirebaseAdminApp())
+    const adminApp = getFirebaseAdminApp()
+    // `getApps()[0]` can be typed as `FirebaseApp | undefined`, so we guard for TS.
+    if (!adminApp) throw new Error('Firebase Admin app is not initialized')
+
+    const db = getFirestore(adminApp)
     const snap = await db
       .collection('products')
       .where('isPublished', '==', true)
