@@ -77,7 +77,7 @@
       <div class="shell">
         <div class="mobile-parallax scroll-reveal max-w-2xl" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Why practices start here</p>
-          <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Six reasons clinics choose Wise Heritage.</h2>
+          <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Six reasons clinics choose Wise Heritage</h2>
           <p class="mt-4 text-base leading-7 text-dental-secondary">
             From the equipment itself to the people behind it — everything a practice needs to adopt modern prophylaxis with confidence.
           </p>
@@ -97,7 +97,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4">
           <div class="max-w-2xl">
             <p class="section-kicker">Featured systems</p>
-            <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Explore the EMS range.</h2>
+            <h2 class="mt-4 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">Explore the EMS range</h2>
           </div>
           <NuxtLink to="/products" class="line-link">Browse full catalog →</NuxtLink>
         </div>
@@ -180,7 +180,7 @@
       <div class="shell">
         <div class="mb-8 max-w-2xl mobile-parallax scroll-reveal" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Our values</p>
-          <h2 class="mt-3 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">What our customers, employees, partners and suppliers deserve.</h2>
+          <h2 class="mt-3 font-heading text-5xl leading-[0.92] tracking-[-0.04em] sm:text-6xl">What our customers, employees, partners and suppliers deserve</h2>
         </div>
 
         <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

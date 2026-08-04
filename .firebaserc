@@ -1,5 +1,6 @@
 {
   "projects": {
-    "default": "wise-heritage-dev"
+    "default": "wise-heritage-dev",
+    "staging": "wise-heritage-staging"
   }
 }

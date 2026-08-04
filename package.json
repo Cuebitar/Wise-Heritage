@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "nuxt dev",
+    "dev:staging": "nuxt dev --dotenv .env.staging",
     "build": "nuxt build",
     "preview": "nuxt preview",
     "set-admin": "node --env-file=.env scripts/set-admin.mjs",

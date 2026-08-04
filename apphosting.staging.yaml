@@ -1,0 +1,80 @@
+# apphosting.staging.yaml
+# Overrides for the staging environment. Loaded instead of (merged on top of)
+# apphosting.yaml once the wise-heritage-staging backend's "Environment name"
+# is set to "staging" in the Firebase console (Backend > Settings > Environment).
+#
+# Firestore + Auth: separate wise-heritage-staging project, isolated from
+# production data/users.
+# Storage: intentionally still points at the LIVE bucket (wise-heritage-dev),
+# since product docs store fully-qualified image URLs already — reads work
+# with zero extra wiring. NOTE: uploading NEW files from the staging admin
+# panel will fail — the write rule in storage.rules requires an auth token
+# whose issuing project matches the bucket's project, and staging's Auth
+# issues tokens for wise-heritage-staging, not wise-heritage-dev.
+
+env:
+  - variable: NUXT_SITE_URL
+    value: "https://staging.wiseheritage.com.my"
+    availability:
+      - BUILD
+      - RUNTIME
+
+  - variable: FIREBASE_API_KEY
+    value: "AIzaSyCatN6jDZiIjUtm8lZMazAjnOcCJfEiOEA"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_AUTH_DOMAIN
+    value: "wise-heritage-staging.firebaseapp.com"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_PROJECT_ID
+    value: "wise-heritage-staging"
+    availability:
+      - BUILD
+      - RUNTIME
+  # Live bucket — see note above on the upload limitation this creates.
+  - variable: FIREBASE_STORAGE_BUCKET
+    value: "wise-heritage-dev.firebasestorage.app"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_MESSAGING_SENDER_ID
+    value: "356739955913"
+    availability:
+      - BUILD
+      - RUNTIME
+  - variable: FIREBASE_APP_ID
+    value: "1:356739955913:web:71bb7f5ed8ff2ad9b36118"
+    availability:
+      - BUILD
+      - RUNTIME
+
+  # App Check isn't registered for the staging app yet — stays off, same as
+  # local dev, until a reCAPTCHA site key is registered for this domain.
+  - variable: FIREBASE_APPCHECK_SITE_KEY
+    value: ""
+    availability:
+      - BUILD
+      - RUNTIME
+
+  - variable: FIREBASE_USE_EMULATORS
+    value: "false"
+    availability:
+      - RUNTIME
+
+  # Firebase Admin SDK — server-only, scoped to wise-heritage-staging so
+  # Firestore/Auth admin operations act on staging data, not production.
+  - variable: FIREBASE_ADMIN_PROJECT_ID
+    value: "wise-heritage-staging"
+    availability:
+      - RUNTIME
+  - variable: FIREBASE_ADMIN_CLIENT_EMAIL
+    value: "firebase-adminsdk-fbsvc@wise-heritage-staging.iam.gserviceaccount.com"
+    availability:
+      - RUNTIME
+  - variable: FIREBASE_ADMIN_PRIVATE_KEY
+    secret: FIREBASE_ADMIN_PRIVATE_KEY_STAGING
+    availability:
+      - RUNTIME
