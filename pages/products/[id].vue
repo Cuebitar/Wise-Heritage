@@ -27,7 +27,7 @@
             <p class="mt-4 hidden max-w-2xl text-sm leading-7 text-dental-secondary sm:text-base lg:block">{{ heroSummary }}</p>
           </div>
 
-          <div class="hero-media-block bg-white p-4 pt-3 sm:p-6 sm:pt-4 lg:p-7">
+          <div class="hero-media-block p-4 pt-3 sm:p-6 sm:pt-4 lg:bg-white lg:p-7">
             <div class="relative aspect-[4/3] overflow-hidden rounded-[1.6rem] border border-[rgba(19,54,74,0.08)] bg-[#f8f5ef] sm:aspect-square">
               <img
                 :src="selectedProductImage?.url || '/logo.svg'"
