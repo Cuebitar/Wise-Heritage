@@ -51,13 +51,9 @@ env:
       - BUILD
       - RUNTIME
 
-  # App Check isn't registered for the staging app yet — stays off, same as
-  # local dev, until a reCAPTCHA site key is registered for this domain.
-  - variable: FIREBASE_APPCHECK_SITE_KEY
-    value: ""
-    availability:
-      - BUILD
-      - RUNTIME
+  # App Check isn't registered for the staging app yet — omitted entirely
+  # (an empty value: "" fails App Hosting's yaml validation), so the app
+  # falls back to the same "stays off" behavior as local dev without one.
 
   - variable: FIREBASE_USE_EMULATORS
     value: "false"
