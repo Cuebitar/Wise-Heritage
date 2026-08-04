@@ -54,7 +54,13 @@
             <a :href="`mailto:${siteConfig.contactEmail || siteConfig.email}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.contactEmail || siteConfig.email }}</a>
             <a :href="`tel:${String(siteConfig.phone ?? '').replace(/[^\d+]/g, '')}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.phone }}</a>
             <!-- Address at slightly lower opacity as secondary info -->
-            <p class="pt-2 leading-6 text-white/65">{{ siteConfig.addressLines.join(', ') }}</p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Wise+Heritage+Sdn+Bhd&query_place_id=0x31cc4d05b675df65:0x1dfa22a4a5fad83f"
+              target="_blank"
+              rel="noopener"
+              class="block pt-2 leading-6 text-white/65 transition hover:text-[#9fe0d1]"
+              >{{ siteConfig.addressLines.join(', ') }}</a
+            >
           </div>
         </div>
 

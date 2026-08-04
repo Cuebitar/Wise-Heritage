@@ -4,7 +4,7 @@
     <section class="shell">
       <div class="max-w-2xl">
         <p class="section-kicker mb-3">Product Catalog</p>
-        <h1 class="headline">EMS AIRFLOW®, PIEZON® &amp; GBT equipment catalog.</h1>
+        <h1 class="headline">EMS AIRFLOW®, PIEZON® &amp; GBT Equipment</h1>
         <p class="section-copy mt-4">
           Browse our full range of EMS dental equipment — air polishing systems, ultrasonic scalers, prophylaxis powders, and Guided Biofilm Therapy accessories.
         </p>

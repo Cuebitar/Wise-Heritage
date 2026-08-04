@@ -2,12 +2,7 @@
   <header class="fixed left-0 right-0 top-0 z-50">
     <div class="shell pt-6 sm:pt-4">
       <div
-        class="overflow-hidden border px-4 py-3 transition-all duration-300 sm:px-6 rounded-[2rem]"
-        :class="[
-          scrolled
-            ? 'bg-[rgba(10,33,49,0.9)] text-white shadow-card-hover border-white/10'
-            : 'bg-[rgba(255,250,243,0.7)] text-dental-text border-[rgba(19,54,74,0.12)] backdrop-blur-xl',
-        ]"
+        class="overflow-hidden border px-4 py-3 transition-all duration-300 sm:px-6 rounded-[2rem] bg-[rgba(255,250,243,0.7)] text-dental-text border-[rgba(19,54,74,0.12)] backdrop-blur-xl"
       >
         <div class="flex items-center justify-between gap-4">
           <NuxtLink to="/" class="flex min-w-0 items-center gap-3">
@@ -34,7 +29,7 @@
               class="text-sm font-bold uppercase tracking-[0.18em] transition duration-300"
               :class="
                 isActive(link.to)
-                  ? (scrolled ? 'text-[#9fe0d1]' : 'text-dental-blue-dark')
+                  ? 'text-dental-blue-dark'
                   : 'opacity-75 hover:opacity-100'
               "
             >
@@ -107,8 +102,8 @@
               class="block rounded-[1.2rem] px-4 py-3 text-sm font-bold uppercase tracking-[0.16em]"
               :class="
                 isActive(link.to)
-                  ? (scrolled ? 'bg-white/10 text-[#9fe0d1]' : 'bg-[rgba(19,54,74,0.08)] text-dental-blue-dark')
-                  : (scrolled ? 'hover:bg-white/10' : 'hover:bg-[rgba(19,54,74,0.06)]')
+                  ? 'bg-[rgba(19,54,74,0.08)] text-dental-blue-dark'
+                  : 'hover:bg-[rgba(19,54,74,0.06)]'
               "
               @click="menuOpen = false"
             >
@@ -143,10 +138,8 @@
  * Sticky top navigation bar rendered via app.vue on every page.
  *
  * Behaviour:
- *  - Starts with a light frosted-glass appearance; transitions to deep navy
- *    when the user scrolls past 20px (via the `scrolled` ref + passive scroll listener).
- *  - Active route detection: the active link is highlighted in dark navy on the
- *    light navbar and teal (#9fe0d1) once scrolled into the dark navbar.
+ *  - Always renders with a light frosted-glass appearance.
+ *  - Active route detection: the active link is highlighted in dark navy.
  *    `isActive()` matches exact paths for '/' and prefix matches for all other routes.
  *  - Mobile menu: toggled via `menuOpen` ref; collapses automatically when
  *    a nav link is tapped or the user navigates away.
@@ -159,13 +152,12 @@
  *  - ~/data/site.js  — siteConfig.whatsappLink used for the WhatsApp CTA
  * ─────────────────────────────────────────────────────────────────────────────
  */
-import { onMounted, onUnmounted, ref, watch } from "vue";
+import { onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import { useSiteContent } from "~/composables/useSiteContent.js";
 
 const route = useRoute();
 const menuOpen = ref(false);
-const scrolled = ref(false);
 const { siteConfig } = useSiteContent()
 
 const navLinks = [
@@ -179,15 +171,6 @@ const navLinks = [
 
 const isActive = (target) =>
   route.path === target.split("#")[0] || (target !== "/" && route.path.startsWith(target.split("#")[0]));
-
-const onScroll = () => {
-  scrolled.value = window.scrollY > 20;
-};
-
-onMounted(() => {
-  onScroll();
-  window.addEventListener("scroll", onScroll, { passive: true });
-});
 
 watch(
   () => route.fullPath,
@@ -203,7 +186,6 @@ watch(menuOpen, (isOpen) => {
 });
 
 onUnmounted(() => {
-  window.removeEventListener("scroll", onScroll);
   if (process.client) {
     document.body.classList.remove("menu-open");
   }

@@ -1,7 +1,7 @@
 <template>
   <div class="section-pad">
-    <section class="shell grid gap-8 lg:grid-cols-[0.88fr_1.12fr]">
-      <div>
+    <section class="shell flex flex-col gap-8 lg:grid lg:grid-cols-[0.88fr_1.12fr]">
+      <div class="order-1 lg:col-start-1 lg:row-start-1">
         <h1 class="headline mt-6 max-w-2xl">Contact Us for Clinic Product Enquiries and Support</h1>
 
         <div class="mt-8 space-y-4">
@@ -11,15 +11,9 @@
             <p class="mt-2 text-sm leading-7 text-dental-secondary">{{ channel.note }}</p>
           </a>
         </div>
-
-        <div class="surface-panel-dark mt-6 p-6">
-          <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#9fe0d1]">Office</p>
-          <p class="mt-4 text-lg leading-8 text-white/76">{{ siteConfig.addressLines.join(', ') }}</p>
-          <p class="mt-4 text-sm leading-7 text-white/58">{{ siteConfig.businessHours.join(' • ') }}</p>
-        </div>
       </div>
 
-      <div id="contact-form" class="surface-panel scroll-mt-[calc(var(--nav-offset)+1.5rem)] p-6 sm:p-8 lg:sticky lg:top-28 lg:self-start">
+      <div id="contact-form" class="surface-panel order-2 scroll-mt-[calc(var(--nav-offset)+1.5rem)] p-6 sm:p-8 lg:order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:sticky lg:top-28 lg:self-start">
         <div>
           <h2 class="font-heading text-4xl">Enquiry form</h2>
           <Transition name="fade" mode="out-in">
@@ -76,6 +70,29 @@
             </button>
             </form>
           </Transition>
+        </div>
+      </div>
+
+      <div class="surface-panel-dark order-3 p-6 lg:order-3 lg:col-start-1 lg:row-start-2">
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Wise+Heritage+Sdn+Bhd&query_place_id=0x31cc4d05b675df65:0x1dfa22a4a5fad83f"
+          target="_blank"
+          rel="noopener"
+          class="block"
+        >
+          <p class="text-sm font-bold uppercase tracking-[0.16em] text-[#9fe0d1]">Office</p>
+          <p class="mt-4 text-lg leading-8 text-white/76">{{ siteConfig.addressLines.join(', ') }}</p>
+          <p class="mt-4 text-sm leading-7 text-white/58">{{ siteConfig.businessHours.join(' • ') }}</p>
+        </a>
+        <div class="mt-5 aspect-[4/3] w-full overflow-hidden rounded-[1rem] sm:aspect-video">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1991.9599151243974!2d101.58885668662049!3d3.115910799374133!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31cc4d05b675df65%3A0x1dfa22a4a5fad83f!2sWise%20Heritage%20Sdn%20Bhd!5e0!3m2!1sen!2smy!4v1785683978877!5m2!1sen!2smy"
+            class="h-full w-full border-0"
+            title="Wise Heritage office location"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          />
         </div>
       </div>
     </section>

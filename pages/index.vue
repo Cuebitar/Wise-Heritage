@@ -8,7 +8,7 @@
             <div>
               <span class="eyebrow stagger-in text-xs sm:text-sm">Sole distributor for EMS Dental in Malaysia</span>
               <h1 class="mt-4 max-w-3xl font-heading text-4xl leading-[1.02] tracking-[-0.04em] text-balance text-shadow-soft stagger-in animate-delay-100 sm:text-5xl">
-                Advancing modern dental prophylaxis with Swiss-made EMS precision.
+                Advancing modern dental prophylaxis with Swiss-made EMS precision
               </h1>
               <p class="mt-4 max-w-xl text-base leading-7 text-white/74 stagger-in animate-delay-200">
                 Wise Heritage brings Swiss-made EMS prophylaxis systems to dental practices across Malaysia — and stays with you from consultation and installation to clinical training and after-sales service.
