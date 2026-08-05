@@ -129,10 +129,11 @@
       style="scroll-margin-top: calc(var(--nav-offset) + 4rem);"
     >
       <!-- Category heading -->
-      <div class="mb-10 border-b border-[rgba(19,54,74,0.1)] pb-5">
+      <div class="mb-10 flex flex-wrap items-end justify-between gap-3 border-b border-[rgba(19,54,74,0.1)] pb-5">
         <h2 class="font-heading text-3xl font-semibold tracking-[-0.02em] uppercase lg:text-4xl">
           {{ group.category }}
         </h2>
+        <NuxtLink :to="`/products/category/${categorySlug(group.category)}`" class="line-link shrink-0">View category page →</NuxtLink>
       </div>
 
       <!-- Product grid -->
@@ -206,6 +207,7 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
+import { categorySlug } from '~/utils/categoryMeta'
 
 const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()

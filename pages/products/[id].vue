@@ -7,7 +7,7 @@
           <span>/</span>
           <NuxtLink to="/products" class="transition hover:text-dental-blue-dark">Catalog</NuxtLink>
           <span>/</span>
-          <NuxtLink :to="`/products#${categoryId(product.category)}`" class="transition hover:text-dental-blue-dark">{{ product.category }}</NuxtLink>
+          <NuxtLink :to="`/products/category/${categorySlug(product.category)}`" class="transition hover:text-dental-blue-dark">{{ product.category }}</NuxtLink>
           <span>/</span>
           <span class="text-dental-blue-dark">{{ product.name }}</span>
         </nav>
@@ -163,7 +163,7 @@
             <p class="section-kicker">Related products</p>
             <h2 class="mt-3 font-heading text-4xl">Explore adjacent systems</h2>
           </div>
-          <NuxtLink :to="`/products#${categoryId(product.category)}`" class="line-link">View category →</NuxtLink>
+          <NuxtLink :to="`/products/category/${categorySlug(product.category)}`" class="line-link">View category →</NuxtLink>
         </div>
         <div class="mt-8 grid gap-6 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
           <NuxtLink v-for="related in relatedProducts" :key="related.slug" :to="`/products/${related.slug}`" class="surface-panel p-6">
@@ -223,6 +223,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useHead, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
+import { categorySlug } from '~/utils/categoryMeta'
 
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
@@ -256,8 +257,6 @@ const showNextImage = () => {
   if (!productImages.value.length) return
   selectedImageIndex.value = (selectedImageIndex.value + 1) % productImages.value.length
 }
-
-const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
 watch(
   () => product.value?.slug,
@@ -439,7 +438,7 @@ useHead({
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
                 { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${BASE}/products` },
-                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products#${categoryId(product.value.category)}` },
+                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products/category/${categorySlug(product.value.category)}` },
                 { '@type': 'ListItem', position: 4, name: product.value.name, item: `${BASE}/products/${product.value.slug}` },
               ],
             },
