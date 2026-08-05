@@ -62,7 +62,7 @@
             </div>
             <label class="flex items-start gap-3 text-sm leading-7 text-dental-secondary">
               <input v-model="form.consent" type="checkbox" required class="mt-1 h-4 w-4 accent-dental-blue" />
-              <span>I consent to Wise Heritage contacting me about this enquiry.</span>
+              <span>I consent to Wise Heritage contacting me about this enquiry, in accordance with the <NuxtLink to="/privacy-policy" class="underline underline-offset-2">Privacy Policy</NuxtLink>.</span>
             </label>
             <p v-if="submitError" class="rounded-[1rem] border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">{{ submitError }}</p>
             <button type="submit" class="btn-primary w-full" :disabled="submitting">

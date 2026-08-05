@@ -50,7 +50,7 @@
         <div>
           <h3 class="text-sm font-bold uppercase tracking-[0.18em] text-white/70">Contact</h3>
           <div class="mt-5 space-y-3 text-sm text-white/80">
-            <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="block transition hover:text-[#9fe0d1]">WhatsApp concierge</a>
+            <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="block transition hover:text-[#9fe0d1]">Contact us on WhatsApp</a>
             <a :href="`mailto:${siteConfig.contactEmail || siteConfig.email}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.contactEmail || siteConfig.email }}</a>
             <a :href="`tel:${String(siteConfig.phone ?? '').replace(/[^\d+]/g, '')}`" class="block transition hover:text-[#9fe0d1]">{{ siteConfig.phone }}</a>
             <!-- Address at slightly lower opacity as secondary info -->
@@ -91,7 +91,10 @@
           <img src="/favicon.svg" alt="Wise Heritage logo" class="h-7 w-7 shrink-0" width="28" height="28" />
           <span>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</span>
         </p>
-        <p>EMS-focused dental equipment distributor for Malaysian clinics.</p>
+        <p class="flex items-center gap-4">
+          <span>EMS-focused dental equipment distributor for Malaysian clinics.</span>
+          <NuxtLink to="/privacy-policy" class="underline underline-offset-2 transition hover:text-[#9fe0d1]">Privacy Policy</NuxtLink>
+        </p>
       </div>
     </div>
   </footer>
