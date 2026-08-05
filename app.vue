@@ -62,36 +62,68 @@ useHead({
         '@context': 'https://schema.org',
         '@graph': [
           {
-            '@type': 'Organization',
+            '@type': ['Organization', 'LocalBusiness'],
             '@id': 'https://wiseheritage.com.my/#organization',
             name: 'Wise Heritage Sdn Bhd',
             legalName: 'Wise Heritage Sdn Bhd',
             url: 'https://wiseheritage.com.my',
+            foundingDate: '1996',
             logo: {
               '@type': 'ImageObject',
               url: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
               width: 600,
               height: 440,
             },
+            image: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
             telephone: '+60126419856',
             email: 'whdent3909@yahoo.com',
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara, 47301 Petaling Jaya, Selangor',
-              addressLocality: 'Shah Alam',
+              streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara',
+              addressLocality: 'Petaling Jaya',
               addressRegion: 'Selangor',
-              postalCode: '40150',
+              postalCode: '47301',
               addressCountry: 'MY',
+            },
+            geo: {
+              '@type': 'GeoCoordinates',
+              latitude: 3.115910799374133,
+              longitude: 101.58885668662049,
+            },
+            hasMap: 'https://www.google.com/maps/search/?api=1&query=Wise+Heritage+Sdn+Bhd&query_place_id=0x31cc4d05b675df65:0x1dfa22a4a5fad83f',
+            openingHoursSpecification: [
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                opens: '09:00',
+                closes: '18:00',
+              },
+              {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Saturday'],
+                opens: '09:00',
+                closes: '13:00',
+              },
+            ],
+            areaServed: {
+              '@type': 'Country',
+              name: 'Malaysia',
             },
             contactPoint: {
               '@type': 'ContactPoint',
               telephone: '+60126419856',
               contactType: 'sales',
-              availableLanguage: ['English', 'Malay', 'Chinese'],
+              availableLanguage: ['English'],
               areaServed: 'MY',
             },
             sameAs: [
               'https://www.facebook.com/wiseheritage/?locale=ms_MY',
+            ],
+            identifier: [
+              { '@type': 'PropertyValue', name: 'SSM Registration No.', value: '403909A' },
+              { '@type': 'PropertyValue', name: 'MOF Registration No.', value: '357-00051429' },
+              { '@type': 'PropertyValue', name: 'MDA Establishment License No.', value: 'MDA-4285-WDP123' },
+              { '@type': 'PropertyValue', name: 'GDPMD Certificate No. (BSI)', value: 'FS608578' },
             ],
             description:
               'Wise Heritage is Malaysia\'s sole authorised distributor for EMS Dental (Switzerland) — supplying AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment to dental clinics nationwide.',

@@ -43,6 +43,7 @@
               <div class="hero-video-frame mt-4 overflow-hidden rounded-[1.6rem] border border-white/10 bg-[rgba(7,21,31,0.9)] lg:mt-3">
                 <video
                   :src="heroVideo"
+                  :poster="heroPoster"
                   class="hero-video aspect-[16/10] w-full object-cover lg:aspect-[16/8.6]"
                   autoplay
                   muted
@@ -230,6 +231,7 @@
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { useSeoMeta } from '#imports'
 import heroVideo from '~/assets/main_video.mp4'
+import heroPoster from '~/assets/main.webp'
 import { useBlogsStore } from '~/stores/blogs'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'

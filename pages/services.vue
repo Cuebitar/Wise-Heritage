@@ -159,5 +159,24 @@ useSeoMeta({
 
 useHead({
   link: [{ rel: 'canonical', href: PAGE }],
+  script: [
+    {
+      type: 'application/ld+json',
+      key: 'services-schema',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@graph': services.map((service) => ({
+          '@type': 'Service',
+          '@id': `${PAGE}#service-${service.id}`,
+          name: service.title,
+          description: service.description,
+          serviceType: service.title,
+          provider: { '@id': `${BASE}/#organization` },
+          areaServed: { '@type': 'Country', name: 'Malaysia' },
+          url: PAGE,
+        })),
+      }),
+    },
+  ],
 })
 </script>

@@ -180,16 +180,16 @@ useHead({
         email: 'whdent3909@yahoo.com',
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'Lot 18, Jalan Astaka U8/82, Bukit Jelutong Business Centre',
-          addressLocality: 'Shah Alam',
+          streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara',
+          addressLocality: 'Petaling Jaya',
           addressRegion: 'Selangor',
-          postalCode: '40150',
+          postalCode: '47301',
           addressCountry: 'MY',
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 3.1085,
-          longitude: 101.5342,
+          latitude: 3.115910799374133,
+          longitude: 101.58885668662049,
         },
         openingHoursSpecification: [
           {
