@@ -1,5 +1,5 @@
 import { computed } from 'vue'
-import { doc, getDoc, serverTimestamp, setDoc } from 'firebase/firestore'
+import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { contactChannels as defaultContactChannels, getSiteConfig, primaryStats, siteConfig as defaultSiteConfig } from '~/data/site.js'
 
 const COMPANY_SETTINGS_COLLECTION = 'settings'
@@ -11,28 +11,11 @@ export const useSiteContent = () => {
   const siteSettingsLoading = useState('site_settings_loading', () => false)
   const siteSettingsError = useState('site_settings_error', () => '')
 
-  const normalizeList = (input, fallback) => {
-    if (Array.isArray(input)) {
-      const cleaned = input.map((item) => String(item).trim()).filter(Boolean)
-      return cleaned.length ? cleaned : fallback
-    }
-
-    if (typeof input === 'string') {
-      const cleaned = input
-        .split('\n')
-        .map((item) => item.trim())
-        .filter(Boolean)
-      return cleaned.length ? cleaned : fallback
-    }
-
-    return fallback
-  }
-
+  // Address and opening hours are no longer part of the stored payload — getSiteConfig
+  // always sources them from data/site.js so they stay in step with the JSON-LD.
   const hydrateSettings = (payload = {}) => {
     siteSettings.value = getSiteConfig({
       ...payload,
-      addressLines: normalizeList(payload.addressLines, defaultSiteConfig.addressLines),
-      businessHours: normalizeList(payload.businessHours, defaultSiteConfig.businessHours),
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
         ...(payload.socialLinks ?? {}),
@@ -40,22 +23,20 @@ export const useSiteContent = () => {
     })
   }
 
+  // Reads through /api/company-profile (Admin SDK) rather than the client Firestore
+  // SDK, so this resolves during SSR as well as in the browser. Previously it bailed
+  // out on the server, which meant crawlers only ever saw the data/site.js defaults
+  // and admin edits appeared as a post-hydration swap.
   const loadCompanyProfile = async (force = false) => {
     if (siteSettingsLoaded.value && !force) return siteSettings.value
     if (siteSettingsLoading.value) return siteSettings.value
-
-    if (import.meta.server) {
-      return siteSettings.value
-    }
-
-    const { $db } = useNuxtApp()
 
     siteSettingsLoading.value = true
     siteSettingsError.value = ''
 
     try {
-      const snapshot = await getDoc(doc($db, COMPANY_SETTINGS_COLLECTION, COMPANY_SETTINGS_DOCUMENT))
-      hydrateSettings(snapshot.exists() ? snapshot.data() : {})
+      const payload = await $fetch('/api/company-profile')
+      hydrateSettings(payload ?? {})
       siteSettingsLoaded.value = true
     } catch (error) {
       siteSettingsError.value = error?.message ?? 'Failed to load company profile.'
@@ -71,8 +52,6 @@ export const useSiteContent = () => {
 
     const normalizedPayload = {
       ...payload,
-      addressLines: normalizeList(payload.addressLines, defaultSiteConfig.addressLines),
-      businessHours: normalizeList(payload.businessHours, defaultSiteConfig.businessHours),
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
         ...(payload.socialLinks ?? {}),

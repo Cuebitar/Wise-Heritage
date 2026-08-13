@@ -86,7 +86,7 @@ export default defineNuxtConfig({
         { property: 'og:image', content: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015' },
         { property: 'og:image:width', content: '1200' },
         { property: 'og:image:height', content: '630' },
-        { property: 'og:image:alt', content: 'Wise Heritage — EMS Dental distributor in Malaysia' },
+        { property: 'og:image:alt', content: 'Wise Heritage — Authorised Representative of EMS Dental in Malaysia' },
         { property: 'og:locale', content: 'en_MY' },
         { property: 'og:type', content: 'website' },
         // Twitter / X Card defaults

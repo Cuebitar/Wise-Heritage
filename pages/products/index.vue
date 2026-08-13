@@ -309,7 +309,7 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/products`
-const DESC = 'Shop EMS dental equipment in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, teeth cleaning accessories, and more from Wise Heritage, Malaysia\'s authorised EMS distributor.'
+const DESC = 'Browse EMS dental equipment in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, consumables, and accessories from Wise Heritage, the Authorised Representative of EMS Dental in Malaysia.'
 
 useSeoMeta({
   title: 'EMS AIRFLOW® & PIEZON® Dental Equipment Catalog Malaysia',

@@ -92,7 +92,7 @@
           <span>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</span>
         </p>
         <p class="flex items-center gap-4">
-          <span>EMS-focused dental equipment distributor for Malaysian clinics.</span>
+          <span>Authorised Representative of EMS Dental in Malaysia.</span>
           <NuxtLink to="/privacy-policy" class="underline underline-offset-2 transition hover:text-[#9fe0d1]">Privacy Policy</NuxtLink>
         </p>
       </div>

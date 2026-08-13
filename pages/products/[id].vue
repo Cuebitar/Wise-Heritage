@@ -282,7 +282,7 @@ onMounted(() => {
 const heroSummary = computed(() => {
   if (!product.value) return ''
   const desc = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
-  return `${desc} Available from Wise Heritage — Malaysia's authorised EMS dental equipment distributor — with installation support, operator training, and after-sales service.`
+  return `${desc} Available from Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — with installation support, operator training, and after-sales service.`
 })
 
 const displayBrand = computed(() => product.value?.brand || product.value?.technicalSpecs?.Brand || 'Brand available on request')
@@ -325,7 +325,7 @@ const productDesc = computed(() => {
   if (!product.value) return 'EMS dental equipment — Wise Heritage Malaysia'
   const short = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
   const cat = product.value.category ? `${product.value.category} ` : ''
-  return `${product.value.name} — EMS ${cat}dental equipment. ${short} Available from Wise Heritage, Malaysia's authorised EMS dental equipment distributor. Contact for pricing and support.`
+  return `${product.value.name} — EMS ${cat}dental equipment. ${short} Available from Wise Heritage, the Authorised Representative of EMS Dental in Malaysia. Contact for pricing and support.`
 })
 
 // Main keyword: product name + category + EMS, followed by sub keywords

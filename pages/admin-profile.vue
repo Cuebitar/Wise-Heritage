@@ -104,10 +104,9 @@
             </div>
           </div>
 
-          <div>
-            <label for="site-description" class="mb-1.5 block text-sm font-medium text-dental-text">Site description</label>
-            <textarea id="site-description" v-model="companyForm.description" rows="4" class="input-field resize-none" />
-          </div>
+          <!-- "Site description" was removed here deliberately: the meta description
+               crawlers read is fixed in data/site.js and per-page useSeoMeta(), so an
+               editable field would have had no effect on search results. -->
 
           <div>
             <label for="about-description" class="mb-1.5 block text-sm font-medium text-dental-text">About page introduction</label>
@@ -141,28 +140,10 @@
             </div>
           </div>
 
-          <div class="grid gap-5 md:grid-cols-2">
-            <div>
-              <label for="address-lines" class="mb-1.5 block text-sm font-medium text-dental-text">Address lines</label>
-              <textarea
-                id="address-lines"
-                v-model="companyForm.addressLines"
-                rows="5"
-                class="input-field resize-none"
-                placeholder="One line per row"
-              />
-            </div>
-            <div>
-              <label for="business-hours" class="mb-1.5 block text-sm font-medium text-dental-text">Business hours</label>
-              <textarea
-                id="business-hours"
-                v-model="companyForm.businessHours"
-                rows="5"
-                class="input-field resize-none"
-                placeholder="One line per row"
-              />
-            </div>
-          </div>
+          <!-- Address and business hours are intentionally not editable here. They are
+               defined in structured form in data/site.js and feed both the visible text
+               and the Organization / LocalBusiness JSON-LD, so editing them as free text
+               would let the page and the structured data disagree. -->
 
           <div class="grid gap-5 md:grid-cols-2">
             <div>
@@ -229,7 +210,6 @@ const companyForm = reactive({
   brand: '',
   subbrand: '',
   legalName: '',
-  description: '',
   aboutDescription: '',
   domain: '',
   email: '',
@@ -238,8 +218,6 @@ const companyForm = reactive({
   mobile: '',
   whatsappNumber: '',
   whatsappPrefillMessage: '',
-  addressLines: '',
-  businessHours: '',
   socialLinks: {
     facebook: '',
     instagram: '',
@@ -260,7 +238,6 @@ const fillForms = () => {
   companyForm.brand = siteConfig.value.brand ?? ''
   companyForm.subbrand = siteConfig.value.subbrand ?? ''
   companyForm.legalName = siteConfig.value.legalName ?? ''
-  companyForm.description = siteConfig.value.description ?? ''
   companyForm.aboutDescription = siteConfig.value.aboutDescription ?? ''
   companyForm.domain = siteConfig.value.domain ?? ''
   companyForm.email = siteConfig.value.email ?? ''
@@ -269,8 +246,6 @@ const fillForms = () => {
   companyForm.mobile = siteConfig.value.mobile ?? ''
   companyForm.whatsappNumber = siteConfig.value.whatsappNumber ?? ''
   companyForm.whatsappPrefillMessage = siteConfig.value.whatsappPrefillMessage ?? ''
-  companyForm.addressLines = (siteConfig.value.addressLines ?? []).join('\n')
-  companyForm.businessHours = (siteConfig.value.businessHours ?? []).join('\n')
   companyForm.socialLinks.facebook = siteConfig.value.socialLinks?.facebook ?? ''
   companyForm.socialLinks.instagram = siteConfig.value.socialLinks?.instagram ?? ''
   companyForm.socialLinks.linkedin = siteConfig.value.socialLinks?.linkedin ?? ''
@@ -331,7 +306,6 @@ const saveCompany = async () => {
       brand: companyForm.brand,
       subbrand: companyForm.subbrand,
       legalName: companyForm.legalName,
-      description: companyForm.description,
       aboutDescription: companyForm.aboutDescription,
       domain: companyForm.domain,
       email: companyForm.email,
@@ -340,8 +314,6 @@ const saveCompany = async () => {
       mobile: companyForm.mobile,
       whatsappNumber: companyForm.whatsappNumber,
       whatsappPrefillMessage: companyForm.whatsappPrefillMessage,
-      addressLines: companyForm.addressLines,
-      businessHours: companyForm.businessHours,
       socialLinks: {
         facebook: companyForm.socialLinks.facebook,
         instagram: companyForm.socialLinks.instagram,

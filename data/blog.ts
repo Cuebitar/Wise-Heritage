@@ -7,18 +7,18 @@ export const blogPosts: BlogPost[] = [
     slug: 'introducing-wise-heritage',
     author: 'Wise Heritage Editorial',
     summary:
-      "Since 1996, Wise Heritage has been the sole authorised distributor of EMS Dental in Malaysia — and the country's only company focused entirely on dental prophylaxis. Here is what that means for your clinic.",
+      "Since 1996, Wise Heritage has been the Authorised Representative of EMS Dental in Malaysia — and the country's only company focused entirely on dental prophylaxis. Here is what that means for your clinic.",
     content: `## Nearly three decades building one specialisation
 
 Wise Heritage Sdn Bhd was founded in 1996 and has spent almost thirty years doing one thing with singular focus: bringing the most advanced dental prophylaxis technology to Malaysian clinicians. While many equipment distributors carry broad product ranges, Wise Heritage made a deliberate choice to go deep rather than wide — concentrating exclusively on prophylaxis systems where clinical outcomes, powder science, and precision scaling intersect. That focus is not a limitation; it is the reason the company has become the trusted reference point for clinics serious about biofilm management.
 
-## The sole authorised voice for EMS Dental in Malaysia
+## The Authorised Representative for EMS Dental in Malaysia
 
-At the heart of everything Wise Heritage does is an exclusive authorised partnership with Electro Medical Systems SA — EMS Dental of Switzerland. EMS is the inventor of Guided Biofilm Therapy and the manufacturer behind the AIRFLOW® Prophylaxis Master, PIEZON® ultrasonic scalers, and PERIOFLOW® subgingival instruments. As the sole authorised importer and distributor for EMS in Malaysia, Wise Heritage provides the complete and genuine EMS product range backed by the manufacturer's clinical evidence, warranty chain, and support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive equipment that is legally compliant, locally supported, and registered with the Medical Device Authority under Establishment License MDA-4285-WDP123.
+At the heart of everything Wise Heritage does is an authorised partnership with Electro Medical Systems SA — EMS Dental of Switzerland. EMS is the inventor of Guided Biofilm Therapy and the manufacturer behind the AIRFLOW® Prophylaxis Master, PIEZON® ultrasonic scalers, and PERIOFLOW® subgingival instruments. As the Authorised Representative for EMS in Malaysia, Wise Heritage provides the complete and genuine EMS product range backed by the manufacturer's clinical evidence, warranty chain, and support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive equipment that is legally compliant, locally supported, and registered with the Medical Device Authority under Establishment License MDA-4285-WDP123.
 
 ## The only Malaysian company focused solely on dental prophylaxis
 
-Malaysia has no shortage of dental suppliers, but Wise Heritage occupies a position no other company in the country holds: a distributor whose entire portfolio, expertise, and staff training is built around prophylaxis. That specialisation means the advice a clinic receives is grounded in deep product knowledge rather than a broad catalogue. When a practitioner asks about powder selection for a patient with implants, sensitivity management for a paediatric case, or waterline hygiene protocols between sessions, the answer comes from a team that works exclusively in this space.
+Malaysia has no shortage of dental suppliers, but Wise Heritage occupies an unusual position: a supplier whose entire portfolio, expertise, and staff training is built around prophylaxis. That specialisation means the advice a clinic receives is grounded in deep product knowledge rather than a broad catalogue. When a practitioner asks about powder selection for a patient with implants, sensitivity management for a paediatric case, or waterline hygiene protocols between sessions, the answer comes from a team that works exclusively in this space.
 
 ## What Wise Heritage supplies
 

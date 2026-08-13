@@ -36,6 +36,7 @@
 import { computed, onMounted } from 'vue'
 import { useHead, useRoute } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
+import { siteConfig as siteDefaults, toE164 } from '~/data/site.js'
 
 const { siteConfig, loadCompanyProfile } = useSiteContent()
 const route = useRoute()
@@ -51,10 +52,16 @@ useHead({
     class: 'text-dental-text',
   },
   meta: [
-    { name: 'description', content: () => siteConfig.value.description },
+    // SEO copy is intentionally NOT admin-editable — it comes from data/site.js so
+    // the description crawlers see is reviewed in code, not changed from the admin
+    // panel. Individual pages override this via their own useSeoMeta().
+    { name: 'description', content: siteDefaults.description },
     { property: 'og:site_name', content: () => siteConfig.value.brand },
   ],
-  script: [
+  // Getter, so the graph re-renders whenever the company profile changes. The profile
+  // is loaded during SSR by plugins/companyProfile.js, so crawlers receive the same
+  // contact details that the page displays — they can no longer drift apart.
+  script: () => [
     {
       type: 'application/ld+json',
       key: 'global-schema',
@@ -64,9 +71,9 @@ useHead({
           {
             '@type': ['Organization', 'LocalBusiness'],
             '@id': 'https://wiseheritage.com.my/#organization',
-            name: 'Wise Heritage Sdn Bhd',
-            legalName: 'Wise Heritage Sdn Bhd',
-            url: 'https://wiseheritage.com.my',
+            name: siteConfig.value.legalName,
+            legalName: siteConfig.value.legalName,
+            url: siteConfig.value.domain,
             foundingDate: '1996',
             logo: {
               '@type': 'ImageObject',
@@ -75,50 +82,43 @@ useHead({
               height: 440,
             },
             image: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
-            telephone: '+60126419856',
-            email: 'whdent3909@yahoo.com',
+            telephone: toE164(siteConfig.value.phone),
+            email: siteConfig.value.contactEmail || siteConfig.value.email,
             address: {
               '@type': 'PostalAddress',
-              streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara',
-              addressLocality: 'Petaling Jaya',
-              addressRegion: 'Selangor',
-              postalCode: '47301',
-              addressCountry: 'MY',
+              streetAddress: [siteConfig.value.address.streetAddress, siteConfig.value.address.neighbourhood]
+                .filter(Boolean)
+                .join(', '),
+              addressLocality: siteConfig.value.address.addressLocality,
+              addressRegion: siteConfig.value.address.addressRegion,
+              postalCode: siteConfig.value.address.postalCode,
+              addressCountry: siteConfig.value.address.addressCountry,
             },
             geo: {
               '@type': 'GeoCoordinates',
-              latitude: 3.115910799374133,
-              longitude: 101.58885668662049,
+              latitude: siteConfig.value.geo.latitude,
+              longitude: siteConfig.value.geo.longitude,
             },
             hasMap: 'https://www.google.com/maps/search/?api=1&query=Wise+Heritage+Sdn+Bhd&query_place_id=0x31cc4d05b675df65:0x1dfa22a4a5fad83f',
-            openingHoursSpecification: [
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-                opens: '09:00',
-                closes: '18:00',
-              },
-              {
-                '@type': 'OpeningHoursSpecification',
-                dayOfWeek: ['Saturday'],
-                opens: '09:00',
-                closes: '13:00',
-              },
-            ],
+            openingHoursSpecification: siteConfig.value.openingHours.map((slot) => ({
+              '@type': 'OpeningHoursSpecification',
+              dayOfWeek: slot.days,
+              opens: slot.opens,
+              closes: slot.closes,
+            })),
             areaServed: {
               '@type': 'Country',
               name: 'Malaysia',
             },
             contactPoint: {
               '@type': 'ContactPoint',
-              telephone: '+60126419856',
+              telephone: toE164(siteConfig.value.phone),
               contactType: 'sales',
               availableLanguage: ['English'],
               areaServed: 'MY',
             },
-            sameAs: [
-              'https://www.facebook.com/wiseheritage/?locale=ms_MY',
-            ],
+            // Only non-empty social profiles — an empty string is invalid schema.
+            sameAs: Object.values(siteConfig.value.socialLinks ?? {}).filter(Boolean),
             identifier: [
               { '@type': 'PropertyValue', name: 'SSM Registration No.', value: '199601031557' },
               { '@type': 'PropertyValue', name: 'SSM Registration No. (Legacy)', value: '403909-A' },
@@ -127,14 +127,15 @@ useHead({
               { '@type': 'PropertyValue', name: 'GDPMD Certificate No. (BSI)', value: 'FS608578' },
             ],
             description:
-              'Wise Heritage is Malaysia\'s sole authorised distributor for EMS Dental (Switzerland) — supplying AIRFLOW® prophylaxis systems, PIEZON® scalers, and Guided Biofilm Therapy equipment to dental clinics nationwide.',
+              'Wise Heritage is the Authorised Representative of EMS Dental (Switzerland) in Malaysia — supplying AIRFLOW® prophylaxis systems, PIEZON® scalers, prophylaxis powders, and consumables to dental clinics nationwide.',
           },
           {
             '@type': 'WebSite',
             '@id': 'https://wiseheritage.com.my/#website',
-            url: 'https://wiseheritage.com.my',
-            name: 'Wise Heritage',
-            description: 'Malaysia\'s dedicated EMS Dental equipment distributor — prophylaxis systems, scalers, and clinical support.',
+            url: siteConfig.value.domain,
+            name: siteConfig.value.brand,
+            alternateName: siteConfig.value.legalName,
+            description: 'Authorised Representative of EMS Dental in Malaysia — prophylaxis systems, scalers, powders, and consumables.',
             publisher: { '@id': 'https://wiseheritage.com.my/#organization' },
             inLanguage: 'en-MY',
             potentialAction: {

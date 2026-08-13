@@ -104,6 +104,7 @@ import { onMounted, reactive, ref } from 'vue'
 import { addDoc, collection } from 'firebase/firestore'
 import { useHead, useSeoMeta } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
+import { toE164 } from '~/data/site.js'
 
 const { $db } = useNuxtApp()
 const { contactChannels, loadCompanyProfile, siteConfig } = useSiteContent()
@@ -149,7 +150,7 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/contact`
-const DESC = 'Contact Wise Heritage — Malaysia\'s authorised EMS dental equipment distributor — for AIRFLOW® air polisher pricing, PIEZON® ultrasonic scaler enquiries, GBT equipment quotes, and after-sales technical support.'
+const DESC = 'Contact Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — for AIRFLOW® air polisher pricing, PIEZON® ultrasonic scaler enquiries, prophylaxis powder and consumable orders, and after-sales technical support.'
 
 useSeoMeta({
   title: 'Contact — EMS AIRFLOW® & PIEZON® Dental Equipment Enquiries Malaysia',
@@ -166,7 +167,9 @@ useSeoMeta({
 
 useHead({
   link: [{ rel: 'canonical', href: PAGE }],
-  script: [
+  // Getter so the contact details here always match what the page renders — both
+  // read the same siteConfig, which is loaded during SSR by plugins/companyProfile.js.
+  script: () => [
     {
       type: 'application/ld+json',
       key: 'local-business',
@@ -174,37 +177,31 @@ useHead({
         '@context': 'https://schema.org',
         '@type': 'LocalBusiness',
         '@id': 'https://wiseheritage.com.my/#local-business',
-        name: 'Wise Heritage Sdn Bhd',
-        url: 'https://wiseheritage.com.my',
-        telephone: '+60126419856',
-        email: 'whdent3909@yahoo.com',
+        name: siteConfig.value.legalName,
+        url: siteConfig.value.domain,
+        telephone: toE164(siteConfig.value.phone),
+        email: siteConfig.value.contactEmail || siteConfig.value.email,
         address: {
           '@type': 'PostalAddress',
-          streetAddress: 'No.123-1, Jalan PJU1A/41B Selangor Pusat Dagangan NZX, Ara Damansara',
-          addressLocality: 'Petaling Jaya',
-          addressRegion: 'Selangor',
-          postalCode: '47301',
-          addressCountry: 'MY',
+          streetAddress: [siteConfig.value.address.streetAddress, siteConfig.value.address.neighbourhood]
+            .filter(Boolean)
+            .join(', '),
+          addressLocality: siteConfig.value.address.addressLocality,
+          addressRegion: siteConfig.value.address.addressRegion,
+          postalCode: siteConfig.value.address.postalCode,
+          addressCountry: siteConfig.value.address.addressCountry,
         },
         geo: {
           '@type': 'GeoCoordinates',
-          latitude: 3.115910799374133,
-          longitude: 101.58885668662049,
+          latitude: siteConfig.value.geo.latitude,
+          longitude: siteConfig.value.geo.longitude,
         },
-        openingHoursSpecification: [
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-            opens: '09:00',
-            closes: '18:00',
-          },
-          {
-            '@type': 'OpeningHoursSpecification',
-            dayOfWeek: ['Saturday'],
-            opens: '09:00',
-            closes: '13:00',
-          },
-        ],
+        openingHoursSpecification: siteConfig.value.openingHours.map((slot) => ({
+          '@type': 'OpeningHoursSpecification',
+          dayOfWeek: slot.days,
+          opens: slot.opens,
+          closes: slot.closes,
+        })),
         parentOrganization: { '@id': 'https://wiseheritage.com.my/#organization' },
       }),
     },

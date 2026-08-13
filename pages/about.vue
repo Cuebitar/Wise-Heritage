@@ -9,10 +9,10 @@
           Empowering dental practices through innovation, expertise, and trusted support.
         </p>
         <p class="section-copy mt-4 max-w-2xl">
-          Wise Heritage Sdn Bhd is Malaysia's sole authorised importer and distributor for EMS dental equipment — world-class Swiss-made prophylaxis solutions including AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, and Guided Biofilm Therapy accessories.
+          Wise Heritage Sdn Bhd is the Authorised Representative of EMS Dental in Malaysia — Swiss-made prophylaxis solutions including AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, prophylaxis powders, and Guided Biofilm Therapy consumables.
         </p>
         <p class="section-copy mt-4 max-w-2xl">
-          We provide more than advanced technology. Every practice we work with receives complete implementation support — from consultation and installation to clinical training, technical service, and an ongoing partnership that lasts well beyond delivery.
+          {{ siteConfig.aboutDescription }}
         </p>
       </div>
 
@@ -30,12 +30,12 @@
     <!-- Exclusive EMS partnership -->
     <section class="shell mt-16">
       <div class="surface-panel-dark p-8 sm:p-12">
-        <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-light">Exclusive partnership</p>
+        <p class="text-sm font-bold uppercase tracking-[0.18em] text-dental-blue-light">EMS partnership</p>
         <h2 class="headline mt-4 max-w-3xl text-white">
-          The authorised representative for EMS Switzerland.
+          Authorised Representative of EMS Dental in Malaysia.
         </h2>
         <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg">
-          We are the exclusive Authorised Representative, Importer and Distributor for EMS (Switzerland) — the inventors of Guided Biofilm Therapy and home of the AIRFLOW® and PIEZON® systems.
+          We are the Authorised Representative for EMS (Switzerland) in Malaysia — the inventors of Guided Biofilm Therapy and home of the AIRFLOW® and PIEZON® systems.
         </p>
         <div class="mt-8 grid gap-4 sm:grid-cols-3">
           <div v-for="line in partnershipLines" :key="line.tag" class="rounded-[1.5rem] border border-white/10 bg-white/6 p-5">
@@ -101,10 +101,10 @@ import { onMounted } from 'vue'
 import { useSeoMeta } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 
-const { loadCompanyProfile } = useSiteContent()
+const { loadCompanyProfile, siteConfig } = useSiteContent()
 
 const glanceFacts = [
-  { title: 'Sole authorised EMS distributor', copy: 'The exclusive importer and distributor for EMS Switzerland in Malaysia.' },
+  { title: 'Authorised Representative for EMS', copy: 'Registered with the Medical Device Authority as the Malaysian representative for EMS Switzerland.' },
   { title: 'Swiss-made prophylaxis systems', copy: 'AIRFLOW®, PIEZON®, and Guided Biofilm Therapy equipment and consumables.' },
   { title: 'Complete implementation support', copy: 'Consultation, installation, clinical training, and after-sales service.' },
   { title: 'Nationwide experience', copy: 'Supporting clinics, specialists, institutions, and group practices across Malaysia.' },
@@ -117,7 +117,7 @@ const partnershipLines = [
 ]
 
 const whyChoose = [
-  { title: 'Premium Swiss-made EMS solutions', copy: 'Original EMS equipment, instruments, and consumables — sourced directly as Malaysia\'s authorised distributor.' },
+  { title: 'Premium Swiss-made EMS solutions', copy: 'Original EMS equipment, instruments, and consumables — sourced directly as the Authorised Representative of EMS Dental in Malaysia.' },
   { title: 'Expert clinical & technical support', copy: 'Specification guidance, installation planning, and responsive technical service from a team that knows the systems inside out.' },
   { title: 'Guided Biofilm Therapy implementation', copy: 'Hands-on help adopting the GBT protocol so your team applies it confidently from the first appointment.' },
   { title: 'Comprehensive training & education', copy: 'Structured clinical training for dentists, hygienists, and assistants — at handover and as your team grows.' },
@@ -138,17 +138,17 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/about`
-const DESC = 'Wise Heritage Sdn Bhd is Malaysia\'s sole authorised EMS dental equipment distributor — supplying AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, and teeth cleaning equipment to dental clinics across Malaysia.'
+const DESC = 'Wise Heritage Sdn Bhd is the Authorised Representative of EMS Dental in Malaysia — supplying AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, and consumables to dental clinics across Malaysia.'
 
 useSeoMeta({
-  title: 'About — Authorised EMS Dental Equipment Distributor Malaysia',
+  title: 'About — Authorised Representative of EMS Dental Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'About Wise Heritage | Authorised EMS AIRFLOW® & PIEZON® Distributor Malaysia',
+  ogTitle: 'About Wise Heritage | Authorised Representative of EMS Dental Malaysia',
   ogDescription: DESC,
   ogImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
-  twitterTitle: 'About Wise Heritage | EMS Dental Equipment Distributor Malaysia',
+  twitterTitle: 'About Wise Heritage | EMS Dental Malaysia',
   twitterDescription: DESC,
   twitterImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
 })

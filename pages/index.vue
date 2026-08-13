@@ -6,9 +6,9 @@
         <div class="hero-grid relative items-start lg:h-full lg:items-stretch">
           <div class="flex h-full flex-col justify-between">
             <div>
-              <span class="eyebrow stagger-in text-xs sm:text-sm">Sole distributor for EMS Dental in Malaysia</span>
+              <span class="eyebrow stagger-in text-xs sm:text-sm">Authorised Representative of EMS Dental in Malaysia</span>
               <h1 class="mt-4 max-w-3xl font-heading text-4xl leading-[1.02] tracking-[-0.04em] text-balance text-shadow-soft stagger-in animate-delay-100 sm:text-5xl">
-                Advancing modern dental prophylaxis with Swiss-made EMS precision
+                Advanced Dental Prophylaxis Solutions for Malaysian Dental Professionals
               </h1>
               <p class="mt-4 max-w-xl text-base leading-7 text-white/74 stagger-in animate-delay-200">
                 Wise Heritage brings Swiss-made EMS prophylaxis systems to dental practices across Malaysia — and stays with you from consultation and installation to clinical training and after-sales service.
@@ -334,7 +334,7 @@ const reasons = [
   {
     label: 'Swiss quality',
     title: 'Premium Swiss-made EMS solutions',
-    copy: 'Original EMS equipment, instruments, and consumables — sourced directly as Malaysia\'s sole authorised distributor.',
+    copy: 'Original EMS equipment, instruments, and consumables — sourced directly as the Authorised Representative of EMS Dental in Malaysia.',
   },
   {
     label: 'Expertise',
@@ -431,22 +431,30 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
-const HOME_DESC = 'Wise Heritage is Malaysia\'s authorised EMS dental equipment distributor — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) teeth cleaning equipment, and prophylaxis accessories for dental clinics nationwide.'
+const HOME_DESC = 'Wise Heritage is the Authorised Representative of EMS Dental in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, prophylaxis powders, and consumables for dental clinics nationwide.'
+
+// Full homepage title, used verbatim for <title>, og:title, and twitter:title.
+// Leading with the legal name gives Google no reason to prepend the site name
+// (it previously rendered as "Wise Heritage: EMS Dental Equipment Distributor Malaysia").
+const HOME_TITLE = 'Wise Heritage Sdn Bhd: Authorised Representative of EMS Dental in Malaysia'
 
 useSeoMeta({
-  title: 'EMS Dental Equipment Distributor Malaysia — AIRFLOW® & PIEZON®',
-  description: () => siteConfig.value.description || HOME_DESC,
-  ogTitle: 'Wise Heritage | EMS Dental Equipment Distributor Malaysia — AIRFLOW® & PIEZON®',
-  ogDescription: () => siteConfig.value.description || HOME_DESC,
+  title: HOME_TITLE,
+  description: HOME_DESC,
+  ogTitle: HOME_TITLE,
+  ogDescription: HOME_DESC,
   ogUrl: BASE,
   ogType: 'website',
   ogImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
-  twitterTitle: 'Wise Heritage | Authorised EMS Dental Equipment Distributor Malaysia',
-  twitterDescription: () => siteConfig.value.description || HOME_DESC,
+  twitterTitle: HOME_TITLE,
+  twitterDescription: HOME_DESC,
   twitterImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
 })
 
 useHead({
+  // The homepage supplies its own complete title, so opt out of the global
+  // '%s | Wise Heritage' template in nuxt.config.ts rather than doubling the brand.
+  titleTemplate: null,
   link: [{ rel: 'canonical', href: BASE }],
 })
 </script>
