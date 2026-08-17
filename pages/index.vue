@@ -57,7 +57,7 @@
             <div class="hero-media-shell rounded-[2rem] border border-white/10 bg-[linear-gradient(160deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02))] p-4 backdrop-blur sm:p-5 lg:p-4">
               <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 lg:pb-3">
                 <div>
-                  <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">EMS AIRFLOW</p>
+                  <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">EMS AIRFLOW®</p>
                   <p class="mt-2 text-sm text-white/60">A guided prophylaxis system designed for efficient biofilm management, stain removal, and a more comfortable hygiene workflow.</p>
                 </div>
               </div>
