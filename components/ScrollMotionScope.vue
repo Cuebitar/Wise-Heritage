@@ -94,6 +94,21 @@ const initializeMotion = async () => {
     return
   }
 
+  // Reveal on load anything within the first viewport-and-a-quarter. These wrappers sit
+  // at opacity 0 until revealed, so a section straddling the fold would otherwise hide
+  // its contents — and because this scope wraps every page, it would override any
+  // page-level reveal handling from an ancestor element.
+  const REVEAL_LOOKAHEAD = 1.25
+  const deferred = []
+
+  candidates.forEach((node) => {
+    if (node.getBoundingClientRect().top < window.innerHeight * REVEAL_LOOKAHEAD) {
+      node.classList.add('is-site-visible')
+    } else {
+      deferred.push(node)
+    }
+  })
+
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -109,7 +124,7 @@ const initializeMotion = async () => {
     },
   )
 
-  candidates.forEach((node) => revealObserver?.observe(node))
+  deferred.forEach((node) => revealObserver?.observe(node))
   setMobileParallax()
 }
 

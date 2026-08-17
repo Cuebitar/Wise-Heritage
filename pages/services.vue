@@ -142,10 +142,10 @@ const malaysiaStates = [
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/services`
-const DESC = 'Full-service EMS dental equipment support in Malaysia — AIRFLOW® air polisher installation, PIEZON® ultrasonic scaler maintenance, Guided Biofilm Therapy operator training, and after-sales coordination from Wise Heritage.'
+const DESC = 'EMS equipment support in Malaysia: AIRFLOW® and PIEZON® installation, servicing, GBT training and after-sales care from Wise Heritage.'
 
 useSeoMeta({
-  title: 'EMS Dental Equipment Services — Installation, Training & Support Malaysia',
+  title: 'EMS Equipment Service & Training Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',

@@ -1,25 +1,47 @@
 <template>
   <div ref="pageRoot" class="pb-10 sm:pb-12 lg:pb-14">
-    <section class="shell pt-6 lg:pt-8">
-      <div ref="heroPanel" class="surface-panel-dark hero-panel relative overflow-hidden px-6 py-7 sm:px-8 sm:py-8 lg:min-h-[calc(100svh-8.5rem)] lg:px-10 lg:py-8">
+    <section class="shell pt-6 lg:pt-6">
+      <!-- No viewport-based min-height: it forced the panel to ~100svh while the content
+           is only ~600-700px tall, leaving up to 700px of dead space on large displays.
+           (The old `lg:h-full` on .hero-grid never stretched anything either — a
+           percentage height cannot resolve against a parent that only has min-height.) -->
+      <div ref="heroPanel" class="surface-panel-dark hero-panel relative overflow-hidden px-6 py-7 sm:px-8 sm:py-8 lg:px-10 lg:py-8">
         <div class="hero-ambient absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(159,224,209,0.16),transparent_22%),radial-gradient(circle_at_85%_18%,rgba(207,166,109,0.18),transparent_22%)]"></div>
-        <div class="hero-grid relative items-start lg:h-full lg:items-stretch">
+        <div class="hero-grid relative items-start lg:items-stretch">
           <div class="flex h-full flex-col justify-between">
             <div>
-              <span class="eyebrow stagger-in text-xs sm:text-sm">Authorised Representative of EMS Dental in Malaysia</span>
+              <!-- Kept to a single line at every width. The full 50-character claim cannot
+                   fit on a ~320px screen at a legible size, so phones get a shortened
+                   variant and the complete wording appears from `sm` up. -->
+              <span class="eyebrow stagger-in whitespace-nowrap px-2.5 text-[0.5625rem] tracking-[0.09em] sm:px-4 sm:text-xs sm:tracking-[0.14em] lg:text-[0.625rem] lg:tracking-[0.1em] xl:text-xs xl:tracking-[0.14em]">
+                <span class="sm:hidden">Authorised EMS Representative in Malaysia</span>
+                <span class="hidden sm:inline">Authorised Representative of EMS Dental in Malaysia</span>
+              </span>
               <h1 class="mt-4 max-w-3xl font-heading text-4xl leading-[1.02] tracking-[-0.04em] text-balance text-shadow-soft stagger-in animate-delay-100 sm:text-5xl">
                 Advanced Dental Prophylaxis Solutions for Malaysian Dental Professionals
               </h1>
               <p class="mt-4 max-w-xl text-base leading-7 text-white/74 stagger-in animate-delay-200">
-                Wise Heritage brings Swiss-made EMS prophylaxis systems to dental practices across Malaysia — and stays with you from consultation and installation to clinical training and after-sales service.
+                Wise Heritage brings EMS AIRFLOW®, PIEZON® and Guided Biofilm Therapy (GBT) prophylaxis systems to dental practices in Malaysia.
                 <br>
                 <br>
                 Trusted by clinics, specialists, and institutions nationwide, we make modern preventive workflows easy to adopt: smoother appointments, more comfortable patients, better long-term outcomes.
               </p>
-              <div class="mt-5 flex flex-col gap-3 sm:flex-row stagger-in animate-delay-300">
-                <NuxtLink to="/products" class="btn-primary">Explore Catalog</NuxtLink>
-                <NuxtLink to="/contact#contact-form" class="btn-secondary !text-white !border-white/15 !bg-white/10">Contact us</NuxtLink>
-                <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-secondary !text-white !border-white/15 !bg-white/10">Ask on WhatsApp</a>
+              <!-- Tighter type than the default button scale so all three fit one row from
+                   `sm` up; `flex-wrap` is the safety valve rather than letting labels wrap. -->
+              <div class="mt-5 flex flex-col gap-3 stagger-in animate-delay-300 sm:flex-row sm:flex-wrap sm:items-center lg:gap-2 xl:gap-3">
+                <NuxtLink to="/products" class="btn-primary btn-hero group">
+                  Explore Catalog
+                  <svg class="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </NuxtLink>
+                <NuxtLink to="/contact#contact-form" class="btn-secondary btn-hero !border-white/15 !bg-white/10 !text-white">Contact us</NuxtLink>
+                <a :href="siteConfig.whatsappLink" target="_blank" rel="noopener" class="btn-secondary btn-hero btn-whatsapp">
+                  <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884" />
+                  </svg>
+                  WhatsApp
+                </a>
               </div>
             </div>
 
@@ -74,7 +96,7 @@
       </div>
     </section>
 
-    <section class="pt-10 sm:pt-12 lg:pt-14">
+    <section class="pt-8 sm:pt-10 lg:pt-6">
       <div class="shell">
         <div class="mobile-parallax scroll-reveal max-w-2xl" data-reveal-delay="0" data-depth="12">
           <p class="section-kicker">Why practices start here</p>
@@ -395,6 +417,21 @@ onMounted(() => {
     return
   }
 
+  // Reveal on load anything within the first viewport-and-a-quarter, so the hero and
+  // the section beneath it come in together and the next section is already painted
+  // before it is scrolled to. The observer's 0.18 threshold would otherwise leave a
+  // section sitting at opacity 0 until it is well inside the viewport.
+  const REVEAL_LOOKAHEAD = 1.25
+  const deferred = []
+
+  revealNodes.forEach((node) => {
+    if (node.getBoundingClientRect().top < window.innerHeight * REVEAL_LOOKAHEAD) {
+      node.classList.add('is-visible')
+    } else {
+      deferred.push(node)
+    }
+  })
+
   revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -410,7 +447,7 @@ onMounted(() => {
     },
   )
 
-  revealNodes.forEach((node) => revealObserver?.observe(node))
+  deferred.forEach((node) => revealObserver?.observe(node))
 
   setHeroProgress()
   setMobileParallax()
@@ -431,7 +468,11 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
-const HOME_DESC = 'Wise Heritage is the Authorised Representative of EMS Dental in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, prophylaxis powders, and consumables for dental clinics nationwide.'
+// Kept byte-identical to the opening hero paragraph so the same sentence appears
+// whether Google uses the meta or pulls from the page. Sized by PIXEL width (~857px
+// against a ~920px desktop budget), not character count — the all-caps product names
+// are far wider per character than lowercase text.
+const HOME_DESC = 'Wise Heritage brings EMS AIRFLOW®, PIEZON® and Guided Biofilm Therapy (GBT) prophylaxis systems to dental practices in Malaysia.'
 
 // Full homepage title, used verbatim for <title>, og:title, and twitter:title.
 // Leading with the legal name gives Google no reason to prepend the site name

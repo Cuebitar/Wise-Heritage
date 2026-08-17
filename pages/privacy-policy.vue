@@ -169,7 +169,7 @@ const lastUpdated = 'August 2026'
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/privacy-policy`
-const DESC = 'How Wise Heritage Sdn Bhd collects, uses, and protects personal data submitted through wiseheritage.com.my, in accordance with Malaysia\'s Personal Data Protection Act 2010 (PDPA).'
+const DESC = 'How Wise Heritage Sdn Bhd collects, uses and protects personal data submitted through wiseheritage.com.my, under the Malaysian PDPA.'
 
 useSeoMeta({
   title: 'Privacy Policy',

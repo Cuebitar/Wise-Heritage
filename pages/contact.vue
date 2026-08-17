@@ -150,10 +150,10 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/contact`
-const DESC = 'Contact Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — for AIRFLOW® air polisher pricing, PIEZON® ultrasonic scaler enquiries, prophylaxis powder and consumable orders, and after-sales technical support.'
+const DESC = 'Contact Wise Heritage in Malaysia for EMS AIRFLOW® and PIEZON® quotes, powder and consumable orders, and technical support.'
 
 useSeoMeta({
-  title: 'Contact — EMS AIRFLOW® & PIEZON® Dental Equipment Enquiries Malaysia',
+  title: 'Contact — EMS Equipment Enquiries Malaysia',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',

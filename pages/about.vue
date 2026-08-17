@@ -138,10 +138,10 @@ onMounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/about`
-const DESC = 'Wise Heritage Sdn Bhd is the Authorised Representative of EMS Dental in Malaysia — supplying AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, GBT prophylaxis powders, and consumables to dental clinics across Malaysia.'
+const DESC = 'Wise Heritage Sdn Bhd is the Authorised Representative of EMS Dental in Malaysia, supplying AIRFLOW®, PIEZON® and GBT systems.'
 
 useSeoMeta({
-  title: 'About — Authorised Representative of EMS Dental Malaysia',
+  title: 'About — Authorised EMS Representative',
   description: DESC,
   ogUrl: PAGE,
   ogType: 'website',
