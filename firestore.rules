@@ -17,8 +17,8 @@ service cloud.firestore {
     }
 
     match /settings/{documentId} {
-      allow read: if documentId == 'companyProfile';
-      allow write: if documentId == 'companyProfile' && isAdmin();
+      allow read: if documentId == 'companyProfile' || documentId == 'catalogOrder';
+      allow write: if (documentId == 'companyProfile' || documentId == 'catalogOrder') && isAdmin();
     }
 
     function isAdmin() {

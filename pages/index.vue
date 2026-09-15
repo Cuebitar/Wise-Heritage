@@ -256,19 +256,34 @@ import heroVideo from '~/assets/main_video.mp4'
 import heroPoster from '~/assets/main.webp'
 import { useBlogsStore } from '~/stores/blogs'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
+import { sortCategories, sortProducts } from '~/composables/useCatalogOrder.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
+import { useProductsStore } from '~/stores/products'
 
 const { contactChannels, loadCompanyProfile, primaryStats, siteConfig } = useSiteContent()
 const { products, loadProducts } = usePublicProducts()
+const productsStore = useProductsStore()
 const blogsStore = useBlogsStore()
 blogsStore.fetchList()
 
 // Fetch during SSR so the featured product section is in the initial HTML
-await loadProducts()
+await Promise.all([loadProducts(), productsStore.fetchCatalogOrder()])
+
+// Same category → product arrangement as /products, so "Explore the EMS range"
+// scrolls through the catalog in the order set in the admin dashboard.
+const orderedProducts = computed(() => {
+  const map = new Map()
+  for (const product of products.value) {
+    if (!map.has(product.category)) map.set(product.category, [])
+    map.get(product.category).push(product)
+  }
+  return sortCategories([...map.keys()], productsStore.categoryOrder)
+    .flatMap((category) => sortProducts(map.get(category), productsStore.productOrder[category] ?? []))
+})
 
 // Featured carousel — flagship EMS product first, arrows rotate the centered card
 const carouselProducts = computed(() => {
-  const list = products.value
+  const list = orderedProducts.value
   const heroIndex = list.findIndex((product) => product.technicalSpecs?.Brand === 'EMS')
   return heroIndex > 0 ? [...list.slice(heroIndex), ...list.slice(0, heroIndex)] : list
 })

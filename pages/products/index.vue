@@ -206,12 +206,14 @@
 import { computed, nextTick, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useHead, useRouter, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
+import { sortCategories, sortProducts } from '~/composables/useCatalogOrder.js'
+import { useProductsStore } from '~/stores/products'
 
-const categoryOrder = ['AIRFLOW® Prophylaxis Systems', 'AIRFLOW® Handpieces', 'AIRFLOW® POWDER', 'PIEZON®', 'PIEZON® Handpieces', 'PIEZON® Instrument', 'Scalers & Polishers', 'Accessories']
 const { products, pending, loaded, error, loadProducts } = usePublicProducts()
+const productsStore = useProductsStore()
 
 // Fetch during SSR so the full catalog is in the initial HTML for crawlers
-await loadProducts()
+await Promise.all([loadProducts(), productsStore.fetchCatalogOrder()])
 
 const route = useRoute()
 const router = useRouter()
@@ -234,16 +236,11 @@ const groupedProducts = computed(() => {
     if (!map.has(product.category)) map.set(product.category, [])
     map.get(product.category).push(product)
   }
-  return Array.from(map.entries())
-    .sort(([a], [b]) => {
-      const ai = categoryOrder.indexOf(a)
-      const bi = categoryOrder.indexOf(b)
-      if (ai === -1 && bi === -1) return a.localeCompare(b)
-      if (ai === -1) return 1
-      if (bi === -1) return -1
-      return ai - bi
-    })
-    .map(([category, prods]) => ({ category, products: prods }))
+  return sortCategories([...map.keys()], productsStore.categoryOrder)
+    .map((category) => ({
+      category,
+      products: sortProducts(map.get(category), productsStore.productOrder[category] ?? []),
+    }))
 })
 
 const normalize = (s) => s?.toLowerCase().replace(/[^a-z0-9\s]/g, '') ?? ''

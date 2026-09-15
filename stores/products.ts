@@ -8,6 +8,7 @@ import {
   getDocs,
   orderBy,
   query,
+  serverTimestamp,
   setDoc,
   updateDoc,
   where,
@@ -26,6 +27,13 @@ export const useProductsStore = defineStore('products', {
     fetched: false,    // guards the public published-list fetch (/api/products)
     adminFetched: false, // guards the admin all-products fetch
     brands: [] as string[],
+
+    // Manually-set catalog arrangement (settings/catalogOrder): category display
+    // order, and per-category product display order. Drives both the admin
+    // listing and the public catalog page — see composables/useCatalogOrder.js.
+    categoryOrder: [] as string[],
+    productOrder: {} as Record<string, string[]>,
+    catalogOrderFetched: false,
   }),
 
   actions: {
@@ -37,6 +45,43 @@ export const useProductsStore = defineStore('products', {
       this.list = await $fetch('/api/products')
       this.fetched = true
       return this.list
+    },
+
+    // Manually-set category/product display order (settings/catalogOrder), served by
+    // the SSR-cached /api/catalog-order endpoint so the public catalog page and
+    // homepage render in the admin's chosen arrangement from first paint.
+    async fetchCatalogOrder({ force = false } = {}) {
+      if (this.catalogOrderFetched && !force) {
+        return { categoryOrder: this.categoryOrder, productOrder: this.productOrder }
+      }
+      const payload = await $fetch('/api/catalog-order')
+      this.categoryOrder = Array.isArray(payload?.categories) ? payload.categories : []
+      this.productOrder = payload?.products && typeof payload.products === 'object' ? payload.products : {}
+      this.catalogOrderFetched = true
+      return { categoryOrder: this.categoryOrder, productOrder: this.productOrder }
+    },
+
+    // Persists the admin's category display order. Merged into settings/catalogOrder
+    // so it never clobbers the per-category product order stored alongside it.
+    async saveCategoryOrder(order: string[]) {
+      const { $db } = useNuxtApp()
+      await setDoc(
+        doc($db, 'settings', 'catalogOrder'),
+        { categories: order, updatedAt: serverTimestamp() },
+        { merge: true },
+      )
+      this.categoryOrder = order
+    },
+
+    // Persists the admin's product display order within a single category.
+    async saveProductOrder(category: string, order: string[]) {
+      const { $db } = useNuxtApp()
+      await setDoc(
+        doc($db, 'settings', 'catalogOrder'),
+        { products: { [category]: order }, updatedAt: serverTimestamp() },
+        { merge: true },
+      )
+      this.productOrder = { ...this.productOrder, [category]: order }
     },
 
     // ── Admin ───────────────────────────────────────────────────────────────
