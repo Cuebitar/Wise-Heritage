@@ -412,6 +412,7 @@ const onCategoryReorder = async () => {
   orderSaving.value = true
   try {
     await productsStore.saveCategoryOrder(groups.value.map((g) => g.category))
+    showToast('Category order saved.', 'success')
   } catch (err) {
     console.error('[admin-product] failed to save category order:', err)
     showToast('Could not save category order. Please try again.', 'error')
@@ -424,6 +425,7 @@ const onProductReorder = async (group) => {
   orderSaving.value = true
   try {
     await productsStore.saveProductOrder(group.category, group.products.map((p) => p.firestoreId))
+    showToast('Product order saved.', 'success')
   } catch (err) {
     console.error('[admin-product] failed to save product order:', err)
     showToast('Could not save product order. Please try again.', 'error')

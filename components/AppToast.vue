@@ -42,7 +42,7 @@ const props = defineProps({
 const variants = {
   success: {
     icon: CheckCircleIcon,
-    classes: 'border-dental-blue bg-dental-blue text-white',
+    classes: 'border-dental-blue-dark bg-dental-blue-dark text-white',
   },
   error: {
     icon: ExclamationCircleIcon,
