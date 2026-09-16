@@ -23,7 +23,6 @@
  *
  * @type {{
  *   brand: string,
- *   subbrand: string,
  *   legalName: string,
  *   description: string,
  *   domain: string,
@@ -100,7 +99,6 @@ export const buildBusinessHours = (source = openingHours) =>
 
 export const siteConfig = {
   brand: 'Wise Heritage',
-  subbrand: 'EMS Clinical Systems',
   legalName: 'Wise Heritage Sdn Bhd',
   description:
     'Wise Heritage is the Authorised Representative of EMS Dental in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, prophylaxis powders, and consumables for dental clinics across Malaysia.',

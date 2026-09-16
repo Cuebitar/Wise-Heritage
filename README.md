@@ -109,7 +109,6 @@ Suggested fields:
 ```json
 {
   "brand": "Wise Heritage",
-  "subbrand": "EMS Clinical Systems",
   "legalName": "Wise Heritage Sdn. Bhd.",
   "description": "Short site-wide SEO description",
   "aboutDescription": "About page introduction",

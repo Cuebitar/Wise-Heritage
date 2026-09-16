@@ -106,7 +106,10 @@ export default defineNuxtConfig({
           href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
         },
         // Favicons — place these files in /public/
-        { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
+        // Points at the same file the navbar and footer render, so the tab icon can never
+        // drift from the on-page logo. Modern browsers prefer this SVG and rasterise it at
+        // device resolution; the .ico/.png below are the fallback for older ones.
+        { rel: 'icon', type: 'image/svg+xml', href: '/brand-logo.svg' },
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
         { rel: 'icon', type: 'image/png', sizes: '32x32', href: '/favicon-32x32.png' },
         { rel: 'apple-touch-icon', sizes: '180x180', href: '/apple-touch-icon.png' },

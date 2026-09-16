@@ -86,12 +86,15 @@
 
     <!-- Copyright bar -->
     <div class="border-t border-white/10">
-      <div class="shell flex flex-col gap-2 py-5 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between">
+      <!-- Bottom-right is kept clear of the floating WhatsApp button (fixed, 56px at
+           right-5/bottom-7 in app.vue): padded to the side when this row is horizontal,
+           and below it once the row stacks. -->
+      <div class="shell flex flex-col gap-2 py-5 pb-24 text-sm text-white/50 sm:flex-row sm:items-center sm:justify-between sm:pb-5">
         <p class="flex items-center gap-2.5">
-          <img src="/favicon.svg" alt="Wise Heritage logo" class="h-7 w-7 shrink-0" width="28" height="28" />
+          <img src="/brand-logo.svg" alt="Wise Heritage logo" class="h-8 w-8 shrink-0" width="32" height="32" />
           <span>© {{ new Date().getFullYear() }} {{ siteConfig.legalName }}. All rights reserved.</span>
         </p>
-        <p class="flex items-center gap-4">
+        <p class="flex items-center gap-4 sm:pr-20">
           <span>Authorised Representative of EMS Dental in Malaysia.</span>
           <NuxtLink to="/privacy-policy" class="underline underline-offset-2 transition hover:text-[#9fe0d1]">Privacy Policy</NuxtLink>
         </p>

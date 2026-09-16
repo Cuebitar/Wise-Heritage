@@ -99,7 +99,10 @@
      at the 1280px cap — keeps at least 80% of very wide screens filled. */
   @media (min-width: 1440px) {
     .shell {
-      max-width: 80vw;
+      /* max() so the container never becomes narrower than the max-w-7xl cap that
+         applies below this breakpoint. Plain 80vw made 1440-1600px tighter than
+         1439px, which squeezed the navbar until the wordmark truncated. */
+      max-width: max(80rem, 80vw);
     }
   }
 

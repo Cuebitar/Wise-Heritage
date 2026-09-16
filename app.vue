@@ -77,11 +77,14 @@ useHead({
             foundingDate: '1996',
             logo: {
               '@type': 'ImageObject',
-              url: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
-              width: 600,
-              height: 440,
+              // Served from our own domain rather than a Firebase Storage download URL: the
+              // bucket was the dev project and the token-bearing link is not a stable
+              // canonical asset for search engines.
+              url: `${siteConfig.value.domain}/logo-schema.png`,
+              width: 512,
+              height: 512,
             },
-            image: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Flogo.png?alt=media&token=4bf614db-1570-4ad4-99cc-d51dc6adb5d6',
+            image: `${siteConfig.value.domain}/logo-schema.png`,
             telephone: toE164(siteConfig.value.phone),
             email: siteConfig.value.contactEmail || siteConfig.value.email,
             address: {

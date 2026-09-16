@@ -5,35 +5,44 @@
         class="overflow-hidden border px-4 py-3 transition-all duration-300 sm:px-6 rounded-[2rem] bg-[rgba(255,250,243,0.7)] text-dental-text border-[rgba(19,54,74,0.12)] backdrop-blur-xl"
       >
         <div class="flex items-center justify-between gap-4">
-          <NuxtLink to="/" class="flex min-w-0 items-center gap-3">
+          <NuxtLink to="/" class="flex shrink-0 items-center gap-3">
             <img
-              src="/favicon.svg"
+              src="/brand-logo.svg"
               alt="Wise Heritage logo"
-              class="h-11 w-11 shrink-0"
-              width="44"
-              height="44"
+              class="h-11 w-11 shrink-0 sm:h-[52px] sm:w-[52px]"
+              width="52"
+              height="52"
             />
-            <div class="min-w-0">
-              <span class="block truncate font-heading leading-none text-2xl"
+            <span
+              class="hidden h-8 w-px shrink-0 bg-[rgba(19,54,74,0.18)] sm:block"
+              aria-hidden="true"
+            ></span>
+            <div>
+              <span
+                class="block whitespace-nowrap font-heading font-bold text-3xl/none lg:text-2xl/none xl:text-3xl/none"
                 >{{ siteConfig.brand }}</span
               >
-              <span class="block truncate text-sm font-bold uppercase tracking-[0.18em] opacity-70">{{ siteConfig.subbrand }}</span>
             </div>
           </NuxtLink>
 
-          <nav class="hidden items-center gap-6 lg:flex">
+          <nav class="hidden items-center gap-4 lg:flex xl:gap-7">
             <NuxtLink
               v-for="link in navLinks"
               :key="link.to"
               :to="link.to"
-              class="text-sm font-bold uppercase tracking-[0.18em] transition duration-300"
+              class="relative py-1 text-[15px] font-semibold leading-none transition duration-300"
               :class="
                 isActive(link.to)
                   ? 'text-dental-blue-dark'
-                  : 'opacity-75 hover:opacity-100'
+                  : 'text-dental-text/70 hover:text-dental-text'
               "
             >
               {{ link.label }}
+              <span
+                v-if="isActive(link.to)"
+                class="absolute -bottom-1.5 left-0 right-0 h-0.5 rounded-full bg-dental-blue"
+                aria-hidden="true"
+              ></span>
             </NuxtLink>
           </nav>
 

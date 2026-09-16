@@ -91,10 +91,6 @@
               <input id="brand" v-model="companyForm.brand" type="text" class="input-field" />
             </div>
             <div>
-              <label for="subbrand" class="mb-1.5 block text-sm font-medium text-dental-text">Subbrand</label>
-              <input id="subbrand" v-model="companyForm.subbrand" type="text" class="input-field" />
-            </div>
-            <div>
               <label for="legal-name" class="mb-1.5 block text-sm font-medium text-dental-text">Legal name</label>
               <input id="legal-name" v-model="companyForm.legalName" type="text" class="input-field" />
             </div>
@@ -208,7 +204,6 @@ const accountForm = reactive({
 
 const companyForm = reactive({
   brand: '',
-  subbrand: '',
   legalName: '',
   aboutDescription: '',
   domain: '',
@@ -236,7 +231,6 @@ const fillForms = () => {
   accountForm.currentPassword = ''
 
   companyForm.brand = siteConfig.value.brand ?? ''
-  companyForm.subbrand = siteConfig.value.subbrand ?? ''
   companyForm.legalName = siteConfig.value.legalName ?? ''
   companyForm.aboutDescription = siteConfig.value.aboutDescription ?? ''
   companyForm.domain = siteConfig.value.domain ?? ''
@@ -304,7 +298,6 @@ const saveCompany = async () => {
   try {
     await saveCompanyProfile({
       brand: companyForm.brand,
-      subbrand: companyForm.subbrand,
       legalName: companyForm.legalName,
       aboutDescription: companyForm.aboutDescription,
       domain: companyForm.domain,
