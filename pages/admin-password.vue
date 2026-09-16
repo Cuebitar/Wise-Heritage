@@ -18,13 +18,10 @@
         <form class="mt-6 w-full space-y-5" @submit.prevent="submitPasswordChange">
           <div class="w-full">
             <label for="current-password" class="mb-1.5 block text-sm font-medium text-dental-text">Current password</label>
-            <input
+            <PasswordField
               id="current-password"
               v-model="form.currentPassword"
-              type="password"
-              required
               autocomplete="current-password"
-              class="input-field"
               placeholder="Enter current password"
             />
           </div>
@@ -32,27 +29,21 @@
           <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:items-end">
             <div class="min-w-0">
               <label for="new-password" class="mb-1.5 block text-sm font-medium leading-snug text-dental-text">New password</label>
-              <input
+              <PasswordField
                 id="new-password"
                 v-model="form.newPassword"
-                type="password"
-                required
                 minlength="8"
                 autocomplete="new-password"
-                class="input-field"
                 placeholder="Use at least 8 characters"
               />
             </div>
             <div class="min-w-0">
               <label for="confirm-password" class="mb-1.5 block text-sm font-medium leading-snug text-dental-text">Confirm new password</label>
-              <input
+              <PasswordField
                 id="confirm-password"
                 v-model="form.confirmPassword"
-                type="password"
-                required
                 minlength="8"
                 autocomplete="new-password"
-                class="input-field"
                 placeholder="Repeat the new password"
               />
             </div>

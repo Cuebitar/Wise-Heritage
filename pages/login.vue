@@ -30,13 +30,10 @@
           </div>
           <div>
             <label for="login-password" class="mb-2 block text-base font-medium text-dental-text">Password</label>
-            <input
+            <PasswordField
               id="login-password"
               v-model="password"
-              type="password"
-              required
               placeholder="Enter your password"
-              class="input-field"
               autocomplete="current-password"
             />
           </div>
