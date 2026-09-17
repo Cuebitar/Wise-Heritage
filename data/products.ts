@@ -345,7 +345,7 @@ const productsBase: Product[] = [
       {
         "faqId": "0ef703ce",
         "question": "What are the key features of AIRFLOW® CLASSIC COMFORT Powder?",
-        "answer": "Composition: Sodium bicarbonate.\nParticle Size: Approximately 40 µm.\nApplications: Supragingival biofilm management, stain removal, and early calculus removal.\nFlavors: Available in Lemon, Mint, Cherry, and Neutral.\nPackaging: Supplied in 300 g bottles."
+        "answer": "Composition: Sodium bicarbonate.\nParticle Size: Approximately 40 µm.\nApplications: Supragingival biofilm management, stain removal, and early calculus removal.\nFlavors: Available in Lemon and Mint.\nPackaging: Supplied in 300 g bottles."
       },
       {
         "faqId": "6d59ed71",
@@ -2088,7 +2088,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
     standoutFeatures: [
       'Sodium bicarbonate formula targets supragingival biofilm, stains, and heavy pigmentation.',
       'Approximately 40 micron grain size improves comfort compared with classic coarser powders.',
-      'Available in patient-friendly Lemon, Mint, Cherry, and Neutral flavors.',
+      'Available in patient-friendly Lemon and Mint flavors.',
       'Designed for healthy enamel above the gumline.',
       'A useful companion powder for stubborn supragingival staining scenarios.',
     ],
@@ -2104,7 +2104,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       Composition: 'Sodium bicarbonate',
       'Particle size': 'Approximately 40 microns',
       Application: 'Supragingival use on healthy enamel',
-      Flavors: 'Lemon, Mint, Cherry, Neutral',
+      Flavors: 'Lemon, Mint',
       Packaging: '300 g bottle',
       Contraindication: 'Known sodium bicarbonate allergy',
     },
@@ -2117,7 +2117,7 @@ const productEnrichment: Record<string, ProductEnrichment> = {
       {
         faqId: '0ef703ce',
         question: 'What are the key characteristics of AIRFLOW® CLASSIC COMFORT Powder?',
-        answer: 'Composition: Sodium bicarbonate.\nParticle size: Approximately 40 µm for enhanced patient comfort.\nApplications: Supragingival biofilm removal, stain removal, and early calculus management.\nFlavors: Lemon, Mint, Cherry, and Neutral.\nPackaging: 300 g bottle.',
+        answer: 'Composition: Sodium bicarbonate.\nParticle size: Approximately 40 µm for enhanced patient comfort.\nApplications: Supragingival biofilm removal, stain removal, and early calculus management.\nFlavors: Lemon and Mint.\nPackaging: 300 g bottle.',
       },
       {
         faqId: '6d59ed71',

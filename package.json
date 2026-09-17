@@ -15,6 +15,7 @@
     "migrate-to-live": "node --env-file=.env scripts/migrate-to-live.mjs",
     "migrate": "node scripts/export-emulator.mjs && node --env-file=.env scripts/migrate-to-live.mjs",
     "pull-from-live": "node --env-file=.env scripts/pull-from-live.mjs",
+    "sync-staging": "node --env-file=.env scripts/sync-live-to-staging.mjs",
     "emulator": "firebase emulators:start",
     "emulator:save": "firebase emulators:export ./emulator-data",
     "emulator:load": "firebase emulators:start --import=./emulator-data"

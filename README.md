@@ -143,6 +143,22 @@ The admin script and server-side claims endpoint need Firebase Admin SDK credent
 npm run dev
 ```
 
+## Sync live data to staging
+
+Staging (`staging.wiseheritage.com.my`) has its own Firestore project (`wise-heritage-staging`) but reads the same Storage bucket as live, so product images work there as-is once the Firestore documents match. Mirror live Firestore into staging with:
+
+```bash
+npm run sync-staging
+```
+
+Options (pass after `--`):
+
+- `--dry-run` — show what would change without writing anything
+- `--prune` — also delete staging documents that no longer exist on live (asks for confirmation; add `--yes` to skip)
+- `--collections=products,settings` — limit the sync to specific collections
+
+Needs live admin credentials in `.env` and staging admin credentials in `.env.staging` (or set `STAGING_ENV_FILE`). Live is never written to. Auth users are not synced — staging keeps its own admin accounts.
+
 ## Firebase emulator commands
 
 The repo now includes [firebase.json](/Users/shawnliuhansheng/Development/Dental Showcase Website/firebase.json) and [firestore.rules](/Users/shawnliuhansheng/Development/Dental Showcase Website/firestore.rules) for local emulator use.
