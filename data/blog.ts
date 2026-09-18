@@ -35,7 +35,7 @@ With more than 500 partner clinics nationwide and over two decades of presence i
 ## A partnership, not a transaction
 
 Wise Heritage frames its relationship with partner clinics around the shared mission its principal EMS has set: happy and healthy patients, successful clinicians, and passionate partners. That means the work does not stop at delivery. Equipment installation, operator training, preventive maintenance, and a 24-hour priority technical response window are part of what clinic relationships include. GDPMD certification by BSI and MOF registration give clinics the confidence that every process from order to after-sales meets recognised quality standards. The first conversation with Wise Heritage is the beginning of a long-term clinical support relationship — not the end of a sale.`,
-    coverImageUrl: '/images/blog/hero-dental-chair.png',
+    coverImageUrl: '/images/blog/gbt-lounge-chair.webp',
     tags: ['Company', 'About Us', 'EMS', 'Prophylaxis'],
     type: 'article',
     linkedProductIds: ['airflow-prophylaxis-master', 'piezocare-ultrasonic-scaler'],
