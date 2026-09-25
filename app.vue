@@ -37,6 +37,7 @@ import { computed, onMounted } from 'vue'
 import { useHead, useRoute } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 import { siteConfig as siteDefaults, toE164 } from '~/data/site.js'
+import { SITE_GENERIC_TERMS } from '~/data/seoTerms.js'
 
 const { siteConfig, loadCompanyProfile } = useSiteContent()
 const route = useRoute()
@@ -129,8 +130,12 @@ useHead({
               { '@type': 'PropertyValue', name: 'MDA Establishment License No.', value: 'MDA-4285-WDP123' },
               { '@type': 'PropertyValue', name: 'GDPMD Certificate No. (BSI)', value: 'FS608578' },
             ],
+            // knowsAbout carries the generic equipment vocabulary. An assistant asked
+            // "who supplies dental air polishers in Malaysia" can match this entity
+            // without already knowing AIRFLOW® is a brand of air polisher.
+            knowsAbout: SITE_GENERIC_TERMS,
             description:
-              'Wise Heritage is the Authorised Representative of EMS Dental (Switzerland) in Malaysia — supplying AIRFLOW® prophylaxis systems, PIEZON® scalers, prophylaxis powders, and consumables to dental clinics nationwide.',
+              'Wise Heritage is the Authorised Representative of EMS Dental (Switzerland) in Malaysia — supplying AIRFLOW® dental air polishers (air polishing units), PIEZON® ultrasonic scalers, prophylaxis powders, and consumables to dental clinics nationwide.',
           },
           {
             '@type': 'WebSite',
@@ -138,7 +143,7 @@ useHead({
             url: siteConfig.value.domain,
             name: siteConfig.value.brand,
             alternateName: siteConfig.value.legalName,
-            description: 'Authorised Representative of EMS Dental in Malaysia — prophylaxis systems, scalers, powders, and consumables.',
+            description: 'Authorised Representative of EMS Dental in Malaysia — dental air polishers, ultrasonic scalers, prophylaxis powders, and consumables.',
             publisher: { '@id': 'https://wiseheritage.com.my/#organization' },
             inLanguage: 'en-MY',
             potentialAction: {

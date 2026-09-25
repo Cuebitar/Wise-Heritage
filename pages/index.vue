@@ -58,7 +58,7 @@
               <div class="flex items-center justify-between gap-4 border-b border-white/10 pb-4 lg:pb-3">
                 <div>
                   <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">EMS AIRFLOW®</p>
-                  <p class="mt-2 text-sm text-white/60">A guided prophylaxis system designed for efficient biofilm management, stain removal, and a more comfortable hygiene workflow.</p>
+                  <p class="mt-2 text-sm text-white/60">A Swiss-made dental air polisher built for efficient biofilm management, stain removal, and a more comfortable hygiene workflow.</p>
                 </div>
               </div>
 
@@ -78,7 +78,7 @@
             <div class="grid gap-3 md:grid-cols-2 lg:grid-cols-3 grid-cols-1">
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0" data-depth="16">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">EMS focus</p>
-                <h2 class="mt-3 font-heading text-[1.25rem] leading-[1.02]">Expert in EMS AIRFLOW®, PIEZON® and Guided Biofilm Therapy (GBT) prophylaxis systems.</h2>
+                <h2 class="mt-3 font-heading text-[1.25rem] leading-[1.02]">Expert in EMS AIRFLOW® air polishers, PIEZON® ultrasonic scalers and Guided Biofilm Therapy (GBT).</h2>
               </div>
 
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0.08" data-depth="20">

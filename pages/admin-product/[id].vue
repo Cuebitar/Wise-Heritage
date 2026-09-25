@@ -243,6 +243,38 @@
               </div>
             </div>
 
+            <!-- Official EMS Dental page -->
+            <div :data-has-error="errors['basic.emsDentalUrl'] ? '' : undefined">
+              <label for="emsDentalUrl" class="field-label">
+                EMS Dental Product Page
+                <span class="ml-2 text-xs font-normal text-dental-secondary">(optional)</span>
+              </label>
+              <div class="flex gap-2">
+                <input
+                  id="emsDentalUrl"
+                  v-model="basic.emsDentalUrl"
+                  type="url"
+                  inputmode="url"
+                  placeholder="https://www.ems-dental.com/en/..."
+                  class="input-field"
+                  :class="errors['basic.emsDentalUrl'] ? 'err-border' : ''"
+                  :aria-describedby="errors['basic.emsDentalUrl'] ? 'err-ems-url' : 'hint-ems-url'"
+                  @input="markDirty"
+                />
+                <a
+                  v-if="isValidEmsDentalUrl(basic.emsDentalUrl.trim())"
+                  :href="basic.emsDentalUrl.trim()"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn-secondary shrink-0 !px-4"
+                >Open ↗</a>
+              </div>
+              <div class="field-footer">
+                <FieldError id="err-ems-url" :msg="errors['basic.emsDentalUrl']" />
+                <span v-if="!errors['basic.emsDentalUrl']" id="hint-ems-url" class="text-xs text-dental-secondary">Shown on the product page as a link to the official EMS Dental page.</span>
+              </div>
+            </div>
+
           </div>
         </div>
 
@@ -950,6 +982,7 @@ import {
 import {
   CATEGORIES,
   getVideoThumbnail,
+  isValidEmsDentalUrl,
   useProductForm,
 } from '~/composables/useProductForm'
 import { useProductsStore } from '~/stores/products'

@@ -166,6 +166,19 @@ export const getVideoThumbnail = (url) => {
   return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : null
 }
 
+// ─── Official EMS Dental page URL ────────────────────────────────────────────
+
+// Accepts ems-dental.com and any of its subdomains (regional sites, www)
+export const isValidEmsDentalUrl = (url) => {
+  try {
+    const { protocol, hostname } = new URL(url)
+    return (protocol === 'https:' || protocol === 'http:')
+      && (hostname === 'ems-dental.com' || hostname.endsWith('.ems-dental.com'))
+  } catch (_) {
+    return false
+  }
+}
+
 // ─── Composable ──────────────────────────────────────────────────────────────
 
 export const useProductForm = () => {
@@ -183,6 +196,7 @@ export const useProductForm = () => {
     category: '',
     subcategory: '',
     shortDescription: '',
+    emsDentalUrl: '',
     isPublished: false,
   })
 
@@ -227,6 +241,7 @@ export const useProductForm = () => {
   watch(() => basic.subcategory, () => _clearErr('basic.subcategory'))
   watch(() => basic.shortDescription, () => _clearErr('basic.shortDescription'))
   watch(() => basic.longDescription, () => _clearErr('basic.longDescription'))
+  watch(() => basic.emsDentalUrl, () => _clearErr('basic.emsDentalUrl'))
   watch(features, (v) => v.forEach((_, i) => _clearErr(`features.${i}`)), { deep: true })
   watch(benefits, (v) => v.forEach((_, i) => _clearErr(`benefits.${i}`)), { deep: true })
   watch(specs, (v) => v.forEach((_, i) => { _clearErr(`specs.${i}.label`); _clearErr(`specs.${i}.value`) }), { deep: true })
@@ -318,6 +333,7 @@ export const useProductForm = () => {
       category: data.category || '',
       subcategory: data.subcategory || '',
       shortDescription: data.shortDescription || data.description || '',
+      emsDentalUrl: data.emsDentalUrl || '',
       isPublished: data.isPublished ?? false,
     })
 
@@ -407,6 +423,10 @@ export const useProductForm = () => {
 
     if (!basic.shortDescription.trim()) e['basic.shortDescription'] = 'Short description is required'
     else if (basic.shortDescription.length > 300) e['basic.shortDescription'] = 'Maximum 300 characters'
+
+    // Optional — only validated when filled in
+    const emsUrl = (basic.emsDentalUrl || '').trim()
+    if (emsUrl && !isValidEmsDentalUrl(emsUrl)) e['basic.emsDentalUrl'] = 'Must be a full link to an ems-dental.com page (starting with https://)'
 
     features.value.forEach((f, i) => {
       if (!f.value.trim()) e[`features.${i}`] = 'Feature text is required'
@@ -521,7 +541,7 @@ export const useProductForm = () => {
 
   const discardDraft = () => {
     localStorage.removeItem(DRAFT_KEY)
-    Object.assign(basic, { name: '', slug: '', brand: '', category: '', subcategory: '', shortDescription: '', isPublished: false })
+    Object.assign(basic, { name: '', slug: '', brand: '', category: '', subcategory: '', shortDescription: '', emsDentalUrl: '', isPublished: false })
     features.value = []
     benefits.value = []
     specs.value = []
@@ -592,6 +612,7 @@ export const useProductForm = () => {
         category: basic.category,
         subcategory: basic.subcategory,
         shortDescription: basic.shortDescription.trim(),
+        emsDentalUrl: (basic.emsDentalUrl || '').trim(),
         isPublished: basic.isPublished,
         standoutFeatures: features.value.map(f => f.value.trim()).filter(Boolean),
         practitionerBenefits: benefits.value.map(b => b.value.trim()).filter(Boolean),

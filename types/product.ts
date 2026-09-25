@@ -25,6 +25,8 @@ export interface Product {
   category: string
   subcategory: string
   shortDescription: string
+  /** Official product page on ems-dental.com; empty when not set */
+  emsDentalUrl?: string
   standoutFeatures: string[]
   practitionerBenefits: string[]
   isPublished: boolean
