@@ -14,7 +14,7 @@ Wise Heritage Sdn Bhd was founded in 1996 and has spent almost thirty years doin
 
 ## The Authorised Representative for EMS Dental in Malaysia
 
-At the heart of everything Wise Heritage does is an authorised partnership with Electro Medical Systems SA — EMS Dental of Switzerland. EMS is the inventor of Guided Biofilm Therapy and the manufacturer behind the AIRFLOW® Prophylaxis Master, PIEZON® ultrasonic scalers, and PERIOFLOW® subgingival instruments. As the Authorised Representative for EMS in Malaysia, Wise Heritage provides the complete and genuine EMS product range backed by the manufacturer's clinical evidence, warranty chain, and support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive equipment that is legally compliant, locally supported, and registered with the Medical Device Authority under Establishment License MDA-4285-WDP123.
+At the heart of everything Wise Heritage does is an authorised partnership with Electro Medical Systems SA — EMS Dental of Switzerland. EMS is the inventor of Guided Biofilm Therapy and the manufacturer behind the AIRFLOW® Prophylaxis Master, PIEZON® ultrasonic scalers, and PERIOFLOW® subgingival instruments. As the Authorised Representative for EMS in Malaysia, Wise Heritage provides the complete and genuine EMS product range backed by the manufacturer's clinical evidence, warranty chain, and support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive equipment that is legally compliant, locally supported, and registered with the Medical Device Authority under Establishment License MDA-9923-W126.
 
 ## The only Malaysian company focused solely on dental prophylaxis
 

@@ -127,7 +127,7 @@ useHead({
               { '@type': 'PropertyValue', name: 'SSM Registration No.', value: '199601031557' },
               { '@type': 'PropertyValue', name: 'SSM Registration No. (Legacy)', value: '403909-A' },
               { '@type': 'PropertyValue', name: 'MOF Registration No.', value: '357-00051429' },
-              { '@type': 'PropertyValue', name: 'MDA Establishment License No.', value: 'MDA-4285-WDP123' },
+              { '@type': 'PropertyValue', name: 'MDA Establishment License No.', value: 'MDA-9923-W126' },
               { '@type': 'PropertyValue', name: 'GDPMD Certificate No. (BSI)', value: 'FS608578' },
             ],
             // knowsAbout carries the generic equipment vocabulary. An assistant asked
