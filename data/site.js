@@ -115,7 +115,7 @@ export const siteConfig = {
   whatsappNumber: '60126419856',
   email: 'whdent3909@yahoo.com',
   contactEmail: 'whdent3909@yahoo.com',
-  phone: '+6012-6419856',
+  phone: '+603 7887 6928',
   mobile: '+6012-6419856',
   whatsappPrefillMessage: 'Hello Wise Heritage, I would like to enquire about your EMS dental equipment.',
   address,

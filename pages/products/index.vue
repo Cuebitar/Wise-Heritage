@@ -129,10 +129,16 @@
       style="scroll-margin-top: calc(var(--nav-offset) + 4rem);"
     >
       <!-- Category heading -->
-      <div class="mb-10 border-b border-[rgba(19,54,74,0.1)] pb-5">
+      <div class="mb-10 flex flex-col gap-3 border-b border-[rgba(19,54,74,0.1)] pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <h2 class="font-heading text-3xl font-semibold tracking-[-0.02em] uppercase lg:text-4xl">
           {{ group.category }}
         </h2>
+        <ul v-if="mdaCertsFor(group.category).length" class="flex flex-col gap-0.5 text-xs leading-5 text-dental-secondary sm:items-end sm:text-right">
+          <li v-for="cert in mdaCertsFor(group.category)" :key="cert.regNo">
+            <span class=" font-medium uppercase tracking-[0.12em]">MDA Product Cert. Reg. No.</span>
+            <span class="whitespace-nowrap font-bold"> {{ cert.regNo }}</span>
+          </li>
+        </ul>
       </div>
 
       <!-- Product grid -->
@@ -226,6 +232,15 @@ watch(searchQuery, (val) => {
   resultIndex.value = 0
   router.replace({ query: val ? { q: val } : {} })
 })
+
+const MDA_CERTS = [
+  { pattern: /^piezon/i, regNo: 'GB3226421-76262' },
+  { pattern: /^air-?flow.*prophylaxis/i, regNo: 'GB97258314717' },
+]
+
+// Certificates shown beside a category title, matched on the category name
+const mdaCertsFor = (category) =>
+  MDA_CERTS.filter(({ pattern }) => pattern.test(category ?? ''))
 
 const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 

@@ -14,7 +14,7 @@ Wise Heritage Sdn Bhd was founded in 1996 and has spent almost thirty years doin
 
 ## The Authorised Representative for EMS Dental in Malaysia
 
-At the heart of everything Wise Heritage does is an authorised partnership with Electro Medical Systems SA — EMS Dental of Switzerland. EMS is the inventor of Guided Biofilm Therapy and the manufacturer behind the AIRFLOW® Prophylaxis Master, PIEZON® ultrasonic scalers, and PERIOFLOW® subgingival instruments. As the Authorised Representative for EMS in Malaysia, Wise Heritage provides the complete and genuine EMS product range backed by the manufacturer's clinical evidence, warranty chain, and support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive equipment that is legally compliant, locally supported, and registered with the Medical Device Authority under Establishment License MDA-9923-W126.
+At the heart of everything Wise Heritage does is our authorised partnership with Electro Medical Systems SA , EMS Dental of Switzerland. As the inventor of Guided Biofilm Therapy, EMS manufactures the AIRFLOW®️ Prophylaxis Master, PIEZON®️ ultrasonic scalers, and PERIOFLOW®️ subgingival instruments. As EMS’s Authorised Representative in Malaysia, Wise Heritage provides the full range of genuine EMS products, backed by the manufacturer’s clinical evidence, warranty coverage, and comprehensive support infrastructure. Clinics purchasing EMS equipment through Wise Heritage receive products that are legally compliant, locally supported, and registered with the Malaysia Medical Device Authority (MDA).
 
 ## The only Malaysian company focused solely on dental prophylaxis
 
@@ -22,7 +22,7 @@ Malaysia has no shortage of dental suppliers, but Wise Heritage occupies an unus
 
 ## What Wise Heritage supplies
 
-The core product range centres on EMS Dental's flagship systems — the AIRFLOW® Prophylaxis Master for GBT-compliant practices, PIEZON® NO PAIN scalers, and PERIOFLOW® instruments for subgingival biofilm removal. Alongside the hardware, Wise Heritage supplies the full consumable ecosystem: PLUS powder in multiple formulations, PS instrument tips, and hygiene accessories built to EMS specification. Beyond EMS, the catalogue spans handpieces, scalers, polishers, and accessories across the four main categories that modern hygiene rooms require. New stock and product information is maintained actively as EMS's Swiss development pipeline continues to evolve.
+Our core product range features EMS Dental’s flagship systems: the AIRFLOW®️ Prophylaxis Master for fully GBT-compliant practices, PIEZON®️ NO PAIN scalers, and PERIOFLOW®️ instruments for effective subgingival biofilm removal. Complementing this hardware, Wise Heritage supplies the complete EMS consumable ecosystem , including AIRFLOW®️ CLASSIC COMFORT, and PLUS powder, PS instrument tips, and accessories manufactured to EMS’s exact specifications. Beyond the EMS portfolio, our catalogue includes handpieces, scalers, polishers, and accessories across all four key categories essential to a modern dental clinic. We actively update our inventory and product information to reflect the latest innovations from EMS’s ongoing research and development in Switzerland.
 
 ## Why Guided Biofilm Therapy changes the conversation
 
