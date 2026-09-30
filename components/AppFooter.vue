@@ -27,7 +27,7 @@
             </div>
             <div>
               <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">MDA Establishment Licence</dt>
-              <dd class="mt-0.5 text-white/80">MDA-4285-WDP123</dd>
+              <dd class="mt-0.5 text-white/80">MDA-9923-W126</dd>
             </div>
             <div>
               <dt class="text-xs font-semibold uppercase tracking-[0.12em] text-white/40">GDPMD Certified — BSI</dt>

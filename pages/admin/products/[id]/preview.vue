@@ -206,6 +206,18 @@
           </div>
         </section>
 
+        <!-- Official EMS Dental page -->
+        <section v-if="product.emsDentalUrl" class="shell">
+          <div class="surface-panel flex flex-col gap-6 p-7 lg:flex-row lg:items-center lg:justify-between">
+            <div class="max-w-2xl">
+              <p class="section-kicker">From the manufacturer</p>
+              <h2 class="mt-3 font-heading text-3xl sm:text-4xl">Explore {{ product.name }} on EMS Dental</h2>
+              <p class="mt-3 break-all text-xs text-dental-secondary">{{ product.emsDentalUrl }}</p>
+            </div>
+            <a :href="product.emsDentalUrl" target="_blank" rel="noopener" class="btn-secondary shrink-0">Visit EMS Dental ↗</a>
+          </div>
+        </section>
+
         <!-- FAQs -->
         <section v-if="faqItems.length" class="shell">
           <div class="surface-panel p-7">

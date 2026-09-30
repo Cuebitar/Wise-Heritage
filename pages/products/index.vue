@@ -4,9 +4,9 @@
     <section class="shell">
       <div class="max-w-2xl">
         <p class="section-kicker mb-3">Product Catalog</p>
-        <h1 class="headline">EMS AIRFLOW®, PIEZON® &amp; GBT Equipment</h1>
+        <h1 class="headline">EMS AIRFLOW® Air Polishers, PIEZON® Scalers &amp; GBT Equipment</h1>
         <p class="section-copy mt-4">
-          Browse our full range of EMS dental equipment — air polishing systems, ultrasonic scalers, prophylaxis powders, and Guided Biofilm Therapy accessories.
+          Browse our full range of EMS dental equipment in Malaysia — AIRFLOW® air polishers, PIEZON® ultrasonic scalers, prophylaxis powders, and Guided Biofilm Therapy accessories.
         </p>
       </div>
     </section>
@@ -306,18 +306,21 @@ onUnmounted(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 const PAGE = `${BASE}/products`
-const DESC = 'Browse the EMS catalog in Malaysia: AIRFLOW® air polishers, PIEZON® scalers, prophylaxis powders, consumables and accessories.'
+// Leads with the generic nouns ("air polishers", "ultrasonic scalers") and carries the
+// EMS brand names alongside them, so the page can match both a brand search and a
+// category search. See data/seoTerms.js.
+const DESC = 'Dental air polishers, ultrasonic scalers and prophylaxis powders in Malaysia — the EMS AIRFLOW® and PIEZON® catalog, with consumables and accessories.'
 
 useSeoMeta({
-  title: 'EMS AIRFLOW® & PIEZON® Catalog Malaysia',
+  title: 'Dental Air Polishers & Ultrasonic Scalers Malaysia — EMS AIRFLOW® & PIEZON® Catalog',
   description: DESC,
-  keywords: 'EMS dental equipment, EMS AIRFLOW, EMS PIEZON, EMS equipment Malaysia, dentist equipment, dental equipment Malaysia, dental clinic equipment, dental equipment supplier Malaysia, ultrasonic scaler, air polishing, Guided Biofilm Therapy, Wise Heritage',
+  keywords: 'dental air polisher Malaysia, air polishing unit, air polishing machine, dental ultrasonic scaler Malaysia, piezo scaler, dental prophylaxis powder, air polishing powder, EMS dental equipment, EMS AIRFLOW, EMS PIEZON, EMS equipment Malaysia, dentist equipment, dental equipment Malaysia, dental clinic equipment, dental equipment supplier Malaysia, Guided Biofilm Therapy, Wise Heritage',
   ogUrl: PAGE,
   ogType: 'website',
-  ogTitle: 'EMS Dental Equipment Catalog — AIRFLOW® & PIEZON® | Wise Heritage Malaysia',
+  ogTitle: 'Dental Air Polishers & Ultrasonic Scalers Malaysia — EMS AIRFLOW® & PIEZON® | Wise Heritage',
   ogDescription: DESC,
   ogImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
-  twitterTitle: 'EMS AIRFLOW® & PIEZON® Equipment Catalog | Wise Heritage',
+  twitterTitle: 'Dental Air Polishers & Scalers Malaysia — EMS AIRFLOW® & PIEZON®',
   twitterDescription: DESC,
   twitterImage: 'https://firebasestorage.googleapis.com/v0/b/wise-heritage-dev.firebasestorage.app/o/site%2Fog-image.png?alt=media&token=edee545a-5948-41ae-b768-bf22e2ad3015',
 })

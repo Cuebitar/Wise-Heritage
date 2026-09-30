@@ -100,8 +100,11 @@ export const buildBusinessHours = (source = openingHours) =>
 export const siteConfig = {
   brand: 'Wise Heritage',
   legalName: 'Wise Heritage Sdn Bhd',
+  // Sitewide fallback meta description. Pairs each EMS brand name with the generic
+  // noun buyers search for — "AIRFLOW® air polishers", not "AIRFLOW® systems" — so the
+  // brand/category equivalence is stated, not inferred. See data/seoTerms.js.
   description:
-    'Wise Heritage is the Authorised Representative of EMS Dental in Malaysia — AIRFLOW® air polishing systems, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, prophylaxis powders, and consumables for dental clinics across Malaysia.',
+    'Wise Heritage is the Authorised Representative of EMS Dental in Malaysia — AIRFLOW® dental air polishers, PIEZON® ultrasonic scalers, Guided Biofilm Therapy (GBT) equipment, prophylaxis powders, and consumables for dental clinics across Malaysia.',
   // Rendered as the second intro paragraph on /about, and editable from the admin
   // profile page. The first paragraph there is fixed in code because it carries the
   // regulatory positioning claim ("Authorised Representative"), which should not be

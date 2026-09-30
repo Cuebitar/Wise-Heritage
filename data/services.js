@@ -11,7 +11,7 @@ export const services = [
         icon: '⚡',
         title: 'Emergency Repair',
         description: 'Fast-response repairs for breakdowns that disrupt your clinic schedule. We carry genuine spare parts and aim to minimise patient appointment disruption.',
-        features: ['Priority emergency response', 'Genuine OEM spare parts', 'On-site technician dispatch', 'All major brands serviced', 'Transparent repair reporting'],
+        features: ['Priority emergency response', 'Genuine EMS after sales service spare part', 'On-site technician dispatch', 'All major brands serviced', 'Transparent repair reporting'],
     },
     {
         id: 3,
@@ -32,7 +32,7 @@ export const services = [
         icon: '🛡️',
         title: 'Warranty & Extended Coverage',
         description: 'Manufacturer warranty backed by extended coverage options — so a failed component never becomes a financial or clinical burden for your practice.',
-        features: ['Up to 5-year coverage', 'Parts & labour included', 'Loan equipment provided', 'Clear coverage documentation', 'Transferable on clinic sale'],
+        features: ['Up to 3-years coverage', 'Parts & labour included', 'Loan equipment provided', 'Clear coverage documentation', 'Transferable on clinic sale'],
     },
     {
         id: 6,

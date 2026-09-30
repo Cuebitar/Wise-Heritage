@@ -96,6 +96,20 @@
                 <span>Local after-sales support</span>
               </div>
             </div>
+
+            <a
+              v-if="emsDentalUrl"
+              :href="emsDentalUrl"
+              target="_blank"
+              rel="noopener"
+              class="group mt-6 inline-flex items-center gap-2 self-start text-sm font-bold text-dental-blue-dark transition hover:text-dental-blue"
+            >
+              <span class="border-b border-[rgba(19,54,74,0.25)] pb-0.5 transition group-hover:border-dental-blue">View full details on the official EMS Dental site</span>
+              <svg class="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+              </svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
           </div>
         </div>
       </section>
@@ -130,6 +144,37 @@
                 <h3 class="text-3xl">{{ feature.title }}</h3>
                 <p class="mt-3 text-sm leading-7 text-white/68">{{ feature.description }}</p>
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Official manufacturer page — only when the admin has linked one -->
+      <section v-if="emsDentalUrl" class="shell mt-10 sm:mt-0">
+        <div class="surface-panel relative overflow-hidden p-7 sm:p-9">
+          <div class="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full bg-[radial-gradient(circle,rgba(46,140,139,0.14),transparent_70%)]"></div>
+          <div class="relative flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+            <div class="max-w-2xl">
+              <p class="section-kicker">From the manufacturer</p>
+              <h2 class="mt-3 font-heading text-3xl leading-[1.05] sm:text-4xl">Explore {{ product.name }} on EMS Dental</h2>
+              <p class="mt-4 text-sm leading-7 text-dental-secondary sm:text-base">
+                See clinical background, product videos, and the complete manufacturer documentation on the official EMS Dental website. When you're ready, Wise Heritage handles quotes, delivery, training, and service in Malaysia.
+              </p>
+            </div>
+            <div class="flex shrink-0 flex-col gap-2 sm:items-start lg:items-end">
+              <a
+                :href="emsDentalUrl"
+                target="_blank"
+                rel="noopener"
+                class="btn-secondary"
+              >
+                Visit EMS Dental
+                <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9" />
+                </svg>
+                <span class="sr-only">(opens in a new tab)</span>
+              </a>
+              <p class="text-xs text-dental-secondary">{{ emsDentalHost }} · opens in a new tab</p>
             </div>
           </div>
         </div>
@@ -223,6 +268,7 @@ import { computed, onMounted, ref, watch } from 'vue'
 import { useHead, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
+import { genericLabelFor, genericTermsFor } from '~/data/seoTerms.js'
 
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
@@ -285,6 +331,20 @@ const heroSummary = computed(() => {
   return `${desc} Available from Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — with installation support, operator training, and after-sales service.`
 })
 
+// Only render http(s) links — the field is admin-entered, so never trust it as an href blindly
+const emsDentalUrl = computed(() => {
+  const url = product.value?.emsDentalUrl?.trim()
+  return url && /^https?:\/\//i.test(url) ? url : ''
+})
+
+const emsDentalHost = computed(() => {
+  try {
+    return new URL(emsDentalUrl.value).hostname.replace(/^www\./, '')
+  } catch (_) {
+    return 'ems-dental.com'
+  }
+})
+
 const displayBrand = computed(() => product.value?.brand || product.value?.technicalSpecs?.Brand || 'Brand available on request')
 
 const heroInfoRows = computed(() => {
@@ -321,15 +381,24 @@ const relatedProducts = computed(() => {
 
 const BASE = 'https://wiseheritage.com.my'
 
+// The generic noun a buyer actually searches for ("Dental Air Polisher"), derived from
+// the product's own name/category. EMS brand names are not generic search terms — see
+// data/seoTerms.js for why the bridge has to be stated rather than inferred.
+const genericLabel = computed(() => genericLabelFor(product.value))
+const genericTerms = computed(() => genericTermsFor(product.value))
+
 const productDesc = computed(() => {
   if (!product.value) return 'EMS dental equipment — Wise Heritage Malaysia'
   const short = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
-  const cat = product.value.category ? `${product.value.category} ` : ''
-  return `${product.value.name} — EMS ${cat}dental equipment. ${short} Available from Wise Heritage, the Authorised Representative of EMS Dental in Malaysia. Contact for pricing and support.`
+  // Generic label replaces the old "EMS <category> dental equipment" phrasing: it is
+  // shorter (leaving more of the 155-char SERP budget for the real description) and it
+  // is the wording people search.
+  return `${product.value.name} — EMS ${genericLabel.value.toLowerCase()} in Malaysia. ${short} Available from Wise Heritage, the Authorised Representative of EMS Dental. Contact for pricing and support.`
 })
 
-// Main keyword: product name + category + EMS, followed by sub keywords
-// covering dentist equipment, EMS equipment, and Malaysia-distributor terms.
+// Main keyword: product name + category + EMS, followed by the generic equipment
+// nouns buyers actually search, then sub keywords covering dentist equipment,
+// EMS equipment, and Malaysia-distributor terms.
 const productKeywords = computed(() => {
   const subKeywords = [
     'EMS dental equipment',
@@ -350,16 +419,25 @@ const productKeywords = computed(() => {
     product.value.category ? `EMS ${product.value.category}` : '',
     product.value.subcategory ? product.value.subcategory.replace(/[®™]/g, '') : '',
   ]
-  return [...new Set([...mainKeywords, ...subKeywords].filter(Boolean))].join(', ')
+  // Generic terms both bare and geo-qualified — "dental air polisher" and
+  // "dental air polisher Malaysia" are separate queries.
+  const generics = genericTerms.value.flatMap((term) => {
+    const lower = term.toLowerCase()
+    return [lower, `${lower} Malaysia`]
+  })
+  return [...new Set([...mainKeywords, ...generics, ...subKeywords].filter(Boolean))].join(', ')
 })
 
 useSeoMeta({
-  title: () => product.value ? `${product.value.name} | EMS Dental Equipment Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  // Brand name first (that is what the page is about), generic noun second (that is
+  // what gets typed into the search box) — e.g.
+  // "AIRFLOW® Prophylaxis Master | Dental Air Polisher Malaysia".
+  title: () => product.value ? `${product.value.name} | ${genericLabel.value} Malaysia` : 'EMS Dental Equipment | Wise Heritage',
   description: () => productDesc.value,
   keywords: () => productKeywords.value,
   ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
   ogType: 'website',
-  ogTitle: () => product.value ? `${product.value.name} | EMS ${product.value.category || 'Dental Equipment'} Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage Malaysia',
+  ogTitle: () => product.value ? `${product.value.name} | EMS ${genericLabel.value} Malaysia — Wise Heritage` : 'EMS Dental Equipment | Wise Heritage Malaysia',
   ogDescription: () => productDesc.value,
   ogImage: () => {
     const img = product.value?.images?.find(i => i.isPrimary) ?? product.value?.images?.[0]
@@ -408,14 +486,24 @@ useHead({
               '@type': 'Product',
               '@id': `${BASE}/products/${product.value.slug}`,
               name: product.value.name,
+              // The generic equivalents, stated rather than left to be inferred: an
+              // assistant asked for "a dental air polisher in Malaysia" can match this
+              // product without already knowing that AIRFLOW® is an air polisher.
+              alternateName: genericTerms.value,
               description: product.value.shortDescription,
               url: `${BASE}/products/${product.value.slug}`,
+              // The manufacturer's own page for this exact product — ties this listing
+              // to the canonical EMS entity for search engines and assistants.
+              ...(emsDentalUrl.value ? { sameAs: [emsDentalUrl.value] } : {}),
               image: primaryImage ? [primaryImage.url] : [],
               brand: {
                 '@type': 'Brand',
                 name: displayBrand.value,
               },
-              category: product.value.category,
+              // Falls back to the generic label — category is empty on a fair number of
+              // Firestore products, and an empty category is worse than a generic one.
+              category: product.value.category || genericLabel.value,
+              keywords: genericTerms.value.map((term) => term.toLowerCase()).join(', '),
               offers: {
                 '@type': 'Offer',
                 url: `${BASE}/products/${product.value.slug}`,
@@ -439,7 +527,12 @@ useHead({
               itemListElement: [
                 { '@type': 'ListItem', position: 1, name: 'Home', item: BASE },
                 { '@type': 'ListItem', position: 2, name: 'Catalog', item: `${BASE}/products` },
-                { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products#${categoryId(product.value.category)}` },
+                // Products with an empty category previously emitted name:"" and a
+                // "#cat-" anchor that matches no section — both invalid. Fall back to
+                // the generic label and, with no category to anchor to, the catalog root.
+                product.value.category
+                  ? { '@type': 'ListItem', position: 3, name: product.value.category, item: `${BASE}/products#${categoryId(product.value.category)}` }
+                  : { '@type': 'ListItem', position: 3, name: genericLabel.value, item: `${BASE}/products` },
                 { '@type': 'ListItem', position: 4, name: product.value.name, item: `${BASE}/products/${product.value.slug}` },
               ],
             },
