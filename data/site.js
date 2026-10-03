@@ -57,8 +57,7 @@ export const geo = {
 
 /** 24-hour times, so they can be emitted straight into schema.org openingHours. */
 export const openingHours = [
-  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-  { days: ['Saturday'], opens: '09:00', closes: '13:00' },
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }
 ]
 
 const DAY_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -185,7 +184,7 @@ export const contactChannels = [
     label: 'WhatsApp',
     value: '+6012-6419856',
     href: buildWhatsappLink(siteConfig),
-    note: 'Fastest route for product availability and quotes',
+    note: 'Fastest route for product availability and quotes (During working hours)',
   },
   {
     label: 'Email',

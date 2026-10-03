@@ -73,7 +73,7 @@ export const useSiteContent = () => {
         label: 'WhatsApp',
         value: current.mobile || defaultContactChannels[0].value,
         href: current.whatsappLink,
-        note: 'Fastest route for product availability and quotes',
+        note: 'Fastest route for product availability and quotes (During working hours)',
       },
       {
         label: 'Email',
