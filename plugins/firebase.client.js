@@ -1,27 +1,70 @@
 /**
  * plugins/firebase.client.js
  * ─────────────────────────────────────────────────────────────────────────────
- * Client-only Firebase plugin. Initializes the Firebase app, Auth, and
- * Firestore, then blocks until the first onAuthStateChanged event resolves so
- * that auth state is always available before any route middleware runs.
+ * Client-only, LAZY Firebase plugin. The Firebase SDK (app + App Check/reCAPTCHA
+ * + Auth + Firestore) is several hundred kB of JS, and public pages never need
+ * it to render — products, catalog order and the company profile all come from
+ * the server API. Importing it statically put the whole SDK in the entry chunk
+ * and made every visitor wait on an auth round-trip before the app hydrated.
  *
- * Provides:
+ * Nothing is downloaded until `$ensureFirebase()` is first called:
+ *  - middleware/firebase.global.js calls it before /login and /admin* routes,
+ *    so those pages can keep reading `$db` / `$firebaseAuth` synchronously;
+ *  - the contact form calls it on submit.
+ *
+ * Once resolved, provides:
  *  - $firebaseAuth  — Firebase Auth instance
  *  - $db            — Firestore instance
  *
- * Sets global state:
+ * Sets global state (only after first initialisation):
  *  - auth_user  (useState) — Current Firebase User or null
  *  - auth_ready (useState) — True once the first auth state event has fired
  * ─────────────────────────────────────────────────────────────────────────────
  */
 
-import { getApp, getApps, initializeApp } from "firebase/app";
-import { initializeAppCheck, ReCaptchaV3Provider } from "firebase/app-check";
-import { connectAuthEmulator, getAuth, onIdTokenChanged } from "firebase/auth";
-import { connectFirestoreEmulator, getFirestore } from "firebase/firestore";
+export default defineNuxtPlugin((nuxtApp) => {
+  let ready = null
 
-export default defineNuxtPlugin(async () => {
-  const config = useRuntimeConfig();
+  const ensureFirebase = () => {
+    ready ??= initFirebase(nuxtApp).catch((error) => {
+      // Allow a retry (e.g. after a flaky network) instead of caching the failure.
+      ready = null
+      throw error
+    })
+    return ready
+  }
+
+  return {
+    provide: {
+      ensureFirebase,
+    },
+  };
+});
+
+async function initFirebase(nuxtApp) {
+  // Grab Nuxt-context-bound values before the first await — after it the
+  // composable context is gone.
+  const { config, authUser, authReady, authClaims } = nuxtApp.runWithContext(() => ({
+    config: useRuntimeConfig(),
+    authUser: useState("auth_user", () => null),
+    authReady: useState("auth_ready", () => false),
+    authClaims: useState("auth_claims", () => ({
+      role: null,
+      passwordUpdated: false,
+    })),
+  }));
+
+  const [
+    { getApp, getApps, initializeApp },
+    { initializeAppCheck, ReCaptchaV3Provider },
+    { connectAuthEmulator, getAuth, onIdTokenChanged },
+    { connectFirestoreEmulator, getFirestore },
+  ] = await Promise.all([
+    import("firebase/app"),
+    import("firebase/app-check"),
+    import("firebase/auth"),
+    import("firebase/firestore"),
+  ]);
 
   const firebaseConfig = {
     apiKey: config.public.firebaseApiKey,
@@ -82,15 +125,11 @@ export default defineNuxtPlugin(async () => {
     );
   }
 
-  const authUser = useState("auth_user", () => null);
-  const authReady = useState("auth_ready", () => false);
-  const authClaims = useState("auth_claims", () => ({
-    role: null,
-    passwordUpdated: false,
-  }));
+  nuxtApp.provide("firebaseAuth", auth);
+  nuxtApp.provide("db", db);
 
-  // Wait for Firebase to restore auth state before the app mounts.
-  // This ensures middleware always sees the correct user on first render.
+  // Wait for Firebase to restore auth state before resolving, so route
+  // middleware that awaited this always sees the correct user.
   await new Promise((resolve) => {
     let settled = false;
 
@@ -117,10 +156,5 @@ export default defineNuxtPlugin(async () => {
     });
   });
 
-  return {
-    provide: {
-      firebaseAuth: auth,
-      db,
-    },
-  };
-});
+  return { app, auth, db };
+}

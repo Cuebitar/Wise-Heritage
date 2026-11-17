@@ -327,7 +327,8 @@ const PAGE = `${BASE}/products`
 const DESC = 'Dental air polishers, ultrasonic scalers and prophylaxis powders in Malaysia — the EMS AIRFLOW® and PIEZON® catalog, with consumables and accessories.'
 
 useSeoMeta({
-  title: 'Dental Air Polishers & Ultrasonic Scalers Malaysia — EMS AIRFLOW® & PIEZON® Catalog',
+  // Full title (template disabled below) — generic nouns + EMS brands, ≤ 60 chars.
+  title: 'Air Polishers & Scalers Malaysia — EMS AIRFLOW® & PIEZON®',
   description: DESC,
   keywords: 'dental air polisher Malaysia, air polishing unit, air polishing machine, dental ultrasonic scaler Malaysia, piezo scaler, dental prophylaxis powder, air polishing powder, EMS dental equipment, EMS AIRFLOW, EMS PIEZON, EMS equipment Malaysia, dentist equipment, dental equipment Malaysia, dental clinic equipment, dental equipment supplier Malaysia, Guided Biofilm Therapy, Wise Heritage',
   ogUrl: PAGE,
@@ -341,6 +342,8 @@ useSeoMeta({
 })
 
 useHead({
+  // The title above is complete; appending "| Wise Heritage" would exceed 60 chars.
+  titleTemplate: null,
   link: [{ rel: 'canonical', href: PAGE }],
 })
 </script>

@@ -17,12 +17,19 @@ export default defineNuxtConfig({
     // Products are fetched live from Firestore via this endpoint
     sources: ['/api/sitemap-urls'],
     // Blog posts derived from data/blog.ts — same source as the public blog pages
-    urls: blogPosts
-      .filter(p => p.isPublished)
-      .map(p => ({
-        loc: `/blog/${p.slug}`,
-        lastmod: p.updatedAt.toISOString().slice(0, 10),
-      })),
+    urls: [
+      // Static pages whose head/markup changed — merged with auto-discovered routes.
+      // Update the date when a page's SEO-relevant output changes.
+      { loc: '/', lastmod: '2026-11-17' },
+      { loc: '/products', lastmod: '2026-11-17' },
+      { loc: '/services', lastmod: '2026-11-17' },
+      ...blogPosts
+        .filter(p => p.isPublished)
+        .map(p => ({
+          loc: `/blog/${p.slug}`,
+          lastmod: p.updatedAt.toISOString().slice(0, 10),
+        })),
+    ],
     // Exclude all admin and auth pages from auto-discovery
     exclude: [
       '/login',
@@ -96,11 +103,6 @@ export default defineNuxtConfig({
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'preload',
-          as: 'style',
-          href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
-        },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',

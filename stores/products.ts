@@ -1,18 +1,8 @@
 import { defineStore } from 'pinia'
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  orderBy,
-  query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
-  where,
-} from 'firebase/firestore'
+
+// Firestore is only needed by the admin actions below, so it is imported on demand:
+// a static import would pull the SDK into every public page that uses this store.
+const firestore = () => import('firebase/firestore')
 
 // Admin reads/writes go through the client SDK directly (see actions below), so
 // documents here are loosely typed Firestore data plus the doc id — not the
@@ -65,6 +55,7 @@ export const useProductsStore = defineStore('products', {
     // so it never clobbers the per-category product order stored alongside it.
     async saveCategoryOrder(order: string[]) {
       const { $db } = useNuxtApp()
+      const { doc, serverTimestamp, setDoc } = await firestore()
       await setDoc(
         doc($db, 'settings', 'catalogOrder'),
         { categories: order, updatedAt: serverTimestamp() },
@@ -76,6 +67,7 @@ export const useProductsStore = defineStore('products', {
     // Persists the admin's product display order within a single category.
     async saveProductOrder(category: string, order: string[]) {
       const { $db } = useNuxtApp()
+      const { doc, serverTimestamp, setDoc } = await firestore()
       await setDoc(
         doc($db, 'settings', 'catalogOrder'),
         { products: { [category]: order }, updatedAt: serverTimestamp() },
@@ -90,6 +82,7 @@ export const useProductsStore = defineStore('products', {
     async fetchAllForAdmin({ force = false } = {}) {
       if (this.adminFetched && !force) return this.adminList
       const { $db } = useNuxtApp()
+      const { collection, getDocs, orderBy, query } = await firestore()
       const snap = await getDocs(query(collection($db, 'products'), orderBy('name')))
       this.adminList = snap.docs.map((d) => ({ firestoreId: d.id, ...d.data() }))
       this.adminFetched = true
@@ -98,6 +91,7 @@ export const useProductsStore = defineStore('products', {
 
     async fetchById(id: string) {
       const { $db } = useNuxtApp()
+      const { doc, getDoc } = await firestore()
       const snap = await getDoc(doc($db, 'products', id))
       this.current = snap.exists() ? { firestoreId: snap.id, ...snap.data() } : null
       return this.current
@@ -105,6 +99,7 @@ export const useProductsStore = defineStore('products', {
 
     async fetchBrands() {
       const { $db } = useNuxtApp()
+      const { collection, getDocs } = await firestore()
       const snap = await getDocs(collection($db, 'products'))
       const seen = new Set<string>()
       for (const d of snap.docs) {
@@ -117,23 +112,27 @@ export const useProductsStore = defineStore('products', {
 
     async isSlugTaken(slug: string, excludeId: string | null = null) {
       const { $db } = useNuxtApp()
+      const { collection, getDocs, query, where } = await firestore()
       const snap = await getDocs(query(collection($db, 'products'), where('slug', '==', slug)))
       return snap.docs.some((d) => d.id !== excludeId)
     },
 
     async createProduct(data: Record<string, any>) {
       const { $db } = useNuxtApp()
+      const { addDoc, collection } = await firestore()
       const docRef = await addDoc(collection($db, 'products'), data)
       return docRef.id
     },
 
     async updateProduct(id: string, data: Record<string, any>) {
       const { $db } = useNuxtApp()
+      const { doc, updateDoc } = await firestore()
       await updateDoc(doc($db, 'products', id), data)
     },
 
     async deleteProduct(id: string) {
       const { $db } = useNuxtApp()
+      const { deleteDoc, doc } = await firestore()
       await deleteDoc(doc($db, 'products', id))
       this.adminList = this.adminList.filter((p) => p.firestoreId !== id)
     },
@@ -141,6 +140,7 @@ export const useProductsStore = defineStore('products', {
     // Seeds Firestore from the legacy static catalogue (data/products.ts).
     async seedProducts(staticProducts: Record<string, any>[]) {
       const { $db } = useNuxtApp()
+      const { doc, setDoc } = await firestore()
       for (const product of staticProducts) {
         const id = product.slug || product.id
         await setDoc(doc($db, 'products', id), { ...product, createdAt: new Date().toISOString() }, { merge: false })

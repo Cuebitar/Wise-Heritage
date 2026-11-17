@@ -68,8 +68,8 @@ const contentSections = computed(() => {
 const BASE = 'https://wiseheritage.com.my'
 
 useSeoMeta({
-  title: () => (post.value ? post.value.title : 'Blog article'),
-  description: () => (post.value ? post.value.summary : 'Wise Heritage blog article'),
+  title: () => (post.value ? post.value.seoTitle || post.value.title : 'Blog article'),
+  description: () => (post.value ? post.value.seoDescription || post.value.summary : 'Wise Heritage blog article'),
   ogUrl: () => (post.value ? `${BASE}/blog/${post.value.slug}` : `${BASE}/blog`),
   ogType: 'article',
   ogTitle: () => (post.value ? post.value.title : 'Blog article'),

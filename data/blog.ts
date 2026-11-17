@@ -8,6 +8,9 @@ export const blogPosts: BlogPost[] = [
     author: 'Wise Heritage Editorial',
     summary:
       "Since 1996, Wise Heritage has been the Authorised Representative of EMS Dental in Malaysia — and the country's only company focused entirely on dental prophylaxis. Here is what that means for your clinic.",
+    seoTitle: "Malaysia's Home for EMS Dental Prophylaxis",
+    seoDescription:
+      "Since 1996, Wise Heritage has been EMS Dental's Authorised Representative in Malaysia — the country's only company focused solely on dental prophylaxis.",
     content: `## Nearly three decades building one specialisation
 
 Wise Heritage Sdn Bhd was founded in 1996 and has spent almost thirty years doing one thing with singular focus: bringing the most advanced dental prophylaxis technology to Malaysian clinicians. While many equipment distributors carry broad product ranges, Wise Heritage made a deliberate choice to go deep rather than wide — concentrating exclusively on prophylaxis systems where clinical outcomes, powder science, and precision scaling intersect. That focus is not a limitation; it is the reason the company has become the trusted reference point for clinics serious about biofilm management.
@@ -41,7 +44,7 @@ Wise Heritage frames its relationship with partner clinics around the shared mis
     linkedProductIds: ['airflow-prophylaxis-master', 'piezocare-ultrasonic-scaler'],
     isPublished: true,
     publishedAt: new Date('2026-06-23'),
-    updatedAt: new Date('2026-06-23'),
+    updatedAt: new Date('2026-11-17'),
   },
 
 ]
