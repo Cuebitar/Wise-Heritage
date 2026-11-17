@@ -86,6 +86,19 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       titleTemplate: '%s | Wise Heritage',
+      // Google tag — declared once here so every page gets exactly one copy.
+      // tagPriority 'critical' renders it at the very top of <head>.
+      script: [
+        {
+          src: 'https://www.googletagmanager.com/gtm.js?id=G-FJQGY0P4L2',
+          async: true,
+          tagPriority: 'critical',
+        },
+        {
+          innerHTML: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          tagPriority: 'critical',
+        },
+      ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#13364a' },
