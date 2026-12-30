@@ -34,7 +34,7 @@
               id="login-password"
               v-model="password"
               placeholder="Enter your password"
-              autocomplete="current-password"
+              purpose="current"
             />
           </div>
           <button type="submit" class="btn-primary w-full" :disabled="loading">

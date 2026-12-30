@@ -108,6 +108,7 @@
             stroke="currentColor"
             stroke-width="2"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <circle cx="11" cy="11" r="8" />
             <path
@@ -116,7 +117,9 @@
               d="M21 21l-4.35-4.35"
             />
           </svg>
+          <label for="blog-search" class="sr-only">Search articles</label>
           <input
+            id="blog-search"
             v-model="searchQuery"
             type="search"
             placeholder="Search articles..."
@@ -180,6 +183,7 @@
             stroke="currentColor"
             stroke-width="2"
             viewBox="0 0 24 24"
+            aria-hidden="true"
           >
             <path
               stroke-linecap="round"
@@ -282,7 +286,6 @@ useHead({
 
 /* ── Side cards ──────────────────────────────────────── */
 .blog-card-side {
-  /* border: 1px solid rgba(19, 54, 74, 0.1); */
   border-radius: 1.25rem;
   transition:
     box-shadow 0.25s ease,
@@ -437,5 +440,26 @@ useHead({
   background: #fff;
   box-shadow: 0 4px 16px rgba(19, 54, 74, 0.1);
   transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-card-featured,
+  .blog-card-side,
+  .blog-card,
+  .blog-card-img,
+  .blog-side-img,
+  .btn-load-more {
+    transition: none;
+  }
+
+  .blog-card-featured:hover,
+  .blog-card-side:hover,
+  .blog-card:hover,
+  .blog-card-featured:hover .blog-card-img,
+  .blog-card:hover .blog-card-img,
+  .blog-card-side:hover .blog-side-img,
+  .btn-load-more:hover {
+    transform: none;
+  }
 }
 </style>

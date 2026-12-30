@@ -7,8 +7,8 @@
  * Usage: node --env-file=.env scripts/upload-site-assets.mjs
  */
 
-import { readFileSync } from 'fs'
-import { randomUUID } from 'crypto'
+import { readFileSync } from 'node:fs'
+import { randomUUID } from 'node:crypto'
 import { getStorage } from 'firebase-admin/storage'
 import { getFirebaseAdminApp } from '../lib/firebaseAdmin.js'
 

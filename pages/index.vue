@@ -88,7 +88,7 @@
 
               <div class="mobile-parallax scroll-reveal rounded-[1.6rem] border border-white/10 bg-white/6 p-4" data-reveal-delay="0.16" data-depth="24">
                 <p class="text-sm font-bold uppercase tracking-[0.18em] text-[#9fe0d1]">After-sales</p>
-                <h2 class="mt-3 font-heading text-[1.25rem] leading-[1.02]">24-hour priority technical response for servicing.</h2>
+                <h2 class="mt-3 font-heading text-[1.25rem] leading-[1.02]">Dedicated after-sales support during working days</h2>
               </div>
             </div>
           </div>
@@ -492,7 +492,8 @@ const HOME_DESC = 'Wise Heritage brings EMS AIRFLOW®, PIEZON® and Guided Biofi
 // Full homepage title, used verbatim for <title>, og:title, and twitter:title.
 // Leading with the legal name gives Google no reason to prepend the site name
 // (it previously rendered as "Wise Heritage: EMS Dental Equipment Distributor Malaysia").
-const HOME_TITLE = 'Wise Heritage Sdn Bhd: Authorised Representative of EMS Dental in Malaysia'
+// Kept ≤ 60 chars so it is not truncated in results.
+const HOME_TITLE = 'Wise Heritage: Authorised Representative of EMS Dental MY'
 
 useSeoMeta({
   title: HOME_TITLE,

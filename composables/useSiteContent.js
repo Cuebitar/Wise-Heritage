@@ -1,5 +1,4 @@
 import { computed } from 'vue'
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore'
 import { contactChannels as defaultContactChannels, getSiteConfig, primaryStats, siteConfig as defaultSiteConfig } from '~/data/site.js'
 
 const COMPANY_SETTINGS_COLLECTION = 'settings'
@@ -18,7 +17,7 @@ export const useSiteContent = () => {
       ...payload,
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
-        ...(payload.socialLinks ?? {}),
+        ...payload.socialLinks,
       },
     })
   }
@@ -49,12 +48,15 @@ export const useSiteContent = () => {
 
   const saveCompanyProfile = async (payload) => {
     const { $db } = useNuxtApp()
+    // Loaded on demand — this composable is used on every public page, which must
+    // not pull the Firestore SDK into their bundle just for this admin-only save.
+    const { doc, serverTimestamp, setDoc } = await import('firebase/firestore')
 
     const normalizedPayload = {
       ...payload,
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
-        ...(payload.socialLinks ?? {}),
+        ...payload.socialLinks,
       },
       updatedAt: serverTimestamp(),
     }
@@ -73,7 +75,7 @@ export const useSiteContent = () => {
         label: 'WhatsApp',
         value: current.mobile || defaultContactChannels[0].value,
         href: current.whatsappLink,
-        note: 'Fastest route for product availability and quotes',
+        note: 'Fastest route for product availability and quotes (During working hours)',
       },
       {
         label: 'Email',

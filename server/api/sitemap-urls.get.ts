@@ -1,6 +1,10 @@
 import { getFirestore } from 'firebase-admin/firestore'
 import { getFirebaseAdminApp } from '~/lib/firebaseAdmin'
 
+// Bump when pages/products/[id].vue's title/description/schema output changes
+// (YYYY-MM-DD). Last: length-capped titles and meta descriptions.
+const PRODUCT_TEMPLATE_UPDATED = '2026-11-17'
+
 export default defineCachedEventHandler(
   async () => {
     try {
@@ -19,9 +23,12 @@ export default defineCachedEventHandler(
       return snap.docs.map((doc) => {
         const data = doc.data()
         const slug = data.slug || doc.id
-        const lastmod =
+        const docDate =
           data.updatedAt?.toDate?.().toISOString().slice(0, 10) ??
           new Date().toISOString().slice(0, 10)
+        // Head tags are generated in code, so a template change alters every product
+        // page without touching Firestore. Report whichever change is newer.
+        const lastmod = docDate > PRODUCT_TEMPLATE_UPDATED ? docDate : PRODUCT_TEMPLATE_UPDATED
 
         return {
           loc: `/products/${slug}`,

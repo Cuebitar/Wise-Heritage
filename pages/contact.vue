@@ -101,12 +101,11 @@
 
 <script setup>
 import { onMounted, reactive, ref } from 'vue'
-import { addDoc, collection } from 'firebase/firestore'
 import { useHead, useSeoMeta } from '#imports'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 import { toE164 } from '~/data/site.js'
 
-const { $db } = useNuxtApp()
+const { $ensureFirebase } = useNuxtApp()
 const { contactChannels, loadCompanyProfile, siteConfig } = useSiteContent()
 
 const submitted = ref(false)
@@ -126,7 +125,13 @@ const submitForm = async () => {
   submitting.value = true
   submitError.value = ''
   try {
-    await addDoc(collection($db, 'enquiries'), {
+    // Imported here rather than statically: NuxtLink prefetches this page's chunk from
+    // every page that links to it, and a static import would drag Firestore along.
+    const [{ db }, { addDoc, collection }] = await Promise.all([
+      $ensureFirebase(),
+      import('firebase/firestore'),
+    ])
+    await addDoc(collection(db, 'enquiries'), {
       name: form.name,
       email: form.email,
       phone: form.phone,
@@ -146,6 +151,11 @@ const submitForm = async () => {
 
 onMounted(() => {
   loadCompanyProfile()
+  // Warm up Firebase (and App Check's reCAPTCHA token) once the page is idle, so the
+  // submit isn't waiting on the SDK download — without putting it on the render path.
+  const warmUp = () => $ensureFirebase().catch(() => {})
+  if ('requestIdleCallback' in window) window.requestIdleCallback(warmUp, { timeout: 4000 })
+  else setTimeout(warmUp, 2000)
 })
 
 const BASE = 'https://wiseheritage.com.my'

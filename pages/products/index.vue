@@ -24,10 +24,13 @@
             <svg
               class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-dental-secondary opacity-40"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
+            <label for="product-search" class="sr-only">Search products</label>
             <input
+              id="product-search"
               v-model="searchQuery"
               type="text"
               placeholder="Search products…"
@@ -43,7 +46,7 @@
               @click="searchQuery = ''"
               class="absolute right-3 top-1/2 -translate-y-1/2 text-dental-secondary/50 transition hover:text-dental-secondary"
             >
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
@@ -51,7 +54,9 @@
 
           <!-- Category position indicator / jump -->
           <div class="relative hidden shrink-0 sm:block sm:w-48">
+            <label for="product-category-jump" class="sr-only">Jump to category</label>
             <select
+              id="product-category-jump"
               :value="visibleCategory"
               class="w-full cursor-pointer appearance-none rounded-full border border-[rgba(17,42,58,0.14)] py-3 pl-4 pr-8 text-sm text-dental-navy outline-none transition focus:border-dental-blue focus:shadow-[0_0_0_2px_rgba(46,140,139,0.12)]"
               style="background: rgba(255,250,243,0.9);"
@@ -65,6 +70,7 @@
             <svg
               class="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-dental-secondary opacity-50"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <polyline points="6 9 12 15 18 9" />
             </svg>
@@ -129,10 +135,16 @@
       style="scroll-margin-top: calc(var(--nav-offset) + 4rem);"
     >
       <!-- Category heading -->
-      <div class="mb-10 border-b border-[rgba(19,54,74,0.1)] pb-5">
+      <div class="mb-10 flex flex-col gap-3 border-b border-[rgba(19,54,74,0.1)] pb-5 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
         <h2 class="font-heading text-3xl font-semibold tracking-[-0.02em] uppercase lg:text-4xl">
           {{ group.category }}
         </h2>
+        <ul v-if="mdaCertsFor(group.category).length" class="flex flex-col gap-0.5 text-xs leading-5 text-dental-secondary sm:items-end sm:text-right">
+          <li v-for="cert in mdaCertsFor(group.category)" :key="cert.regNo">
+            <span class=" font-medium uppercase tracking-[0.12em]">MDA Product Cert. Reg. No.</span>
+            <span class="whitespace-nowrap font-bold"> {{ cert.regNo }}</span>
+          </li>
+        </ul>
       </div>
 
       <!-- Product grid -->
@@ -164,6 +176,7 @@
                 class="h-20 w-20 opacity-15"
                 style="color: var(--muted);"
                 fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
@@ -226,6 +239,15 @@ watch(searchQuery, (val) => {
   resultIndex.value = 0
   router.replace({ query: val ? { q: val } : {} })
 })
+
+const MDA_CERTS = [
+  { pattern: /^piezon/i, regNo: 'GB3226421-76262' },
+  { pattern: /^air-?flow.*prophylaxis/i, regNo: 'GB97258314717' },
+]
+
+// Certificates shown beside a category title, matched on the category name
+const mdaCertsFor = (category) =>
+  MDA_CERTS.filter(({ pattern }) => pattern.test(category ?? ''))
 
 const categoryId = (cat) => `cat-${cat.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
 
@@ -312,7 +334,8 @@ const PAGE = `${BASE}/products`
 const DESC = 'Dental air polishers, ultrasonic scalers and prophylaxis powders in Malaysia — the EMS AIRFLOW® and PIEZON® catalog, with consumables and accessories.'
 
 useSeoMeta({
-  title: 'Dental Air Polishers & Ultrasonic Scalers Malaysia — EMS AIRFLOW® & PIEZON® Catalog',
+  // Full title (template disabled below) — generic nouns + EMS brands, ≤ 60 chars.
+  title: 'Air Polishers & Scalers Malaysia — EMS AIRFLOW® & PIEZON®',
   description: DESC,
   keywords: 'dental air polisher Malaysia, air polishing unit, air polishing machine, dental ultrasonic scaler Malaysia, piezo scaler, dental prophylaxis powder, air polishing powder, EMS dental equipment, EMS AIRFLOW, EMS PIEZON, EMS equipment Malaysia, dentist equipment, dental equipment Malaysia, dental clinic equipment, dental equipment supplier Malaysia, Guided Biofilm Therapy, Wise Heritage',
   ogUrl: PAGE,
@@ -326,6 +349,8 @@ useSeoMeta({
 })
 
 useHead({
+  // The title above is complete; appending "| Wise Heritage" would exceed 60 chars.
+  titleTemplate: null,
   link: [{ rel: 'canonical', href: PAGE }],
 })
 </script>
@@ -346,5 +371,12 @@ useHead({
 }
 .card-ping :deep(img) {
   animation: card-image-pop 0.9s ease-out forwards;
+}
+
+/* The ring highlight stays: it marks the search result without moving anything. */
+@media (prefers-reduced-motion: reduce) {
+  .card-ping :deep(img) {
+    animation: none;
+  }
 }
 </style>

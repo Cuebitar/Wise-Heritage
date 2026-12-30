@@ -174,7 +174,8 @@ export const isValidEmsDentalUrl = (url) => {
     const { protocol, hostname } = new URL(url)
     return (protocol === 'https:' || protocol === 'http:')
       && (hostname === 'ems-dental.com' || hostname.endsWith('.ems-dental.com'))
-  } catch (_) {
+  } catch {
+    // new URL() throws on anything that isn't an absolute URL, so it can't be a valid link
     return false
   }
 }
@@ -267,15 +268,18 @@ export const useProductForm = () => {
       slugTaken.value = taken
       if (taken) errors.value['basic.slug'] = 'This slug is already taken'
       else delete errors.value['basic.slug']
+    } catch (err) {
+      // Leave the slug unflagged; a failed lookup doesn't mean it is taken
+      console.error('[useProductForm] slug uniqueness check failed:', err)
     } finally {
       slugChecking.value = false
     }
   }
 
-  const onNameBlur = () => {
+  const onNameBlur = async () => {
     markDirty()
     saveDraft()
-    checkSlugUnique()
+    await checkSlugUnique()
   }
 
   // ─── Category + template modal ─────────────────────────────────────────────
@@ -402,14 +406,16 @@ export const useProductForm = () => {
   const loadBrands = async () => {
     try {
       availableBrands.value = await productsStore.fetchBrands()
-    } catch (_) {}
+    } catch (err) {
+      // Brand suggestions are optional; the field still accepts free text
+      console.warn('[useProductForm] could not load brands:', err)
+    }
   }
 
   // ─── Validation ───────────────────────────────────────────────────────────
 
-  const validate = (publishNow = false) => {
-    const e = {}
-
+  // Each helper adds its messages to `e`, keyed by field path
+  const validateBasic = (e) => {
     if (!basic.name.trim()) e['basic.name'] = 'Product name is required'
     else if (basic.name.length > 120) e['basic.name'] = 'Maximum 120 characters'
 
@@ -427,6 +433,23 @@ export const useProductForm = () => {
     // Optional — only validated when filled in
     const emsUrl = (basic.emsDentalUrl || '').trim()
     if (emsUrl && !isValidEmsDentalUrl(emsUrl)) e['basic.emsDentalUrl'] = 'Must be a full link to an ems-dental.com page (starting with https://)'
+  }
+
+  const validateImages = (e, publishNow) => {
+    if (images.value.length > 0) {
+      if (!images.value.some(img => img.isPrimary)) e['images'] = 'One image must be set as primary'
+      images.value.forEach((img, i) => {
+        if (!img.alt.trim()) e[`images.${i}.alt`] = 'Alt text is required'
+      })
+    } else if (publishNow) {
+      e['images'] = 'At least one image is required to publish'
+    }
+  }
+
+  const validate = (publishNow = false) => {
+    const e = {}
+
+    validateBasic(e)
 
     features.value.forEach((f, i) => {
       if (!f.value.trim()) e[`features.${i}`] = 'Feature text is required'
@@ -446,14 +469,7 @@ export const useProductForm = () => {
       else if (s.value.length > 120) e[`specs.${i}.value`] = '120 char max'
     })
 
-    if (images.value.length > 0) {
-      if (!images.value.some(img => img.isPrimary)) e['images'] = 'One image must be set as primary'
-      images.value.forEach((img, i) => {
-        if (!img.alt.trim()) e[`images.${i}.alt`] = 'Alt text is required'
-      })
-    } else if (publishNow) {
-      e['images'] = 'At least one image is required to publish'
-    }
+    validateImages(e, publishNow)
 
     videos.value.forEach((v, i) => {
       if (!v.label.trim()) e[`videos.${i}.label`] = 'Label is required'
@@ -534,7 +550,8 @@ export const useProductForm = () => {
         progress: 100, status: 'done', error: null,
       }))
       return true
-    } catch (_) {
+    } catch {
+      // Corrupt or outdated draft JSON: treat it as if there were no draft
       return false
     }
   }
@@ -640,7 +657,9 @@ export const useProductForm = () => {
 
       let docId
       if (_editingDocId) {
-        const { createdAt: _omit, ...updateFields } = productDoc
+        // Keep the original creation date when editing
+        const updateFields = { ...productDoc }
+        delete updateFields.createdAt
         await productsStore.updateProduct(_editingDocId, {
           ...updateFields,
           updatedAt: new Date().toISOString(),

@@ -17,12 +17,19 @@ export default defineNuxtConfig({
     // Products are fetched live from Firestore via this endpoint
     sources: ['/api/sitemap-urls'],
     // Blog posts derived from data/blog.ts — same source as the public blog pages
-    urls: blogPosts
-      .filter(p => p.isPublished)
-      .map(p => ({
-        loc: `/blog/${p.slug}`,
-        lastmod: p.updatedAt.toISOString().slice(0, 10),
-      })),
+    urls: [
+      // Static pages whose head/markup changed — merged with auto-discovered routes.
+      // Update the date when a page's SEO-relevant output changes.
+      { loc: '/', lastmod: '2026-11-17' },
+      { loc: '/products', lastmod: '2026-11-17' },
+      { loc: '/services', lastmod: '2026-11-17' },
+      ...blogPosts
+        .filter(p => p.isPublished)
+        .map(p => ({
+          loc: `/blog/${p.slug}`,
+          lastmod: p.updatedAt.toISOString().slice(0, 10),
+        })),
+    ],
     // Exclude all admin and auth pages from auto-discovery
     exclude: [
       '/login',
@@ -79,6 +86,19 @@ export default defineNuxtConfig({
     head: {
       htmlAttrs: { lang: 'en' },
       titleTemplate: '%s | Wise Heritage',
+      // Google tag — declared once here so every page gets exactly one copy.
+      // tagPriority 'critical' renders it at the very top of <head>.
+      script: [
+        {
+          src: 'https://www.googletagmanager.com/gtm.js?id=G-FJQGY0P4L2',
+          async: true,
+          tagPriority: 'critical',
+        },
+        {
+          innerHTML: "window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());",
+          tagPriority: 'critical',
+        },
+      ],
       meta: [
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#13364a' },
@@ -96,11 +116,6 @@ export default defineNuxtConfig({
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
         { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' },
-        {
-          rel: 'preload',
-          as: 'style',
-          href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',
-        },
         {
           rel: 'stylesheet',
           href: 'https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap',

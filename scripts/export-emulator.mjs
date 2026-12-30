@@ -8,9 +8,9 @@
  * Requires the Firestore emulator running on localhost:8080.
  */
 
-import { writeFileSync } from 'fs'
-import { join, dirname } from 'path'
-import { fileURLToPath } from 'url'
+import { writeFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { initializeApp, getApps } from 'firebase-admin/app'
 import { getFirestore, Timestamp, GeoPoint } from 'firebase-admin/firestore'
 

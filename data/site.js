@@ -57,8 +57,7 @@ export const geo = {
 
 /** 24-hour times, so they can be emitted straight into schema.org openingHours. */
 export const openingHours = [
-  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' },
-  { days: ['Saturday'], opens: '09:00', closes: '13:00' },
+  { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'], opens: '09:00', closes: '18:00' }
 ]
 
 const DAY_ORDER = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
@@ -115,7 +114,7 @@ export const siteConfig = {
   whatsappNumber: '60126419856',
   email: 'whdent3909@yahoo.com',
   contactEmail: 'whdent3909@yahoo.com',
-  phone: '+6012-6419856',
+  phone: '+603 7887 6928',
   mobile: '+6012-6419856',
   whatsappPrefillMessage: 'Hello Wise Heritage, I would like to enquire about your EMS dental equipment.',
   address,
@@ -147,7 +146,7 @@ export const getSiteConfig = (overrides = {}) => {
     ...overrides,
     socialLinks: {
       ...siteConfig.socialLinks,
-      ...(overrides.socialLinks ?? {}),
+      ...overrides.socialLinks,
     },
     // Address and opening hours are code-owned: ignore anything stored remotely so
     // the visible text and the JSON-LD always come from the same structured source.
@@ -185,7 +184,7 @@ export const contactChannels = [
     label: 'WhatsApp',
     value: '+6012-6419856',
     href: buildWhatsappLink(siteConfig),
-    note: 'Fastest route for product availability and quotes',
+    note: 'Fastest route for product availability and quotes (During working hours)',
   },
   {
     label: 'Email',

@@ -22,9 +22,9 @@
           :key="service.id"
           class="surface-panel p-7"
         >
-          <h3 class="mt-3 text-3xl">
+          <h2 class="mt-3 text-3xl">
             {{ service.title }}
-          </h3>
+          </h2>
           <p class="mt-4 text-sm leading-7 text-dental-secondary">
             {{ service.description }}
           </p>

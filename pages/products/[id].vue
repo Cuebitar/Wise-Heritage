@@ -192,7 +192,7 @@
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left select-none">
               <span class="text-lg font-semibold leading-snug">{{ faq.question }}</span>
               <span class="faq-chevron shrink-0 transition-transform duration-300">
-                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </span>
@@ -269,6 +269,8 @@ import { useHead, useRoute, useSeoMeta } from '#imports'
 import { usePublicProducts } from '~/composables/usePublicProducts.js'
 import { useSiteContent } from '~/composables/useSiteContent.js'
 import { genericLabelFor, genericTermsFor } from '~/data/seoTerms.js'
+import { productDescription, productTitle } from '~/data/seoText.js'
+import { PRODUCT_SEO_DESCRIPTIONS } from '~/data/seoDescriptions.js'
 
 const route = useRoute()
 const { loadCompanyProfile, siteConfig } = useSiteContent()
@@ -327,7 +329,7 @@ onMounted(() => {
 
 const heroSummary = computed(() => {
   if (!product.value) return ''
-  const desc = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  const desc = product.value.shortDescription?.replaceAll('\n', ' ').trim() ?? ''
   return `${desc} Available from Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — with installation support, operator training, and after-sales service.`
 })
 
@@ -389,12 +391,16 @@ const genericTerms = computed(() => genericTermsFor(product.value))
 
 const productDesc = computed(() => {
   if (!product.value) return 'EMS dental equipment — Wise Heritage Malaysia'
-  const short = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
-  // Generic label replaces the old "EMS <category> dental equipment" phrasing: it is
-  // shorter (leaving more of the 155-char SERP budget for the real description) and it
-  // is the wording people search.
-  return `${product.value.name} — EMS ${genericLabel.value.toLowerCase()} in Malaysia. ${short} Available from Wise Heritage, the Authorised Representative of EMS Dental. Contact for pricing and support.`
+  // Kept within the 160-char SERP budget: hand-written per slug where available,
+  // generated otherwise — see data/seoDescriptions.js and data/seoText.js.
+  const curated = PRODUCT_SEO_DESCRIPTIONS[product.value.slug]
+  if (curated) return curated
+  return productDescription(product.value.name, genericLabel.value, product.value.shortDescription)
 })
+
+const productPageTitle = computed(() =>
+  product.value ? productTitle(product.value.name, genericLabel.value) : 'EMS Dental Equipment | Wise Heritage',
+)
 
 // Main keyword: product name + category + EMS, followed by the generic equipment
 // nouns buyers actually search, then sub keywords covering dentist equipment,
@@ -431,8 +437,9 @@ const productKeywords = computed(() => {
 useSeoMeta({
   // Brand name first (that is what the page is about), generic noun second (that is
   // what gets typed into the search box) — e.g.
-  // "AIRFLOW® Prophylaxis Master | Dental Air Polisher Malaysia".
-  title: () => product.value ? `${product.value.name} | ${genericLabel.value} Malaysia` : 'EMS Dental Equipment | Wise Heritage',
+  // "AIRFLOW® Prophylaxis Master | Dental Air Polisher Malaysia". The builder drops
+  // parts as needed to stay within 60 chars, so the global template is disabled below.
+  title: () => productPageTitle.value,
   description: () => productDesc.value,
   keywords: () => productKeywords.value,
   ogUrl: () => (product.value ? `${BASE}/products/${product.value.slug}` : `${BASE}/products`),
@@ -452,6 +459,8 @@ useSeoMeta({
 })
 
 useHead({
+  // productTitle() already decides whether "| Wise Heritage" fits.
+  titleTemplate: null,
   link: [
     {
       rel: 'canonical',
@@ -582,6 +591,16 @@ useHead({
   transform: translateY(-1px);
   background: var(--navy);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-control {
+    transition: none;
+  }
+
+  .product-gallery-control:hover {
+    transform: none;
+  }
 }
 
 /* Desktop: image on the left, title + details stacked in the right column */

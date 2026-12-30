@@ -1,16 +1,15 @@
 <template>
   <Teleport to="body">
     <Transition name="toast">
-      <div
+      <output
         v-if="show"
         class="fixed bottom-24 right-4 z-50 flex max-w-[calc(100vw-2rem)] items-center gap-3 rounded-2xl border px-5 py-4 text-sm font-semibold shadow-card-hover"
         :class="variantClasses"
-        role="status"
         aria-live="polite"
       >
         <component :is="variantIcon" class="h-5 w-5 flex-shrink-0" />
         <span>{{ message }}</span>
-      </div>
+      </output>
     </Transition>
   </Teleport>
 </template>
