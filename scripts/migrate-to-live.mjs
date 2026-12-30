@@ -11,12 +11,12 @@
  * Run export-emulator.mjs first to generate emulator-export.json.
  */
 
-import { readFileSync } from 'fs'
-import { join, dirname } from 'path'
-import { fileURLToPath } from 'url'
+import { readFileSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { cert, initializeApp, getApps } from 'firebase-admin/app'
-import { getFirestore, Timestamp, GeoPoint, FieldValue } from 'firebase-admin/firestore'
-import * as readline from 'readline/promises'
+import { getFirestore, Timestamp, GeoPoint } from 'firebase-admin/firestore'
+import * as readline from 'node:readline/promises'
 
 const __filename = fileURLToPath(import.meta.url)
 const __dir = dirname(__filename)
@@ -29,7 +29,7 @@ delete process.env.FIREBASE_AUTH_EMULATOR_HOST
 // ─── Build live credentials from .env ────────────────────────────────────────
 const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID
 const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL
-const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, '\n')
+const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replaceAll(String.raw`\n`, '\n')
 
 if (!projectId || !clientEmail || !privateKey) {
   console.error('Missing required env vars: FIREBASE_ADMIN_PROJECT_ID, FIREBASE_ADMIN_CLIENT_EMAIL, FIREBASE_ADMIN_PRIVATE_KEY')
@@ -94,7 +94,7 @@ async function importCollection(collRef, collData) {
     const batch = db.batch()
 
     for (const docId of docIds.slice(i, i + BATCH_SIZE)) {
-      const { _data, _subcollections } = collData[docId]
+      const { _data } = collData[docId]
       const docRef = collRef.doc(docId)
       batch.set(docRef, deserializeValue(_data))
     }

@@ -16,7 +16,7 @@ import { getFirestore, Timestamp, GeoPoint } from 'firebase-admin/firestore'
 // ─── Credentials ──────────────────────────────────────────────────────────────
 const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID
 const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL
-const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, '\n')
+const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replaceAll(String.raw`\n`, '\n')
 
 if (!projectId || !clientEmail || !privateKey) {
   console.error('Missing required env vars: FIREBASE_ADMIN_PROJECT_ID, FIREBASE_ADMIN_CLIENT_EMAIL, FIREBASE_ADMIN_PRIVATE_KEY')

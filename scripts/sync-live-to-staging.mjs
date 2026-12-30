@@ -23,8 +23,8 @@
  *     override the path with STAGING_ENV_FILE=path/to/file)
  */
 
-import { readFileSync } from 'fs'
-import * as readline from 'readline/promises'
+import { readFileSync } from 'node:fs'
+import * as readline from 'node:readline/promises'
 import { cert, initializeApp } from 'firebase-admin/app'
 import { getFirestore, Timestamp, GeoPoint } from 'firebase-admin/firestore'
 
@@ -61,7 +61,7 @@ const parseEnvFile = (path) => {
 const credentialFrom = (env, label) => {
   const projectId = env.FIREBASE_ADMIN_PROJECT_ID
   const clientEmail = env.FIREBASE_ADMIN_CLIENT_EMAIL
-  const privateKey = env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, '\n')
+  const privateKey = env.FIREBASE_ADMIN_PRIVATE_KEY?.replaceAll(String.raw`\n`, '\n')
   if (!projectId || !clientEmail || !privateKey) {
     console.error(`Missing FIREBASE_ADMIN_PROJECT_ID / FIREBASE_ADMIN_CLIENT_EMAIL / FIREBASE_ADMIN_PRIVATE_KEY for ${label}`)
     console.error('Run: npm run sync-staging')
@@ -97,6 +97,18 @@ function cloneValue(value) {
 const BATCH_SIZE = 400
 const stats = { written: 0, deleted: 0 }
 
+// Deletes documents in a staging collection that are absent from the live snapshot.
+async function pruneStagingOnlyDocs(liveSnapshot, targetColl, indent) {
+  const targetSnap = await targetColl.get()
+  const liveIds = new Set(liveSnapshot.docs.map(d => d.id))
+  for (const docSnap of targetSnap.docs) {
+    if (liveIds.has(docSnap.id)) continue
+    if (!dryRun) await stagingDb.recursiveDelete(docSnap.ref)
+    stats.deleted++
+    console.log(`${indent}  delete ${docSnap.ref.path} (staging only)`)
+  }
+}
+
 async function copyCollection(sourceColl, targetColl, depth = 0) {
   const snapshot = await sourceColl.get()
   const indent = '  '.repeat(depth)
@@ -111,16 +123,7 @@ async function copyCollection(sourceColl, targetColl, depth = 0) {
     stats.written += Math.min(BATCH_SIZE, snapshot.docs.length - i)
   }
 
-  if (prune) {
-    const targetSnap = await targetColl.get()
-    const liveIds = new Set(snapshot.docs.map(d => d.id))
-    for (const docSnap of targetSnap.docs) {
-      if (liveIds.has(docSnap.id)) continue
-      if (!dryRun) await stagingDb.recursiveDelete(docSnap.ref)
-      stats.deleted++
-      console.log(`${indent}  delete ${docSnap.ref.path} (staging only)`)
-    }
-  }
+  if (prune) await pruneStagingOnlyDocs(snapshot, targetColl, indent)
 
   for (const docSnap of snapshot.docs) {
     for (const subcoll of await docSnap.ref.listCollections()) {
@@ -166,5 +169,13 @@ if (prune && !onlyCollections) {
   }
 }
 
-console.log(`\n${dryRun ? 'Would write' : 'Wrote'} ${stats.written} doc(s)${prune ? `, ${dryRun ? 'would delete' : 'deleted'} ${stats.deleted}` : ''}.`)
-console.log(dryRun ? 'Nothing was changed.' : `Staging now mirrors live${prune ? '' : ' (staging-only docs kept; use --prune to remove them)'}.`)
+const deletedVerb = dryRun ? 'would delete' : 'deleted'
+const deletedSummary = prune ? `, ${deletedVerb} ${stats.deleted}` : ''
+console.log(`\n${dryRun ? 'Would write' : 'Wrote'} ${stats.written} doc(s)${deletedSummary}.`)
+
+if (dryRun) {
+  console.log('Nothing was changed.')
+} else {
+  const keptNote = prune ? '' : ' (staging-only docs kept; use --prune to remove them)'
+  console.log(`Staging now mirrors live${keptNote}.`)
+}

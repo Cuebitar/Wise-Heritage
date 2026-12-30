@@ -106,7 +106,7 @@ export const useProductsStore = defineStore('products', {
         const brand = d.data().technicalSpecs?.Brand || d.data().brand
         if (brand) seen.add(brand)
       }
-      this.brands = [...seen].sort()
+      this.brands = [...seen].sort((a, b) => a.localeCompare(b))
       return this.brands
     },
 
@@ -144,7 +144,7 @@ export const useProductsStore = defineStore('products', {
       for (const product of staticProducts) {
         const id = product.slug || product.id
         await setDoc(doc($db, 'products', id), { ...product, createdAt: new Date().toISOString() }, { merge: false })
-        if (!this.adminList.find((p) => p.firestoreId === id)) {
+        if (!this.adminList.some((p) => p.firestoreId === id)) {
           this.adminList.push({ firestoreId: id, ...product })
         }
       }

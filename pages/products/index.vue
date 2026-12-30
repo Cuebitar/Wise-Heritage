@@ -24,10 +24,13 @@
             <svg
               class="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-dental-secondary opacity-40"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
+            <label for="product-search" class="sr-only">Search products</label>
             <input
+              id="product-search"
               v-model="searchQuery"
               type="text"
               placeholder="Search products…"
@@ -43,7 +46,7 @@
               @click="searchQuery = ''"
               class="absolute right-3 top-1/2 -translate-y-1/2 text-dental-secondary/50 transition hover:text-dental-secondary"
             >
-              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" aria-hidden="true">
                 <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
               </svg>
             </button>
@@ -51,7 +54,9 @@
 
           <!-- Category position indicator / jump -->
           <div class="relative hidden shrink-0 sm:block sm:w-48">
+            <label for="product-category-jump" class="sr-only">Jump to category</label>
             <select
+              id="product-category-jump"
               :value="visibleCategory"
               class="w-full cursor-pointer appearance-none rounded-full border border-[rgba(17,42,58,0.14)] py-3 pl-4 pr-8 text-sm text-dental-navy outline-none transition focus:border-dental-blue focus:shadow-[0_0_0_2px_rgba(46,140,139,0.12)]"
               style="background: rgba(255,250,243,0.9);"
@@ -65,6 +70,7 @@
             <svg
               class="pointer-events-none absolute right-2.5 top-1/2 h-3 w-3 -translate-y-1/2 text-dental-secondary opacity-50"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <polyline points="6 9 12 15 18 9" />
             </svg>
@@ -170,6 +176,7 @@
                 class="h-20 w-20 opacity-15"
                 style="color: var(--muted);"
                 fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <rect x="3" y="3" width="18" height="18" rx="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
@@ -364,5 +371,12 @@ useHead({
 }
 .card-ping :deep(img) {
   animation: card-image-pop 0.9s ease-out forwards;
+}
+
+/* The ring highlight stays: it marks the search result without moving anything. */
+@media (prefers-reduced-motion: reduce) {
+  .card-ping :deep(img) {
+    animation: none;
+  }
 }
 </style>

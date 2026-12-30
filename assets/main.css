@@ -344,14 +344,14 @@
      which also means the markup must not carry important background or border utilities. */
   .btn-whatsapp {
     color: #fff;
-    background: linear-gradient(135deg, #1fa866 0%, #138a54 100%);
+    background: linear-gradient(135deg, #198752 0%, #128752 100%);
     border-color: transparent;
     box-shadow: 0 18px 38px rgba(31, 168, 102, 0.28);
   }
 
   .btn-whatsapp:hover {
     border-color: transparent;
-    background: linear-gradient(135deg, #23b872 0%, #15976b 100%);
+    background: linear-gradient(135deg, #198754 0%, #128760 100%);
     box-shadow: 0 22px 44px rgba(31, 168, 102, 0.34);
   }
 
@@ -373,26 +373,6 @@
     .btn-hero {
       @apply px-5 text-xs tracking-[0.14em];
     }
-  }
-
-  .carousel-control {
-    @apply flex h-12 w-12 items-center justify-center rounded-full text-3xl font-semibold transition duration-300;
-    color: rgba(255, 255, 255, 0.9);
-    background: rgba(143, 232, 255, 0.1);
-    border: 1px solid rgba(143, 232, 255, 0.26);
-    box-shadow:
-      0 0 30px rgba(143, 232, 255, 0.22),
-      inset 0 1px 0 rgba(255, 255, 255, 0.18);
-    backdrop-filter: blur(18px);
-  }
-
-  .carousel-control:hover {
-    color: #06121d;
-    background: #8fe8ff;
-    box-shadow:
-      0 0 36px rgba(143, 232, 255, 0.52),
-      0 18px 36px rgba(0, 0, 0, 0.24);
-    transform: translateY(-1px) scale(1.04);
   }
 
   .input-field {

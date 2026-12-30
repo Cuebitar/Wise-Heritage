@@ -24,12 +24,21 @@ export const pickFitting = (candidates, max) => {
   return truncateWords(shortest, max)
 }
 
+const TRAILING_PUNCTUATION = /[\s,;:—–-]/
+
+/** Drops trailing whitespace and separators so the ellipsis follows a word. */
+const trimTrailing = (text) => {
+  let end = text.length
+  while (end > 0 && TRAILING_PUNCTUATION.test(text[end - 1])) end--
+  return text.slice(0, end)
+}
+
 /** Cuts at a word boundary and adds an ellipsis, never exceeding `max`. */
 export const truncateWords = (text, max) => {
   if (text.length <= max) return text
   const cut = text.slice(0, max - 1)
   const lastSpace = cut.lastIndexOf(' ')
-  return `${(lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : cut).replace(/[\s,;:—–-]+$/, '')}…`
+  return `${trimTrailing(lastSpace > max * 0.5 ? cut.slice(0, lastSpace) : cut)}…`
 }
 
 /** First sentence of a block of copy, whitespace-collapsed. */
@@ -52,7 +61,8 @@ export const productTitle = (name, genericLabel) => {
   // Drop variant words the model already says ("NO LED Handpiece" → "NO LED").
   const modelWords = new Set((model ?? '').toLowerCase().split(/\s+/))
   const variantShort = variant.split(/\s+/).filter((w) => !modelWords.has(w.toLowerCase())).join(' ')
-  const flipped = model ? `${model}${variantShort ? ` (${variantShort})` : ''}` : ''
+  const variantSuffix = variantShort ? ` (${variantShort})` : ''
+  const flipped = model ? `${model}${variantSuffix}` : ''
   return pickFitting(
     [
       `${name} | ${g} Malaysia | ${BRAND}`,

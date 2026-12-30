@@ -2742,10 +2742,11 @@ export const products: Product[] = productsBase.map((product) => {
     },
     images: product.images
       .filter((image) => image.url && !image.url.endsWith('/null'))
-      .map((image, index) => ({
-        ...image,
-        alt: imageAltBase ? `${imageAltBase}${index === 0 ? '' : ` detail ${index + 1}`}` : image.alt,
-      })),
+      .map((image, index) => {
+        if (!imageAltBase) return { ...image, alt: image.alt }
+        const detailSuffix = index === 0 ? '' : ` detail ${index + 1}`
+        return { ...image, alt: `${imageAltBase}${detailSuffix}` }
+      }),
   }
 })
 

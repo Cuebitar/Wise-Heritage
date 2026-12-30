@@ -436,7 +436,9 @@
                   <td class="py-1.5 pr-2">
                     <div :data-has-error="errors['specs.' + i + '.label'] ? '' : undefined">
                       <input
+                        :id="'spec-label-' + spec.id"
                         v-model="spec.label"
+                        :aria-label="'Spec ' + (i + 1) + ' label'"
                         type="text"
                         maxlength="60"
                         placeholder="e.g. Frequency"
@@ -450,7 +452,9 @@
                   <td class="py-1.5 pl-3">
                     <div :data-has-error="errors['specs.' + i + '.value'] ? '' : undefined">
                       <input
+                        :id="'spec-value-' + spec.id"
                         v-model="spec.value"
+                        :aria-label="'Spec ' + (i + 1) + ' value'"
                         type="text"
                         maxlength="120"
                         placeholder="—"
@@ -510,23 +514,26 @@
           <div v-show="mediaTab === 'images'" class="mt-5">
             <FieldError v-if="errors['images']" :msg="errors['images']" class="mb-3" />
 
-            <div
+            <button
               v-if="images.length < 10"
-              class="rounded-2xl border-2 border-dashed transition-colors duration-200 cursor-pointer"
+              type="button"
+              class="block w-full rounded-2xl border-2 border-dashed transition-colors duration-200 cursor-pointer"
               :class="imgDragOver ? 'border-dental-blue bg-dental-blue/5' : 'border-[rgba(19,54,74,0.18)] hover:border-[rgba(19,54,74,0.32)]'"
               @dragover.prevent="imgDragOver = true"
               @dragleave="imgDragOver = false"
               @drop.prevent="handleImageDrop"
               @click="imageInputRef?.click()"
             >
-              <div class="flex flex-col items-center gap-2 py-8 text-dental-secondary">
+              <span class="flex flex-col items-center gap-2 py-8 text-dental-secondary">
                 <PhotoIcon class="h-8 w-8 opacity-50" />
-                <p class="text-sm font-semibold">Drop images here or click to browse</p>
-                <p class="text-xs opacity-70">JPG, PNG, WebP · max 5 MB each · up to 10 images</p>
-              </div>
-            </div>
+                <span class="block text-sm font-semibold">Drop images here or click to browse</span>
+                <span class="block text-xs opacity-70">JPG, PNG, WebP · max 5 MB each · up to 10 images</span>
+              </span>
+            </button>
             <input
+              id="product-images-input"
               ref="imageInputRef"
+              aria-label="Upload product images"
               type="file"
               multiple
               accept="image/jpeg,image/png,image/webp"
@@ -557,7 +564,9 @@
                 <div class="space-y-2 p-2">
                   <div :data-has-error="errors['images.' + i + '.alt'] ? '' : undefined">
                     <input
+                      :id="'img-alt-' + img.id"
                       v-model="img.alt"
+                      :aria-label="'Alt text for image ' + (i + 1)"
                       type="text"
                       maxlength="150"
                       placeholder="Alt text *"
@@ -639,7 +648,9 @@
 
                   <div v-if="vid.mode === 'embed'" class="mt-3" :data-has-error="errors['videos.' + i + '.url'] ? '' : undefined">
                     <input
+                      :id="'vid-url-' + vid.id"
                       v-model="vid.embedUrl"
+                      :aria-label="'Embed URL for video ' + (i + 1)"
                       type="url"
                       placeholder="https://youtube.com/watch?v=… or https://vimeo.com/…"
                       class="input-field"
@@ -656,14 +667,15 @@
                   </div>
 
                   <div v-else class="mt-3">
-                    <div
+                    <button
                       v-if="!vid.file && !vid.url"
-                      class="cursor-pointer rounded-2xl border-2 border-dashed border-[rgba(19,54,74,0.18)] p-4 text-center hover:border-[rgba(19,54,74,0.32)]"
+                      type="button"
+                      class="block w-full cursor-pointer rounded-2xl border-2 border-dashed border-[rgba(19,54,74,0.18)] p-4 text-center hover:border-[rgba(19,54,74,0.32)]"
                       @click="openVideoFilePicker(vid)"
                     >
                       <FilmIcon class="mx-auto h-6 w-6 text-dental-secondary/50" />
-                      <p class="mt-1 text-xs text-dental-secondary">MP4, MOV, WebM · max 200 MB</p>
-                    </div>
+                      <span class="block mt-1 text-xs text-dental-secondary">MP4, MOV, WebM · max 200 MB</span>
+                    </button>
                     <div v-else class="flex items-center gap-3 rounded-2xl border border-[rgba(19,54,74,0.1)] bg-white/50 px-3 py-2">
                       <FilmIcon class="h-5 w-5 text-dental-secondary/60 flex-shrink-0" />
                       <p class="flex-1 truncate text-xs font-semibold">{{ vid.file?.name || vid.url }}</p>
@@ -683,7 +695,9 @@
           </div>
 
           <input
+            id="product-video-input"
             ref="videoInputRef"
+            aria-label="Upload product video"
             type="file"
             accept="video/mp4,video/quicktime,video/webm"
             class="sr-only"
@@ -700,22 +714,23 @@
             <h2 class="section-title">6 — Documents</h2>
           </div>
 
-          <div
+          <button
             v-if="documents.length < 10"
-            class="mt-5 rounded-2xl border-2 border-dashed transition-colors duration-200 cursor-pointer"
+            type="button"
+            class="block w-full mt-5 rounded-2xl border-2 border-dashed transition-colors duration-200 cursor-pointer"
             :class="docDragOver ? 'border-dental-blue bg-dental-blue/5' : 'border-[rgba(19,54,74,0.18)] hover:border-[rgba(19,54,74,0.32)]'"
             @dragover.prevent="docDragOver = true"
             @dragleave="docDragOver = false"
             @drop.prevent="handleDocDrop"
             @click="docInputRef?.click()"
           >
-            <div class="flex flex-col items-center gap-2 py-6 text-dental-secondary">
+            <span class="flex flex-col items-center gap-2 py-6 text-dental-secondary">
               <DocumentIcon class="h-7 w-7 opacity-50" />
-              <p class="text-sm font-semibold">Drop PDFs here or click to browse</p>
-              <p class="text-xs opacity-70">PDF only · max 25 MB each · up to 10 documents</p>
-            </div>
-          </div>
-          <input ref="docInputRef" type="file" multiple accept="application/pdf" class="sr-only" @change="handleDocSelect" />
+              <span class="block text-sm font-semibold">Drop PDFs here or click to browse</span>
+              <span class="block text-xs opacity-70">PDF only · max 25 MB each · up to 10 documents</span>
+            </span>
+          </button>
+          <input id="product-documents-input" ref="docInputRef" aria-label="Upload product documents" type="file" multiple accept="application/pdf" class="sr-only" @change="handleDocSelect" />
 
           <ul v-if="docErrors.length" class="mt-3 space-y-1">
             <li v-for="(err, i) in docErrors" :key="i" class="flex items-start gap-1.5 text-xs text-red-600">
@@ -892,7 +907,9 @@
 
             <div class="relative">
               <input
+                id="blog-search"
                 v-model="blogSearch"
+                aria-label="Search related blogs"
                 type="text"
                 placeholder="Search blog titles (min 2 characters)…"
                 class="input-field"
@@ -923,7 +940,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="showTemplateModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div class="absolute inset-0 bg-dental-blue-dark/50 backdrop-blur-sm" @click="cancelCategoryChange"></div>
+          <button type="button" tabindex="-1" aria-label="Close dialog" class="absolute inset-0 cursor-default bg-dental-blue-dark/50 backdrop-blur-sm" @click="cancelCategoryChange"></button>
           <div class="relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-card-hover">
             <h3 class="font-heading text-2xl text-dental-blue-dark">Change Template?</h3>
             <p class="mt-3 text-sm leading-7 text-dental-secondary">
@@ -945,7 +962,7 @@
     <Teleport to="body">
       <Transition name="modal">
         <div v-if="showCancelModal" class="fixed inset-0 z-50 flex items-center justify-center p-4">
-          <div class="absolute inset-0 bg-dental-blue-dark/50 backdrop-blur-sm" @click="showCancelModal = false"></div>
+          <button type="button" tabindex="-1" aria-label="Close dialog" class="absolute inset-0 cursor-default bg-dental-blue-dark/50 backdrop-blur-sm" @click="showCancelModal = false"></button>
           <div class="relative w-full max-w-md rounded-[2rem] bg-white p-6 shadow-card-hover">
             <h3 class="font-heading text-2xl text-dental-blue-dark">Unsaved changes</h3>
             <p class="mt-3 text-sm leading-7 text-dental-secondary">
@@ -1125,12 +1142,13 @@ const clearSpecPlaceholder = (spec) => {
 const formatSize = (bytes) =>
   bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 
+const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
+
 const processImageFiles = (files) => {
   imageErrors.value = []
-  const accepted = ['image/jpeg', 'image/png', 'image/webp']
   for (const file of files) {
     if (images.value.length >= 10) { imageErrors.value.push('Maximum 10 images allowed'); break }
-    if (!accepted.includes(file.type)) {
+    if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
       imageErrors.value.push(`"${file.name}" — not accepted (JPG, PNG, or WebP only)`)
       continue
     }
@@ -1172,7 +1190,11 @@ const addVideo = () => {
   videos.value.push({ id: `vid-${Date.now()}`, mode: 'embed', label: '', embedUrl: '', file: null, url: '', progress: 0, status: 'pending', error: null })
   markDirty()
 }
-const removeVideo = (id) => { if (!confirm('Remove this video?')) return; videos.value = videos.value.filter(v => v.id !== id); markDirty() }
+const removeVideo = (id) => {
+  if (!confirm('Remove this video?')) return
+  videos.value = videos.value.filter(v => v.id !== id)
+  markDirty()
+}
 const openVideoFilePicker = (vidItem) => { pendingVideoItem = vidItem; videoInputRef.value?.click() }
 const handleVideoFileSelect = (e) => {
   const file = e.target.files[0]
@@ -1203,7 +1225,11 @@ const processDocFiles = (files) => {
 }
 const handleDocDrop = (e) => { docDragOver.value = false; processDocFiles([...e.dataTransfer.files]) }
 const handleDocSelect = (e) => { processDocFiles([...e.target.files]); e.target.value = '' }
-const removeDocument = (id) => { if (!confirm('Remove this document?')) return; documents.value = documents.value.filter(d => d.id !== id); markDirty() }
+const removeDocument = (id) => {
+  if (!confirm('Remove this document?')) return
+  documents.value = documents.value.filter(d => d.id !== id)
+  markDirty()
+}
 
 // ─── Blog search ──────────────────────────────────────────────────────────────
 
@@ -1213,7 +1239,7 @@ const blogResults = computed(() => {
   if (blogSearch.value.length < 2) return []
   const q = blogSearch.value.toLowerCase()
   return allBlogs.value
-    .filter(b => b.title.toLowerCase().includes(q) && !relatedBlogs.value.find(rb => rb.id === b.id))
+    .filter(b => b.title.toLowerCase().includes(q) && !relatedBlogs.value.some(rb => rb.id === b.id))
     .slice(0, 5)
 })
 const addBlog = (blog) => { relatedBlogs.value.push(blog); blogSearch.value = ''; markDirty() }
@@ -1256,6 +1282,15 @@ const handleCancel = () => {
 
 // ─── Lifecycle ────────────────────────────────────────────────────────────────
 
+// Escape closes whichever modal is open, same as clicking its backdrop
+const handleModalEscape = (e) => {
+  if (e.key !== 'Escape') return
+  if (showCancelModal.value) showCancelModal.value = false
+  else if (showTemplateModal.value) cancelCategoryChange()
+}
+
+onMounted(() => window.addEventListener('keydown', handleModalEscape))
+
 onMounted(async () => {
   const product = await productsStore.fetchById(route.params.id)
   if (product) {
@@ -1275,6 +1310,7 @@ onMounted(async () => {
 })
 
 onUnmounted(() => {
+  window.removeEventListener('keydown', handleModalEscape)
   clearTimeout(toastTimer)
   window.removeEventListener('scroll', updateActiveSection)
   window.removeEventListener('beforeunload', handleBeforeUnload)

@@ -10,7 +10,9 @@
         <div class="flex flex-wrap gap-3">
           <!-- Search -->
           <div class="relative min-w-[200px] flex-1 sm:max-w-sm">
+            <label for="enquiry-search" class="sr-only">Search enquiries</label>
             <input
+              id="enquiry-search"
               v-model="searchQuery"
               class="input-field pl-10"
               placeholder="Search name, email, clinic..."
@@ -18,6 +20,7 @@
             <svg
               class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-dental-secondary"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+              aria-hidden="true"
             >
               <circle cx="11" cy="11" r="8" />
               <path stroke-linecap="round" stroke-linejoin="round" d="m21 21-4.3-4.3" />
@@ -25,7 +28,8 @@
           </div>
 
           <!-- Subject filter -->
-          <select v-model="filterSubject" class="filter-select">
+          <label for="enquiry-subject-filter" class="sr-only">Filter by enquiry type</label>
+          <select id="enquiry-subject-filter" v-model="filterSubject" class="filter-select">
             <option value="">All enquiry types</option>
             <option v-for="s in subjectOptions" :key="s" :value="s">{{ s }}</option>
           </select>
@@ -94,11 +98,14 @@
                 <!-- Main row -->
                 <tr
                   class="border-t border-[rgba(19,54,74,0.07)] bg-white/40 transition duration-150 hover:bg-white/70 cursor-pointer select-none"
-                  @click="toggleExpand(enquiry.id)"
+                  @click="onRowClick($event, enquiry.id)"
+                  @keydown="onRowKeydown($event, enquiry.id)"
                 >
                   <!-- Status select — shrink to content -->
-                  <td class="w-px whitespace-nowrap px-5 py-4" @click.stop>
+                  <td class="relative w-px whitespace-nowrap px-5 py-4" data-row-controls>
+                    <label :for="`enquiry-status-${enquiry.id}`" class="sr-only">Enquiry status</label>
                     <select
+                      :id="`enquiry-status-${enquiry.id}`"
                       :value="localStatus(enquiry)"
                       class="status-select"
                       :class="statusStyle(localStatus(enquiry)).select"
@@ -130,7 +137,7 @@
                   </td>
 
                   <!-- Actions -->
-                  <td class="px-5 py-4" @click.stop>
+                  <td class="px-5 py-4" data-row-controls>
                     <div class="flex flex-wrap gap-2">
                       <a
                         :href="`mailto:${enquiry.email}?subject=Re: ${encodeURIComponent(enquiry.subject)}`"
@@ -148,7 +155,12 @@
                         WhatsApp
                       </a>
                       <!-- Expand indicator -->
-                      <button type="button" class="rounded-full border border-[rgba(19,54,74,0.12)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-dental-secondary transition duration-200 hover:border-dental-blue hover:text-dental-blue">
+                      <button
+                        type="button"
+                        :aria-expanded="expanded.has(enquiry.id)"
+                        class="rounded-full border border-[rgba(19,54,74,0.12)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.14em] text-dental-secondary transition duration-200 hover:border-dental-blue hover:text-dental-blue"
+                        @click="toggleExpand(enquiry.id)"
+                      >
                         {{ expanded.has(enquiry.id) ? 'Hide' : 'Message' }}
                       </button>
                     </div>
@@ -294,6 +306,18 @@ const toggleExpand = (id) => {
   const next = new Set(expanded.value)
   next.has(id) ? next.delete(id) : next.add(id)
   expanded.value = next
+}
+
+// Clicking anywhere on a row toggles its message, except in the cells holding controls.
+const onRowClick = (event, id) => {
+  if (event.target.closest('[data-row-controls]')) return
+  toggleExpand(id)
+}
+
+// The Message button toggles by keyboard; Escape from within the row closes the message.
+const onRowKeydown = (event, id) => {
+  if (event.key !== 'Escape' || event.target.closest('select')) return
+  if (expanded.value.has(id)) toggleExpand(id)
 }
 
 const setStatus = async (enquiry, newStatus) => {

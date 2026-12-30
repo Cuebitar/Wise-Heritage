@@ -5,11 +5,14 @@
         v-if="isOpen"
         class="fixed inset-0 z-[100] flex items-center justify-center bg-black/30 backdrop-blur-sm"
         @click.self="onCancel"
+        @keydown="onDialogKeydown"
       >
         <Transition name="dialog-scale">
           <div
             v-if="isOpen"
-            class="surface-panel w-full max-w-sm rounded-2xl p-8 shadow-xl"
+            ref="panel"
+            tabindex="-1"
+            class="surface-panel w-full max-w-sm rounded-2xl p-8 shadow-xl focus:outline-none"
             role="alertdialog"
             aria-modal="true"
             :aria-labelledby="`dialog-title-${id}`"
@@ -69,7 +72,7 @@
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, nextTick, ref, watch } from 'vue'
 
 const props = defineProps({
   isOpen: {
@@ -113,7 +116,7 @@ const props = defineProps({
 
 const emit = defineEmits(['confirm', 'cancel'])
 
-const id = Math.random().toString(36).substr(2, 9)
+const id = Math.random().toString(36).slice(2, 11)
 
 const actionButtonClasses = computed(() => {
   const base = 'disabled:opacity-50 disabled:cursor-not-allowed'
@@ -145,6 +148,28 @@ const onConfirm = () => {
 const onCancel = () => {
   emit('cancel')
 }
+
+const onDialogKeydown = (event) => {
+  if (event.key !== 'Escape') return
+  event.stopPropagation()
+  onCancel()
+}
+
+// Move focus into the dialog so Escape reaches it, and hand focus back on close.
+const panel = ref(null)
+let previouslyFocused = null
+
+watch(() => props.isOpen, async (open) => {
+  if (!import.meta.client) return
+  if (open) {
+    previouslyFocused = document.activeElement
+    await nextTick()
+    panel.value?.focus()
+  } else {
+    previouslyFocused?.focus?.()
+    previouslyFocused = null
+  }
+}, { immediate: true })
 </script>
 
 <style scoped>

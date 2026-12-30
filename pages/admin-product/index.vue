@@ -42,11 +42,14 @@
         <div class="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div class="relative w-full sm:max-w-xs">
             <input
+              id="admin-product-search"
               v-model="searchQuery"
+              aria-label="Search products"
               class="input-field pl-10"
               placeholder="Search products..."
             />
             <svg
+              aria-hidden="true"
               class="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-dental-secondary"
               fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
             >
@@ -55,7 +58,7 @@
             </svg>
           </div>
           <NuxtLink to="/admin/products/add" class="btn-primary shrink-0 self-start sm:self-auto">
-            <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <svg aria-hidden="true" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
             </svg>
             Add product
@@ -175,6 +178,7 @@
                     @click="toggleCollapse(group.category)"
                   >
                     <svg
+                      aria-hidden="true"
                       class="h-4 w-4 transition duration-200"
                       :class="collapsedCategories.has(group.category) ? '-rotate-90' : ''"
                       fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"
@@ -287,7 +291,7 @@
         style="background: linear-gradient(135deg, var(--teal) 0%, #206d7b 100%); color: #fff9f1;"
         aria-label="Add product"
       >
-        <svg class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <svg aria-hidden="true" class="h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
         </svg>
         <span class="hidden text-sm font-bold uppercase tracking-[0.18em] sm:block">Add product</span>
@@ -496,14 +500,17 @@ const loadEnquiries = async () => {
   try {
     const snapshot = await getDocs(query(collection($db, 'enquiries'), orderBy('submittedAt', 'desc')))
     enquiries.value = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))
+  } catch (err) {
+    console.error('[admin-product] failed to load enquiries:', err)
+    showToast('Could not load enquiries. Please try again.', 'error')
   } finally {
     loadingEnquiries.value = false
   }
 }
 
-const switchToEnquiries = () => {
+const switchToEnquiries = async () => {
   tab.value = 'enquiries'
-  loadEnquiries()
+  await loadEnquiries()
 }
 
 

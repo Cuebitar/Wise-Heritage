@@ -64,7 +64,7 @@
                 style="filter: drop-shadow(0 18px 32px rgba(10,33,49,0.14));"
               />
               <div v-else class="flex h-full items-center justify-center">
-                <svg class="h-20 w-20 opacity-15" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="h-20 w-20 opacity-15" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 24">
                   <rect x="3" y="3" width="18" height="18" rx="2" />
                   <circle cx="8.5" cy="8.5" r="1.5" />
                   <polyline points="21 15 16 10 5 21" />
@@ -245,7 +245,7 @@
                 :key="docItem.label"
                 class="flex items-center gap-3 rounded-2xl border border-[rgba(19,54,74,0.1)] bg-white/60 p-4"
               >
-                <svg class="h-5 w-5 flex-shrink-0 text-dental-secondary/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg aria-hidden="true" class="h-5 w-5 flex-shrink-0 text-dental-secondary/60" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z" />
                 </svg>
                 <div class="flex-1 min-w-0">

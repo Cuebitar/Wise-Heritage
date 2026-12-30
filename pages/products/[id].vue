@@ -192,7 +192,7 @@
             <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-6 text-left select-none">
               <span class="text-lg font-semibold leading-snug">{{ faq.question }}</span>
               <span class="faq-chevron shrink-0 transition-transform duration-300">
-                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <svg class="h-5 w-5 text-dental-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
                   <polyline points="6 9 12 15 18 9" />
                 </svg>
               </span>
@@ -329,7 +329,7 @@ onMounted(() => {
 
 const heroSummary = computed(() => {
   if (!product.value) return ''
-  const desc = product.value.shortDescription?.replace(/\n/g, ' ').trim() ?? ''
+  const desc = product.value.shortDescription?.replaceAll('\n', ' ').trim() ?? ''
   return `${desc} Available from Wise Heritage — the Authorised Representative of EMS Dental in Malaysia — with installation support, operator training, and after-sales service.`
 })
 
@@ -591,6 +591,16 @@ useHead({
   transform: translateY(-1px);
   background: var(--navy);
   color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-gallery-control {
+    transition: none;
+  }
+
+  .product-gallery-control:hover {
+    transform: none;
+  }
 }
 
 /* Desktop: image on the left, title + details stacked in the right column */
