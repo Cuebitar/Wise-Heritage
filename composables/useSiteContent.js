@@ -17,7 +17,7 @@ export const useSiteContent = () => {
       ...payload,
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
-        ...(payload.socialLinks ?? {}),
+        ...payload.socialLinks,
       },
     })
   }
@@ -56,7 +56,7 @@ export const useSiteContent = () => {
       ...payload,
       socialLinks: {
         ...defaultSiteConfig.socialLinks,
-        ...(payload.socialLinks ?? {}),
+        ...payload.socialLinks,
       },
       updatedAt: serverTimestamp(),
     }

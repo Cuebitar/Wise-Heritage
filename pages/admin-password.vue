@@ -21,7 +21,7 @@
             <PasswordField
               id="current-password"
               v-model="form.currentPassword"
-              autocomplete="current-password"
+              purpose="current"
               placeholder="Enter current password"
             />
           </div>
@@ -33,7 +33,7 @@
                 id="new-password"
                 v-model="form.newPassword"
                 minlength="8"
-                autocomplete="new-password"
+                purpose="new"
                 placeholder="Use at least 8 characters"
               />
             </div>
@@ -43,7 +43,7 @@
                 id="confirm-password"
                 v-model="form.confirmPassword"
                 minlength="8"
-                autocomplete="new-password"
+                purpose="new"
                 placeholder="Repeat the new password"
               />
             </div>

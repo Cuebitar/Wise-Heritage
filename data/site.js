@@ -146,7 +146,7 @@ export const getSiteConfig = (overrides = {}) => {
     ...overrides,
     socialLinks: {
       ...siteConfig.socialLinks,
-      ...(overrides.socialLinks ?? {}),
+      ...overrides.socialLinks,
     },
     // Address and opening hours are code-owned: ignore anything stored remotely so
     // the visible text and the JSON-LD always come from the same structured source.
