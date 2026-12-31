@@ -11,7 +11,8 @@ export default defineNitroPlugin((nitroApp) => {
   nitroApp.hooks.hook('render:response', (response, { event }) => {
     if (typeof response.body !== 'string' || response.body.length < MIN_BYTES) return
 
-    const headers = (response.headers ??= {}) as Record<string, string>
+    response.headers ??= {}
+    const headers = response.headers as Record<string, string>
     if (headers['content-encoding']) return
 
     const accepted = getRequestHeader(event, 'accept-encoding') ?? ''

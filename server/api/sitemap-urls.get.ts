@@ -28,7 +28,8 @@ export default defineCachedEventHandler(
           new Date().toISOString().slice(0, 10)
         // Head tags are generated in code, so a template change alters every product
         // page without touching Firestore. Report whichever change is newer.
-        const lastmod = docDate > PRODUCT_TEMPLATE_UPDATED ? docDate : PRODUCT_TEMPLATE_UPDATED
+        let lastmod = PRODUCT_TEMPLATE_UPDATED
+        if (docDate > lastmod) lastmod = docDate
 
         return {
           loc: `/products/${slug}`,

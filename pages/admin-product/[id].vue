@@ -986,6 +986,7 @@
 import { computed, defineComponent, h, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import draggable from 'vuedraggable'
+import { findUnrelatedBlogs, formatSize, queueImageFiles } from '~/composables/useProductUploads'
 import {
   DocumentIcon,
   ExclamationCircleIcon,
@@ -1139,35 +1140,8 @@ const clearSpecPlaceholder = (spec) => {
 
 // ─── Image handlers ───────────────────────────────────────────────────────────
 
-const formatSize = (bytes) =>
-  bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`
-
-const ACCEPTED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp'])
-
 const processImageFiles = (files) => {
-  imageErrors.value = []
-  for (const file of files) {
-    if (images.value.length >= 10) { imageErrors.value.push('Maximum 10 images allowed'); break }
-    if (!ACCEPTED_IMAGE_TYPES.has(file.type)) {
-      imageErrors.value.push(`"${file.name}" — not accepted (JPG, PNG, or WebP only)`)
-      continue
-    }
-    if (file.size > 5 * 1024 * 1024) {
-      imageErrors.value.push(`"${file.name}" — exceeds 5 MB limit (${formatSize(file.size)})`)
-      continue
-    }
-    images.value.push({
-      id: `img-${Date.now()}-${Math.random()}`,
-      file,
-      previewUrl: URL.createObjectURL(file),
-      url: null,
-      alt: '',
-      isPrimary: images.value.length === 0,
-      progress: 0,
-      status: 'pending',
-      error: null,
-    })
-  }
+  imageErrors.value = queueImageFiles(images.value, files)
   markDirty()
 }
 
@@ -1237,10 +1211,7 @@ const blogSearch = ref('')
 const allBlogs = ref([])
 const blogResults = computed(() => {
   if (blogSearch.value.length < 2) return []
-  const q = blogSearch.value.toLowerCase()
-  return allBlogs.value
-    .filter(b => b.title.toLowerCase().includes(q) && !relatedBlogs.value.some(rb => rb.id === b.id))
-    .slice(0, 5)
+  return findUnrelatedBlogs(allBlogs.value, relatedBlogs.value, blogSearch.value)
 })
 const addBlog = (blog) => { relatedBlogs.value.push(blog); blogSearch.value = ''; markDirty() }
 const removeBlog = (id) => { relatedBlogs.value = relatedBlogs.value.filter(b => b.id !== id); markDirty() }
