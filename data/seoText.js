@@ -44,7 +44,7 @@ export const truncateWords = (text, max) => {
 /** First sentence of a block of copy, whitespace-collapsed. */
 const firstSentence = (text = '') => {
   const clean = text.replace(/\s+/g, ' ').trim()
-  const match = clean.match(/^.+?[.!?](?=\s|$)/)
+  const match = /^.+?[.!?](?=\s|$)/.exec(clean)
   return match ? match[0] : clean
 }
 
