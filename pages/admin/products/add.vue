@@ -1069,7 +1069,7 @@
 import { computed, defineComponent, h, nextTick, onMounted, onUnmounted, reactive, ref } from 'vue'
 import { onBeforeRouteLeave } from 'vue-router'
 import draggable from 'vuedraggable'
-import { findUnrelatedBlogs, formatSize, queueImageFiles } from '~/composables/useProductUploads'
+import { findUnrelatedBlogs, formatSize, useProductImages } from '~/composables/useProductUploads'
 import { useBlogsStore } from '~/stores/blogs'
 import {
   DocumentIcon,
@@ -1105,6 +1105,11 @@ const {
   addSpec, removeSpec, addFaq, removeFaq,
   loadBrands, saveDraft, restoreDraft, discardDraft, markDirty, submit,
 } = useProductForm()
+
+const {
+  imgDragOver, imageErrors,
+  handleImageDrop, handleImageSelect, setPrimaryImage, removeImage,
+} = useProductImages(images, markDirty)
 
 const blogsStore = useBlogsStore()
 
@@ -1155,9 +1160,7 @@ let pendingVideoItem = null
 // ─── UI state ─────────────────────────────────────────────────────────────────
 
 const mediaTab = ref('images')
-const imgDragOver = ref(false)
 const docDragOver = ref(false)
-const imageErrors = ref([])
 const docErrors = ref([])
 const showDraftBanner = ref(false)
 const showCancelModal = ref(false)
@@ -1226,40 +1229,6 @@ const onCategorySelectChange = (e) => {
 // Clears the "—" placeholder when admin focuses a spec value field
 const clearSpecPlaceholder = (spec) => {
   if (spec.value === '—') spec.value = ''
-}
-
-// ─── Image handlers ───────────────────────────────────────────────────────────
-
-const processImageFiles = (files) => {
-  imageErrors.value = queueImageFiles(images.value, files)
-  markDirty()
-}
-
-const handleImageDrop = (e) => {
-  imgDragOver.value = false
-  processImageFiles([...e.dataTransfer.files])
-}
-
-const handleImageSelect = (e) => {
-  processImageFiles([...e.target.files])
-  e.target.value = ''
-}
-
-const setPrimaryImage = (id) => {
-  images.value.forEach(img => { img.isPrimary = img.id === id })
-  markDirty()
-}
-
-const removeImage = (id) => {
-  const img = images.value.find(i => i.id === id)
-  if (!confirm('Remove this image?')) return
-  if (img?.previewUrl && img.file) URL.revokeObjectURL(img.previewUrl)
-  images.value = images.value.filter(i => i.id !== id)
-  // Ensure a primary is always set if images remain
-  if (images.value.length && !images.value.some(i => i.isPrimary)) {
-    images.value[0].isPrimary = true
-  }
-  markDirty()
 }
 
 // ─── Video handlers ───────────────────────────────────────────────────────────

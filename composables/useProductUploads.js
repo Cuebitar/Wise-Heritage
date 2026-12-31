@@ -1,3 +1,5 @@
+import { ref } from 'vue'
+
 // Upload and search helpers shared by the add and edit product pages.
 
 const MAX_IMAGES = 10
@@ -8,7 +10,7 @@ export const formatSize = (bytes) =>
   bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(0)} KB` : `${(bytes / (1024 * 1024)).toFixed(1)} MB`
 
 /** Queues valid files onto `images` (mutated) and returns a message for each rejected file. */
-export const queueImageFiles = (images, files) => {
+const queueImageFiles = (images, files) => {
   const errors = []
   for (const file of files) {
     if (images.length >= MAX_IMAGES) {
@@ -36,6 +38,43 @@ export const queueImageFiles = (images, files) => {
     })
   }
   return errors
+}
+
+/** Image picker state and handlers for a product form's `images` ref. */
+export const useProductImages = (images, markDirty) => {
+  const imgDragOver = ref(false)
+  const imageErrors = ref([])
+
+  const processImageFiles = (files) => {
+    imageErrors.value = queueImageFiles(images.value, files)
+    markDirty()
+  }
+
+  const handleImageDrop = (e) => {
+    imgDragOver.value = false
+    processImageFiles([...e.dataTransfer.files])
+  }
+
+  const handleImageSelect = (e) => {
+    processImageFiles([...e.target.files])
+    e.target.value = ''
+  }
+
+  const setPrimaryImage = (id) => {
+    images.value.forEach(img => { img.isPrimary = img.id === id })
+    markDirty()
+  }
+
+  const removeImage = (id) => {
+    const img = images.value.find(i => i.id === id)
+    if (!confirm('Remove this image?')) return
+    if (img?.previewUrl && img.file) URL.revokeObjectURL(img.previewUrl)
+    images.value = images.value.filter(i => i.id !== id)
+    if (images.value.length && !images.value.some(i => i.isPrimary)) images.value[0].isPrimary = true
+    markDirty()
+  }
+
+  return { imgDragOver, imageErrors, handleImageDrop, handleImageSelect, setPrimaryImage, removeImage }
 }
 
 /** Up to five blogs whose title contains `search`, leaving out those already related. */
